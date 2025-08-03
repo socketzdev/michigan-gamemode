@@ -1,0 +1,1602 @@
+Starting open.mp server (1.0.1.2409) from commit dcd0190a91e67c99217e8ed3254baeb86733a0e4
+Loading component Actors.dll
+	Successfully loaded component Actors (1.0.1.2409) with UID c81ca021eae2ad5c
+Loading component Checkpoints.dll
+	Successfully loaded component Checkpoints (1.0.1.2409) with UID 44a937350d611dde
+Loading component Classes.dll
+	Successfully loaded component Classes (1.0.1.2409) with UID 8cfb3183976da208
+Loading component Console.dll
+	Successfully loaded component Console (1.0.1.2409) with UID bfa24e49d0c95ee4
+Loading component CustomModels.dll
+	Successfully loaded component CustomModels (1.0.1.2409) with UID 15e3cb1e7c77ffff
+Loading component Databases.dll
+	Successfully loaded component Databases (1.0.1.2409) with UID 80092e7eb5821a96
+Loading component Dialogs.dll
+	Successfully loaded component Dialogs (1.0.1.2409) with UID 44a111350d611dde
+Loading component discord-connector.dll
+	Successfully loaded component discord-connector (0.3.6.1) with UID 493dfe4f6ea1841f
+Loading component Fixes.dll
+	Successfully loaded component Fixes (1.0.1.2409) with UID b5c615eff0329ff7
+Loading component GangZones.dll
+	Successfully loaded component GangZones (1.0.1.2409) with UID b3351d11ee8d8056
+Loading component LegacyConfig.dll
+	Successfully loaded component LegacyConfig (1.0.1.2409) with UID 24ef6216838f9ffc
+Loading component LegacyNetwork.dll
+	Successfully loaded component RakNetLegacyNetwork (1.0.1.2409) with UID ea9799fd79cf8442
+Loading component Menus.dll
+	Successfully loaded component Menus (1.0.1.2409) with UID 621e219eb97ee0b2
+Loading component Objects.dll
+	Successfully loaded component Objects (1.0.1.2409) with UID 59f8415f72da6160
+Loading component Pawn.dll
+	Successfully loaded component Pawn (1.0.1.2409) with UID 78906cd9f19c36a6
+Loading component pawncmd.dll
+	Successfully loaded component Pawn.CMD (0.3.4.0) with UID a03b47c907a96c29
+Loading component pawnraknet.dll
+	Successfully loaded component Pawn.RakNet (0.1.6.0) with UID 4a8b15c16d23e42f
+Loading component Pickups.dll
+	Successfully loaded component Pickups (1.0.1.2409) with UID cf304faa363dd971
+Loading component sscanf.dll
+	Successfully loaded component sscanf (2.13.8.0) with UID a1e7c01e55caa1f2
+Loading component TextDraws.dll
+	Successfully loaded component TextDraws (1.0.1.2409) with UID 9b5dc2b1d15c992a
+Loading component TextLabels.dll
+	Successfully loaded component TextLabels (1.0.1.2409) with UID a0c57ea80a009742
+Loading component Timers.dll
+	Successfully loaded component Timers (1.0.1.2409) with UID 2ad8124c5ea257a3
+Loading component Unicode.dll
+	Successfully loaded component Unicode (1.0.1.2409) with UID 8ffb446f8353922b
+Loading component Variables.dll
+	Successfully loaded component Variables (1.0.1.2409) with UID 75e121848bc01fa2
+Loading component Vehicles.dll
+	Successfully loaded component Vehicles (1.0.1.2409) with UID 3f1f62ee9e22ab19
+Loaded 25 component(s) from D:\Supremo RPG\components
+[22:26:14] [Info]  >> discord-connector: bot token not specified in environment variable or server config.
+[22:26:14] [Info] 
+[22:26:14] [Info]  ===============================
+[22:26:14] [Info] 
+[22:26:14] [Info]      sscanf component loaded.   
+[22:26:14] [Info] 
+[22:26:14] [Info]          Version: 2.13.8
+[22:26:14] [Info] 
+[22:26:14] [Info]    (c) 2022 Alex "Y_Less" Cole  
+[22:26:14] [Info] 
+[22:26:14] [Info]  ===============================
+[22:26:14] [Info] 
+[22:26:14] [Info] [Pawn.RakNet] plugin v1.6.0 loading...
+[22:26:14] [Info] [Pawn.RakNet] 
+
+    | Pawn.RakNet 1.6.0 | open.mp | 2016 - 2023
+    |--------------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 16:51:14
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.RakNet/tree/omp
+    |--------------------------------------------------------------
+    | Wiki: https://github.com/katursis/Pawn.RakNet/wiki
+
+[22:26:14] [Info] [Pawn.CMD] plugin v3.4.0 loading...
+[22:26:14] [Info] [Pawn.CMD] 
+
+    | Pawn.CMD 3.4.0 | open.mp | 2016 - 2023
+    |-----------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 17:25:09
+    |----------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.CMD/tree/omp
+
+[22:26:14] [Info] Loading plugin: streamer
+[22:26:14] [Info] 
+
+*** Streamer Plugin v2.9.6 by Incognito loaded ***
+
+[22:26:14] [Info] Loading plugin: mysql
+[22:26:14] [Info]  >> plugin.mysql: R41-4 successfully loaded.
+[22:26:14] [Info] Loading plugin: samp_bcrypt
+[22:26:14] [Info] [SampBcrypt] [info]: Version: 0.4.0
+[22:26:14] [Info] Loading plugin: pawnregex
+[22:26:14] [Info] [Pawn.Regex] plugin v1.2.3 loading...
+[22:26:14] [Info] [Pawn.Regex] 
+
+    | Pawn.Regex 1.2.3 | 2016 - 2021
+    |--------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Sep 26 2021 at 11:59:38
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.Regex
+
+[22:26:14] [Info] Loading plugin: CTime
+[22:26:15] [Info]  
+[22:26:15] [Info]   -----------------------------------
+[22:26:15] [Info]   |  Verificacao de jogadores MOBILE carregada com sucesso! |
+[22:26:15] [Info]   -----------------------------------
+[22:26:15] [Info]  
+[22:26:15] [Warning] Parameter count does not match specifier in `Script_Call`. callback: Iter_OnGameModeInit - fmat:  - count: 3)
+[22:26:15] [Info]  
+[22:26:15] [Info]  
+[22:26:15] [Info]          ==============================================================
+[22:26:15] [Info]          |                                                            |
+[22:26:15] [Info]          |                                                            |
+[22:26:15] [Info]          |    YYYYYYY       YYYYYYY    SSSSSSSSSSSSSSS  IIIIIIIIII    |
+[22:26:15] [Info]          |    Y:::::Y       Y:::::Y  SS:::::::::::::::S I::::::::I    |
+[22:26:15] [Info]          |    Y:::::Y       Y:::::Y S:::::SSSSSS::::::S I::::::::I    |
+[22:26:15] [Info]          |    Y::::::Y     Y::::::Y S:::::S     SSSSSSS II::::::II    |
+[22:26:15] [Info]          |    YYY:::::Y   Y:::::YYY S:::::S               I::::I      |
+[22:26:15] [Info]          |       Y:::::Y Y:::::Y    S:::::S               I::::I      |
+[22:26:15] [Info]          |        Y:::::Y:::::Y      S::::SSSS            I::::I      |
+[22:26:15] [Info]          |         Y:::::::::Y        SS::::::SSSSS       I::::I      |
+[22:26:15] [Info]          |          Y:::::::Y           SSS::::::::SS     I::::I      |
+[22:26:15] [Info]          |           Y:::::Y               SSSSSS::::S    I::::I      |
+[22:26:15] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[22:26:15] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[22:26:15] [Info]          |           Y:::::Y        SSSSSSS     S:::::S II::::::II    |
+[22:26:15] [Info]          |        YYYY:::::YYYY     S::::::SSSSSS:::::S I::::::::I    |
+[22:26:15] [Info]          |        Y:::::::::::Y     S:::::::::::::::SS  I::::::::I    |
+[22:26:15] [Info]          |        YYYYYYYYYYYYY      SSSSSSSSSSSSSSS    IIIIIIIIII    |
+[22:26:15] [Info]          |                                                            |
+[22:26:15] [Info]          |                                                            |
+[22:26:15] [Info]          |                      (c) 2021 MPL v1.1                     |
+[22:26:15] [Info]          |            Alex "Y_Less" Cole and contributors.            |
+[22:26:15] [Info]          |                                                            |
+[22:26:15] [Info]          |                                                            |
+[22:26:15] [Info]          ==============================================================
+[22:26:15] [Info]  
+[22:26:15] [Info]  
+[22:26:15] [Info]  ========================================== 
+[22:26:15] [Info]  |                                        | 
+[22:26:15] [Info]  |   Generating code, this may take a     | 
+[22:26:15] [Info]  |  little bit of time.  Note that this   | 
+[22:26:15] [Info]  |  code generation works best with the   | 
+[22:26:15] [Info]  |     JIT plugin, which you are not      | 
+[22:26:15] [Info]  |     currently using.  Get it here:     | 
+[22:26:15] [Info]  |                                        | 
+[22:26:15] [Info]  |       https://git.io/jit-plugin        | 
+[22:26:15] [Info]  |                                        | 
+[22:26:15] [Info]  |             Please wait...             | 
+[22:26:16] [Info]  |                                        | 
+[22:26:16] [Info]  |             Done in 625ms!             | 
+[22:26:16] [Info]  |                                        | 
+[22:26:16] [Info]  ========================================== 
+[22:26:16] [Info]  |                                        | 
+[22:26:16] [Info]  | Server:      open.mp 1.0.1.2409 (Wind  | 
+[22:26:16] [Info]  | Started:     25 Jul 2025 - 22:26:15    | 
+[22:26:16] [Info]  |                                        | 
+[22:26:16] [Info]  | Compiler:    3.10.11 (Windows)         | 
+[22:26:16] [Info]  | Includes:    samp-stdlib v037030       | 
+[22:26:16] [Info]  | Codepage:    <none>                    | 
+[22:26:16] [Info]  | Built:       25 Jul 2025 - 19:08:42    | 
+[22:26:16] [Info]  |                                        | 
+[22:26:16] [Info]  | YSI:         v5.07.3082                | 
+[22:26:16] [Info]  | Master:      -1                        | 
+[22:26:16] [Info]  |                                        | 
+[22:26:16] [Info]  | JIT:         <none>                    | 
+[22:26:16] [Info]  | Crashdetect: <none>                    | 
+[22:26:16] [Info]  |                                        | 
+[22:26:16] [Info]  ========================================== 
+[22:26:16] [Info]  
+[22:26:16] [Info]  
+[22:26:16] [Info] [MySQL] Estabelecendo conexão com banco de dados MySQL...
+[22:26:16] [Info] [MySQL] Conexão com o banco de dados estabelecida com sucesso em (252 ms)!
+
+[22:26:16] [Info] Unknown command or variable: name SupremoRPG (PC/ANDROID)
+[22:26:16] [Info] Unknown command or variable: network.acks_limit 12000
+[22:26:16] [Info] Unknown command or variable: network.message_hole_limit 12000
+[22:26:16] [Info] Setting server language to: "Português | Brasil"
+[22:26:16] [Info] Unknown command or variable: game.map Português/PT | Brasil
+[22:26:17] [Info] Legacy Network started on port 7777
+[22:26:17] [Info] -> 0000 : Administradores carregados.
+[22:26:17] [Info] -> 0007 : Helpers carregados.
+[22:26:17] [Info] -> 0000 : Locutores carregados.
+[22:26:17] [Info] -> 0000 : YouTubers carregados.
+[22:26:17] [Info] ERROR: 1146. Table 'database.hostname' doesn't exist, callback: CarregarHostName, query: SELECT * FROM `hostname`;
+[22:26:17] [Info] -> 0051 : Sistemas configurados carregados.
+[22:26:17] [Info] -> 0005 : Mapas carregados.
+[22:26:17] [Info] -> 0000 : Pichações carregados.
+[22:26:17] [Info] -> 0026 : Roubos carregados.
+[22:26:17] [Info] -> 0000 : Itens da Loja carregados.
+[22:26:17] [Info] -> 0009 : Impostos carregados.
+[22:26:17] [Info] -> 0000 : Anúncios de Moedas carregados.
+[22:26:17] [Info] -> 0000 : Anúncios de Itens carregados.
+[22:26:17] [Info] -> 0000 : Rifas carregadas.
+[22:26:17] [Info] -> 0000 : Grafites carregados.
+[22:26:17] [Info] -> 0000 : Portões carregados.
+[22:26:17] [Info] -> 0000 : Objetos carregados.
+[22:26:17] [Info] -> 0000 : Caixas de Equipamentos carregados.
+[22:26:17] [Info] -> 0000 : Baús de Itens carregados.
+[22:26:17] [Info] -> 0000 : Mudas de Maconhas carregados.
+[22:26:17] [Info] -> 0111 : Casas carregadas.
+[22:26:17] [Info] -> 0026 : Empresas sem Interior carregadas.
+[22:26:17] [Info] -> 0040 : Fazendas carregadas.
+[22:26:17] [Info] -> 0026 : Organizações carregados.
+[22:26:17] [Info] -> 0026 : Black List das Organizações carregados.
+[22:26:17] [Info] -> 0000 : Veículos apreendidos foram carregados.
+[22:26:17] [Info] -> 0000 : Desmanches carregados.
+[22:26:17] [Info] -> 0000 : Famílias carregadas.
+[22:26:17] [Info] ---------------------------------------------------------------------------
+[22:26:17] [Info] [Servidor ON] Todas informações do servidor foram carregadas com sucesso em (804 ms)!
+[22:26:17] [Info] Failed to announce legacy network to open.mp list
+[22:26:37] [Info] [connection] incoming connection: 127.0.0.1:56415 id: 0
+[22:26:37] [Info] [join] Yoshii has joined the server (0:127.0.0.1)
+[22:26:58] [Info] ERROR: 1062. Duplicate entry '0' for key 'PRIMARY', callback: IniciarAtividade_3, query: INSERT INTO `atividades`(`atividade_playerid`, `atividade_nick`, `atividade_login`, `atividade_gettime`) VALUES (0, 'Yoshii', 206, 1753493218)
+[22:37:44] [Info] ERROR: 1062. Duplicate entry '0' for key 'PRIMARY', callback: OnInsertAcessorioOnDatabase, query: INSERT INTO `acessorios`(`owner_id`, `modelid`, `bone`, `fOffset`, `fRot`, `fScale`, `fColor`) VALUES (0, 2035, 1, '0.101, -0.0, 0.0', '5.50, 84.60, 83.7', '1, 1, 1', '0, 0')
+[22:38:29] [Info] ERROR: 1062. Duplicate entry '0' for key 'PRIMARY', callback: OnInsertAcessorioOnDatabase, query: INSERT INTO `acessorios`(`owner_id`, `modelid`, `bone`, `fOffset`, `fRot`, `fScale`, `fColor`) VALUES (0, 19914, 6, '0.101, -0.0, 0.0', '5.50, 84.60, 83.7', '1, 1, 1', '0, 0')
+[22:39:14] [Info] [part] Yoshii has left the server (0:1)
+[22:39:49] [Info] [Pawn.RakNet] plugin unloaded
+[22:39:49] [Info] discord-connector: Unloading componment...
+Starting open.mp server (1.0.1.2409) from commit dcd0190a91e67c99217e8ed3254baeb86733a0e4
+Loading component Actors.dll
+	Successfully loaded component Actors (1.0.1.2409) with UID c81ca021eae2ad5c
+Loading component Checkpoints.dll
+	Successfully loaded component Checkpoints (1.0.1.2409) with UID 44a937350d611dde
+Loading component Classes.dll
+	Successfully loaded component Classes (1.0.1.2409) with UID 8cfb3183976da208
+Loading component Console.dll
+	Successfully loaded component Console (1.0.1.2409) with UID bfa24e49d0c95ee4
+Loading component CustomModels.dll
+	Successfully loaded component CustomModels (1.0.1.2409) with UID 15e3cb1e7c77ffff
+Loading component Databases.dll
+	Successfully loaded component Databases (1.0.1.2409) with UID 80092e7eb5821a96
+Loading component Dialogs.dll
+	Successfully loaded component Dialogs (1.0.1.2409) with UID 44a111350d611dde
+Loading component discord-connector.dll
+	Successfully loaded component discord-connector (0.3.6.1) with UID 493dfe4f6ea1841f
+Loading component Fixes.dll
+	Successfully loaded component Fixes (1.0.1.2409) with UID b5c615eff0329ff7
+Loading component GangZones.dll
+	Successfully loaded component GangZones (1.0.1.2409) with UID b3351d11ee8d8056
+Loading component LegacyConfig.dll
+	Successfully loaded component LegacyConfig (1.0.1.2409) with UID 24ef6216838f9ffc
+Loading component LegacyNetwork.dll
+	Successfully loaded component RakNetLegacyNetwork (1.0.1.2409) with UID ea9799fd79cf8442
+Loading component Menus.dll
+	Successfully loaded component Menus (1.0.1.2409) with UID 621e219eb97ee0b2
+Loading component Objects.dll
+	Successfully loaded component Objects (1.0.1.2409) with UID 59f8415f72da6160
+Loading component Pawn.dll
+	Successfully loaded component Pawn (1.0.1.2409) with UID 78906cd9f19c36a6
+Loading component pawncmd.dll
+	Successfully loaded component Pawn.CMD (0.3.4.0) with UID a03b47c907a96c29
+Loading component pawnraknet.dll
+	Successfully loaded component Pawn.RakNet (0.1.6.0) with UID 4a8b15c16d23e42f
+Loading component Pickups.dll
+	Successfully loaded component Pickups (1.0.1.2409) with UID cf304faa363dd971
+Loading component sscanf.dll
+	Successfully loaded component sscanf (2.13.8.0) with UID a1e7c01e55caa1f2
+Loading component TextDraws.dll
+	Successfully loaded component TextDraws (1.0.1.2409) with UID 9b5dc2b1d15c992a
+Loading component TextLabels.dll
+	Successfully loaded component TextLabels (1.0.1.2409) with UID a0c57ea80a009742
+Loading component Timers.dll
+	Successfully loaded component Timers (1.0.1.2409) with UID 2ad8124c5ea257a3
+Loading component Unicode.dll
+	Successfully loaded component Unicode (1.0.1.2409) with UID 8ffb446f8353922b
+Loading component Variables.dll
+	Successfully loaded component Variables (1.0.1.2409) with UID 75e121848bc01fa2
+Loading component Vehicles.dll
+	Successfully loaded component Vehicles (1.0.1.2409) with UID 3f1f62ee9e22ab19
+Loaded 25 component(s) from D:\Supremo RPG\components
+[22:49:19] [Info]  >> discord-connector: bot token not specified in environment variable or server config.
+[22:49:19] [Info] 
+[22:49:19] [Info]  ===============================
+[22:49:19] [Info] 
+[22:49:19] [Info]      sscanf component loaded.   
+[22:49:19] [Info] 
+[22:49:19] [Info]          Version: 2.13.8
+[22:49:19] [Info] 
+[22:49:19] [Info]    (c) 2022 Alex "Y_Less" Cole  
+[22:49:19] [Info] 
+[22:49:19] [Info]  ===============================
+[22:49:19] [Info] 
+[22:49:19] [Info] [Pawn.RakNet] plugin v1.6.0 loading...
+[22:49:19] [Info] [Pawn.RakNet] 
+
+    | Pawn.RakNet 1.6.0 | open.mp | 2016 - 2023
+    |--------------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 16:51:14
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.RakNet/tree/omp
+    |--------------------------------------------------------------
+    | Wiki: https://github.com/katursis/Pawn.RakNet/wiki
+
+[22:49:19] [Info] [Pawn.CMD] plugin v3.4.0 loading...
+[22:49:19] [Info] [Pawn.CMD] 
+
+    | Pawn.CMD 3.4.0 | open.mp | 2016 - 2023
+    |-----------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 17:25:09
+    |----------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.CMD/tree/omp
+
+[22:49:20] [Info] Loading plugin: streamer
+[22:49:20] [Info] 
+
+*** Streamer Plugin v2.9.6 by Incognito loaded ***
+
+[22:49:20] [Info] Loading plugin: mysql
+[22:49:20] [Info]  >> plugin.mysql: R41-4 successfully loaded.
+[22:49:20] [Info] Loading plugin: samp_bcrypt
+[22:49:20] [Info] [SampBcrypt] [info]: Version: 0.4.0
+[22:49:20] [Info] Loading plugin: pawnregex
+[22:49:20] [Info] [Pawn.Regex] plugin v1.2.3 loading...
+[22:49:20] [Info] [Pawn.Regex] 
+
+    | Pawn.Regex 1.2.3 | 2016 - 2021
+    |--------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Sep 26 2021 at 11:59:38
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.Regex
+
+[22:49:20] [Info] Loading plugin: CTime
+[22:49:20] [Info]  
+[22:49:20] [Info]   -----------------------------------
+[22:49:20] [Info]   |  Verificacao de jogadores MOBILE carregada com sucesso! |
+[22:49:20] [Info]   -----------------------------------
+[22:49:20] [Info]  
+[22:49:20] [Warning] Parameter count does not match specifier in `Script_Call`. callback: Iter_OnGameModeInit - fmat:  - count: 3)
+[22:49:20] [Info]  
+[22:49:20] [Info]  
+[22:49:20] [Info]          ==============================================================
+[22:49:20] [Info]          |                                                            |
+[22:49:20] [Info]          |                                                            |
+[22:49:20] [Info]          |    YYYYYYY       YYYYYYY    SSSSSSSSSSSSSSS  IIIIIIIIII    |
+[22:49:20] [Info]          |    Y:::::Y       Y:::::Y  SS:::::::::::::::S I::::::::I    |
+[22:49:20] [Info]          |    Y:::::Y       Y:::::Y S:::::SSSSSS::::::S I::::::::I    |
+[22:49:20] [Info]          |    Y::::::Y     Y::::::Y S:::::S     SSSSSSS II::::::II    |
+[22:49:20] [Info]          |    YYY:::::Y   Y:::::YYY S:::::S               I::::I      |
+[22:49:20] [Info]          |       Y:::::Y Y:::::Y    S:::::S               I::::I      |
+[22:49:20] [Info]          |        Y:::::Y:::::Y      S::::SSSS            I::::I      |
+[22:49:20] [Info]          |         Y:::::::::Y        SS::::::SSSSS       I::::I      |
+[22:49:20] [Info]          |          Y:::::::Y           SSS::::::::SS     I::::I      |
+[22:49:20] [Info]          |           Y:::::Y               SSSSSS::::S    I::::I      |
+[22:49:20] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[22:49:20] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[22:49:20] [Info]          |           Y:::::Y        SSSSSSS     S:::::S II::::::II    |
+[22:49:20] [Info]          |        YYYY:::::YYYY     S::::::SSSSSS:::::S I::::::::I    |
+[22:49:20] [Info]          |        Y:::::::::::Y     S:::::::::::::::SS  I::::::::I    |
+[22:49:20] [Info]          |        YYYYYYYYYYYYY      SSSSSSSSSSSSSSS    IIIIIIIIII    |
+[22:49:20] [Info]          |                                                            |
+[22:49:20] [Info]          |                                                            |
+[22:49:20] [Info]          |                      (c) 2021 MPL v1.1                     |
+[22:49:20] [Info]          |            Alex "Y_Less" Cole and contributors.            |
+[22:49:20] [Info]          |                                                            |
+[22:49:20] [Info]          |                                                            |
+[22:49:20] [Info]          ==============================================================
+[22:49:20] [Info]  
+[22:49:20] [Info]  
+[22:49:20] [Info]  ========================================== 
+[22:49:20] [Info]  |                                        | 
+[22:49:20] [Info]  |   Generating code, this may take a     | 
+[22:49:20] [Info]  |  little bit of time.  Note that this   | 
+[22:49:20] [Info]  |  code generation works best with the   | 
+[22:49:20] [Info]  |     JIT plugin, which you are not      | 
+[22:49:20] [Info]  |     currently using.  Get it here:     | 
+[22:49:20] [Info]  |                                        | 
+[22:49:20] [Info]  |       https://git.io/jit-plugin        | 
+[22:49:20] [Info]  |                                        | 
+[22:49:20] [Info]  |             Please wait...             | 
+[22:49:22] [Info]  |                                        | 
+[22:49:22] [Info]  |             Done in 1204ms!            | 
+[22:49:22] [Info]  |                                        | 
+[22:49:22] [Info]  ========================================== 
+[22:49:22] [Info]  |                                        | 
+[22:49:22] [Info]  | Server:      open.mp 1.0.1.2409 (Wind  | 
+[22:49:22] [Info]  | Started:     25 Jul 2025 - 22:49:20    | 
+[22:49:22] [Info]  |                                        | 
+[22:49:22] [Info]  | Compiler:    3.10.11 (Windows)         | 
+[22:49:22] [Info]  | Includes:    samp-stdlib v037030       | 
+[22:49:22] [Info]  | Codepage:    <none>                    | 
+[22:49:22] [Info]  | Built:       25 Jul 2025 - 19:08:42    | 
+[22:49:22] [Info]  |                                        | 
+[22:49:22] [Info]  | YSI:         v5.07.3082                | 
+[22:49:22] [Info]  | Master:      -1                        | 
+[22:49:22] [Info]  |                                        | 
+[22:49:22] [Info]  | JIT:         <none>                    | 
+[22:49:22] [Info]  | Crashdetect: <none>                    | 
+[22:49:22] [Info]  |                                        | 
+[22:49:22] [Info]  ========================================== 
+[22:49:22] [Info]  
+[22:49:22] [Info]  
+[22:49:22] [Info] [MySQL] Estabelecendo conexão com banco de dados MySQL...
+[22:49:23] [Info] [MySQL] Conexão com o banco de dados estabelecida com sucesso em (843 ms)!
+
+[22:49:23] [Info] Unknown command or variable: name SupremoRPG (PC/ANDROID)
+[22:49:23] [Info] Unknown command or variable: network.acks_limit 12000
+[22:49:23] [Info] Unknown command or variable: network.message_hole_limit 12000
+[22:49:23] [Info] Setting server language to: "Português | Brasil"
+[22:49:23] [Info] Unknown command or variable: game.map Português/PT | Brasil
+[22:49:23] [Info] Legacy Network started on port 7777
+[22:49:23] [Info] -> 0000 : Administradores carregados.
+[22:49:23] [Info] -> 0007 : Helpers carregados.
+[22:49:23] [Info] -> 0000 : Locutores carregados.
+[22:49:24] [Info] Failed to announce legacy network to open.mp list
+[22:49:27] [Info] -> 0003 : YouTubers carregados.
+[22:49:27] [Info] -> 0005 : Nomes da Hostname carregados.
+[22:49:27] [Info] -> 0000 : Sistemas configurados carregados.
+[22:49:27] [Info] -> 0005 : Mapas carregados.
+[22:49:27] [Info] -> 0000 : Pichações carregados.
+[22:49:27] [Info] -> 0026 : Roubos carregados.
+[22:49:27] [Info] -> 0000 : Itens da Loja carregados.
+[22:49:27] [Info] -> 0000 : Impostos carregados.
+[22:49:27] [Info] -> 0001 : Anúncios de Moedas carregados.
+[22:49:27] [Info] -> 0003 : Anúncios de Itens carregados.
+[22:49:27] [Info] -> 0003 : Rifas carregadas.
+[22:49:27] [Info] -> 0000 : Grafites carregados.
+[22:49:27] [Info] ERROR: 1146. Table 'database.portoes' doesn't exist, callback: CarregarPortoes, query: SELECT * FROM `portoes`;
+[22:49:27] [Info] -> 0000 : Objetos carregados.
+[22:49:27] [Info] -> 0006 : Caixas de Equipamentos carregados.
+[22:49:27] [Info] -> 0003 : Baús de Itens carregados.
+[22:49:27] [Info] -> 0000 : Mudas de Maconhas carregados.
+[22:49:27] [Info] -> 0000 : Casas carregadas.
+[22:49:27] [Info] -> 0000 : Empresas carregadas.
+[22:49:27] [Info] -> 0017 : Empresas sem Interior carregadas.
+[22:49:27] [Info] -> 0000 : Fazendas carregadas.
+[22:49:27] [Info] -> 0026 : Organizações carregados.
+[22:49:27] [Info] -> 0026 : Black List das Organizações carregados.
+[22:49:27] [Info] -> 0000 : Veículos apreendidos foram carregados.
+[22:49:27] [Info] -> 0001 : Desmanches carregados.
+[22:49:27] [Info] -> 0006 : Famílias carregadas.
+[22:49:27] [Info] ---------------------------------------------------------------------------
+[22:49:27] [Info] [Servidor ON] Todas informações do servidor foram carregadas com sucesso em (5328 ms)!
+[22:49:29] [Info] Unknown command or variable: name Supremo RPG | Vagas Administracao
+[22:49:31] [Info] Unknown command or variable: name Supremo RPG | Vagas LÃ­deres
+[22:49:33] [Info] Unknown command or variable: name Supremo RPG | Vagas LÃ­deres
+[22:49:35] [Info] Unknown command or variable: name Supremo RPG | Vagas LÃ­deres
+[22:49:37] [Info] Unknown command or variable: name Supremo RPG | Vagas Administracao
+[22:49:39] [Info] Unknown command or variable: name Supremo RPG [Android/PC]
+[22:49:39] [Info] [Pawn.RakNet] plugin unloaded
+[22:49:39] [Info] discord-connector: Unloading componment...
+Starting open.mp server (1.0.1.2409) from commit dcd0190a91e67c99217e8ed3254baeb86733a0e4
+Loading component Actors.dll
+	Successfully loaded component Actors (1.0.1.2409) with UID c81ca021eae2ad5c
+Loading component Checkpoints.dll
+	Successfully loaded component Checkpoints (1.0.1.2409) with UID 44a937350d611dde
+Loading component Classes.dll
+	Successfully loaded component Classes (1.0.1.2409) with UID 8cfb3183976da208
+Loading component Console.dll
+	Successfully loaded component Console (1.0.1.2409) with UID bfa24e49d0c95ee4
+Loading component CustomModels.dll
+	Successfully loaded component CustomModels (1.0.1.2409) with UID 15e3cb1e7c77ffff
+Loading component Databases.dll
+	Successfully loaded component Databases (1.0.1.2409) with UID 80092e7eb5821a96
+Loading component Dialogs.dll
+	Successfully loaded component Dialogs (1.0.1.2409) with UID 44a111350d611dde
+Loading component discord-connector.dll
+	Successfully loaded component discord-connector (0.3.6.1) with UID 493dfe4f6ea1841f
+Loading component Fixes.dll
+	Successfully loaded component Fixes (1.0.1.2409) with UID b5c615eff0329ff7
+Loading component GangZones.dll
+	Successfully loaded component GangZones (1.0.1.2409) with UID b3351d11ee8d8056
+Loading component LegacyConfig.dll
+	Successfully loaded component LegacyConfig (1.0.1.2409) with UID 24ef6216838f9ffc
+Loading component LegacyNetwork.dll
+	Successfully loaded component RakNetLegacyNetwork (1.0.1.2409) with UID ea9799fd79cf8442
+Loading component Menus.dll
+	Successfully loaded component Menus (1.0.1.2409) with UID 621e219eb97ee0b2
+Loading component Objects.dll
+	Successfully loaded component Objects (1.0.1.2409) with UID 59f8415f72da6160
+Loading component Pawn.dll
+	Successfully loaded component Pawn (1.0.1.2409) with UID 78906cd9f19c36a6
+Loading component pawncmd.dll
+	Successfully loaded component Pawn.CMD (0.3.4.0) with UID a03b47c907a96c29
+Loading component pawnraknet.dll
+	Successfully loaded component Pawn.RakNet (0.1.6.0) with UID 4a8b15c16d23e42f
+Loading component Pickups.dll
+	Successfully loaded component Pickups (1.0.1.2409) with UID cf304faa363dd971
+Loading component sscanf.dll
+	Successfully loaded component sscanf (2.13.8.0) with UID a1e7c01e55caa1f2
+Loading component TextDraws.dll
+	Successfully loaded component TextDraws (1.0.1.2409) with UID 9b5dc2b1d15c992a
+Loading component TextLabels.dll
+	Successfully loaded component TextLabels (1.0.1.2409) with UID a0c57ea80a009742
+Loading component Timers.dll
+	Successfully loaded component Timers (1.0.1.2409) with UID 2ad8124c5ea257a3
+Loading component Unicode.dll
+	Successfully loaded component Unicode (1.0.1.2409) with UID 8ffb446f8353922b
+Loading component Variables.dll
+	Successfully loaded component Variables (1.0.1.2409) with UID 75e121848bc01fa2
+Loading component Vehicles.dll
+	Successfully loaded component Vehicles (1.0.1.2409) with UID 3f1f62ee9e22ab19
+Loaded 25 component(s) from D:\Supremo RPG\components
+[22:51:36] [Info]  >> discord-connector: bot token not specified in environment variable or server config.
+[22:51:36] [Info] 
+[22:51:36] [Info]  ===============================
+[22:51:36] [Info] 
+[22:51:36] [Info]      sscanf component loaded.   
+[22:51:36] [Info] 
+[22:51:36] [Info]          Version: 2.13.8
+[22:51:36] [Info] 
+[22:51:36] [Info]    (c) 2022 Alex "Y_Less" Cole  
+[22:51:36] [Info] 
+[22:51:36] [Info]  ===============================
+[22:51:36] [Info] 
+[22:51:36] [Info] [Pawn.RakNet] plugin v1.6.0 loading...
+[22:51:36] [Info] [Pawn.RakNet] 
+
+    | Pawn.RakNet 1.6.0 | open.mp | 2016 - 2023
+    |--------------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 16:51:14
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.RakNet/tree/omp
+    |--------------------------------------------------------------
+    | Wiki: https://github.com/katursis/Pawn.RakNet/wiki
+
+[22:51:36] [Info] [Pawn.CMD] plugin v3.4.0 loading...
+[22:51:36] [Info] [Pawn.CMD] 
+
+    | Pawn.CMD 3.4.0 | open.mp | 2016 - 2023
+    |-----------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 17:25:09
+    |----------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.CMD/tree/omp
+
+[22:51:36] [Info] Loading plugin: streamer
+[22:51:36] [Info] 
+
+*** Streamer Plugin v2.9.6 by Incognito loaded ***
+
+[22:51:36] [Info] Loading plugin: mysql
+[22:51:36] [Info]  >> plugin.mysql: R41-4 successfully loaded.
+[22:51:36] [Info] Loading plugin: samp_bcrypt
+[22:51:36] [Info] [SampBcrypt] [info]: Version: 0.4.0
+[22:51:36] [Info] Loading plugin: pawnregex
+[22:51:36] [Info] [Pawn.Regex] plugin v1.2.3 loading...
+[22:51:36] [Info] [Pawn.Regex] 
+
+    | Pawn.Regex 1.2.3 | 2016 - 2021
+    |--------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Sep 26 2021 at 11:59:38
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.Regex
+
+[22:51:36] [Info] Loading plugin: CTime
+[22:51:36] [Info]  
+[22:51:36] [Info]   -----------------------------------
+[22:51:36] [Info]   |  Verificacao de jogadores MOBILE carregada com sucesso! |
+[22:51:36] [Info]   -----------------------------------
+[22:51:36] [Info]  
+[22:51:36] [Warning] Parameter count does not match specifier in `Script_Call`. callback: Iter_OnGameModeInit - fmat:  - count: 3)
+[22:51:36] [Info]  
+[22:51:36] [Info]  
+[22:51:36] [Info]          ==============================================================
+[22:51:36] [Info]          |                                                            |
+[22:51:36] [Info]          |                                                            |
+[22:51:36] [Info]          |    YYYYYYY       YYYYYYY    SSSSSSSSSSSSSSS  IIIIIIIIII    |
+[22:51:36] [Info]          |    Y:::::Y       Y:::::Y  SS:::::::::::::::S I::::::::I    |
+[22:51:36] [Info]          |    Y:::::Y       Y:::::Y S:::::SSSSSS::::::S I::::::::I    |
+[22:51:36] [Info]          |    Y::::::Y     Y::::::Y S:::::S     SSSSSSS II::::::II    |
+[22:51:36] [Info]          |    YYY:::::Y   Y:::::YYY S:::::S               I::::I      |
+[22:51:36] [Info]          |       Y:::::Y Y:::::Y    S:::::S               I::::I      |
+[22:51:36] [Info]          |        Y:::::Y:::::Y      S::::SSSS            I::::I      |
+[22:51:36] [Info]          |         Y:::::::::Y        SS::::::SSSSS       I::::I      |
+[22:51:36] [Info]          |          Y:::::::Y           SSS::::::::SS     I::::I      |
+[22:51:36] [Info]          |           Y:::::Y               SSSSSS::::S    I::::I      |
+[22:51:36] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[22:51:36] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[22:51:36] [Info]          |           Y:::::Y        SSSSSSS     S:::::S II::::::II    |
+[22:51:36] [Info]          |        YYYY:::::YYYY     S::::::SSSSSS:::::S I::::::::I    |
+[22:51:36] [Info]          |        Y:::::::::::Y     S:::::::::::::::SS  I::::::::I    |
+[22:51:36] [Info]          |        YYYYYYYYYYYYY      SSSSSSSSSSSSSSS    IIIIIIIIII    |
+[22:51:36] [Info]          |                                                            |
+[22:51:36] [Info]          |                                                            |
+[22:51:36] [Info]          |                      (c) 2021 MPL v1.1                     |
+[22:51:36] [Info]          |            Alex "Y_Less" Cole and contributors.            |
+[22:51:36] [Info]          |                                                            |
+[22:51:36] [Info]          |                                                            |
+[22:51:36] [Info]          ==============================================================
+[22:51:36] [Info]  
+[22:51:36] [Info]  
+[22:51:36] [Info]  ========================================== 
+[22:51:36] [Info]  |                                        | 
+[22:51:36] [Info]  |   Generating code, this may take a     | 
+[22:51:36] [Info]  |  little bit of time.  Note that this   | 
+[22:51:36] [Info]  |  code generation works best with the   | 
+[22:51:36] [Info]  |     JIT plugin, which you are not      | 
+[22:51:36] [Info]  |     currently using.  Get it here:     | 
+[22:51:36] [Info]  |                                        | 
+[22:51:36] [Info]  |       https://git.io/jit-plugin        | 
+[22:51:36] [Info]  |                                        | 
+[22:51:36] [Info]  |             Please wait...             | 
+[22:51:37] [Info]  |                                        | 
+[22:51:37] [Info]  |             Done in 482ms!             | 
+[22:51:37] [Info]  |                                        | 
+[22:51:37] [Info]  ========================================== 
+[22:51:37] [Info]  |                                        | 
+[22:51:37] [Info]  | Server:      open.mp 1.0.1.2409 (Wind  | 
+[22:51:37] [Info]  | Started:     25 Jul 2025 - 22:51:36    | 
+[22:51:37] [Info]  |                                        | 
+[22:51:37] [Info]  | Compiler:    3.10.11 (Windows)         | 
+[22:51:37] [Info]  | Includes:    samp-stdlib v037030       | 
+[22:51:37] [Info]  | Codepage:    <none>                    | 
+[22:51:37] [Info]  | Built:       25 Jul 2025 - 19:08:42    | 
+[22:51:37] [Info]  |                                        | 
+[22:51:37] [Info]  | YSI:         v5.07.3082                | 
+[22:51:37] [Info]  | Master:      -1                        | 
+[22:51:37] [Info]  |                                        | 
+[22:51:37] [Info]  | JIT:         <none>                    | 
+[22:51:37] [Info]  | Crashdetect: <none>                    | 
+[22:51:37] [Info]  |                                        | 
+[22:51:37] [Info]  ========================================== 
+[22:51:37] [Info]  
+[22:51:37] [Info]  
+[22:51:37] [Info] [MySQL] Estabelecendo conexão com banco de dados MySQL...
+[22:51:49] [Info] [MySQL] Conexão com o banco de dados estabelecida com sucesso em (11849 ms)!
+
+[22:51:49] [Info] Unknown command or variable: name SupremoRPG (PC/ANDROID)
+[22:51:49] [Info] Unknown command or variable: network.acks_limit 12000
+[22:51:49] [Info] Unknown command or variable: network.message_hole_limit 12000
+[22:51:49] [Info] Setting server language to: "Português | Brasil"
+[22:51:49] [Info] Unknown command or variable: game.map Português/PT | Brasil
+[22:51:49] [Info] Legacy Network started on port 7777
+[22:51:49] [Info] -> 0000 : Administradores carregados.
+[22:51:49] [Info] -> 0007 : Helpers carregados.
+[22:51:49] [Info] -> 0000 : Locutores carregados.
+[22:51:49] [Info] -> 0003 : YouTubers carregados.
+[22:51:49] [Info] ERROR: 1146. Table 'database.hostname' doesn't exist, callback: CarregarHostName, query: SELECT * FROM `hostname`;
+[22:51:49] [Info] -> 0000 : Sistemas configurados carregados.
+[22:51:49] [Info] -> 0005 : Mapas carregados.
+[22:51:49] [Info] -> 0000 : Pichações carregados.
+[22:51:49] [Info] -> 0026 : Roubos carregados.
+[22:51:49] [Info] -> 0000 : Itens da Loja carregados.
+[22:51:49] [Info] -> 0000 : Impostos carregados.
+[22:51:49] [Info] -> 0001 : Anúncios de Moedas carregados.
+[22:51:49] [Info] -> 0003 : Anúncios de Itens carregados.
+[22:51:49] [Info] -> 0003 : Rifas carregadas.
+[22:51:49] [Info] -> 0000 : Grafites carregados.
+[22:51:49] [Info] ERROR: 1146. Table 'database.portoes' doesn't exist, callback: CarregarPortoes, query: SELECT * FROM `portoes`;
+[22:51:49] [Info] -> 0000 : Objetos carregados.
+[22:51:49] [Info] -> 0006 : Caixas de Equipamentos carregados.
+[22:51:49] [Info] -> 0003 : Baús de Itens carregados.
+[22:51:49] [Info] -> 0000 : Mudas de Maconhas carregados.
+[22:51:49] [Info] -> 0000 : Casas carregadas.
+[22:51:49] [Info] -> 0000 : Empresas carregadas.
+[22:51:49] [Info] -> 0017 : Empresas sem Interior carregadas.
+[22:51:49] [Info] -> 0000 : Fazendas carregadas.
+[22:51:49] [Info] -> 0026 : Organizações carregados.
+[22:51:49] [Info] -> 0026 : Black List das Organizações carregados.
+[22:51:49] [Info] -> 0000 : Veículos apreendidos foram carregados.
+[22:51:49] [Info] -> 0001 : Desmanches carregados.
+[22:51:49] [Info] -> 0006 : Famílias carregadas.
+[22:51:49] [Info] ---------------------------------------------------------------------------
+[22:51:49] [Info] [Servidor ON] Todas informações do servidor foram carregadas com sucesso em (12698 ms)!
+[22:51:50] [Info] Failed to announce legacy network to open.mp list
+[22:52:08] [Info] [connection] incoming connection: 127.0.0.1:60304 id: 0
+[22:52:08] [Info] [join] Yoshii has joined the server (0:127.0.0.1)
+[22:52:29] [Info] [part] Yoshii has left the server (0:0)
+[22:52:52] [Info] [connection] incoming connection: 127.0.0.1:58169 id: 0
+[22:52:52] [Info] [join] Yoshii has joined the server (0:127.0.0.1)
+Starting open.mp server (1.0.1.2409) from commit dcd0190a91e67c99217e8ed3254baeb86733a0e4
+Loading component Actors.dll
+	Successfully loaded component Actors (1.0.1.2409) with UID c81ca021eae2ad5c
+Loading component Checkpoints.dll
+	Successfully loaded component Checkpoints (1.0.1.2409) with UID 44a937350d611dde
+Loading component Classes.dll
+	Successfully loaded component Classes (1.0.1.2409) with UID 8cfb3183976da208
+Loading component Console.dll
+	Successfully loaded component Console (1.0.1.2409) with UID bfa24e49d0c95ee4
+Loading component CustomModels.dll
+	Successfully loaded component CustomModels (1.0.1.2409) with UID 15e3cb1e7c77ffff
+Loading component Databases.dll
+	Successfully loaded component Databases (1.0.1.2409) with UID 80092e7eb5821a96
+Loading component Dialogs.dll
+	Successfully loaded component Dialogs (1.0.1.2409) with UID 44a111350d611dde
+Loading component discord-connector.dll
+	Successfully loaded component discord-connector (0.3.6.1) with UID 493dfe4f6ea1841f
+Loading component Fixes.dll
+	Successfully loaded component Fixes (1.0.1.2409) with UID b5c615eff0329ff7
+Loading component GangZones.dll
+	Successfully loaded component GangZones (1.0.1.2409) with UID b3351d11ee8d8056
+Loading component LegacyConfig.dll
+	Successfully loaded component LegacyConfig (1.0.1.2409) with UID 24ef6216838f9ffc
+Loading component LegacyNetwork.dll
+	Successfully loaded component RakNetLegacyNetwork (1.0.1.2409) with UID ea9799fd79cf8442
+Loading component Menus.dll
+	Successfully loaded component Menus (1.0.1.2409) with UID 621e219eb97ee0b2
+Loading component Objects.dll
+	Successfully loaded component Objects (1.0.1.2409) with UID 59f8415f72da6160
+Loading component Pawn.dll
+	Successfully loaded component Pawn (1.0.1.2409) with UID 78906cd9f19c36a6
+Loading component pawncmd.dll
+	Successfully loaded component Pawn.CMD (0.3.4.0) with UID a03b47c907a96c29
+Loading component pawnraknet.dll
+	Successfully loaded component Pawn.RakNet (0.1.6.0) with UID 4a8b15c16d23e42f
+Loading component Pickups.dll
+	Successfully loaded component Pickups (1.0.1.2409) with UID cf304faa363dd971
+Loading component sscanf.dll
+	Successfully loaded component sscanf (2.13.8.0) with UID a1e7c01e55caa1f2
+Loading component TextDraws.dll
+	Successfully loaded component TextDraws (1.0.1.2409) with UID 9b5dc2b1d15c992a
+Loading component TextLabels.dll
+	Successfully loaded component TextLabels (1.0.1.2409) with UID a0c57ea80a009742
+Loading component Timers.dll
+	Successfully loaded component Timers (1.0.1.2409) with UID 2ad8124c5ea257a3
+Loading component Unicode.dll
+	Successfully loaded component Unicode (1.0.1.2409) with UID 8ffb446f8353922b
+Loading component Variables.dll
+	Successfully loaded component Variables (1.0.1.2409) with UID 75e121848bc01fa2
+Loading component Vehicles.dll
+	Successfully loaded component Vehicles (1.0.1.2409) with UID 3f1f62ee9e22ab19
+Loaded 25 component(s) from D:\Supremo RPG\components
+[18:46:23] [Info]  >> discord-connector: bot token not specified in environment variable or server config.
+[18:46:23] [Info] 
+[18:46:23] [Info]  ===============================
+[18:46:23] [Info] 
+[18:46:23] [Info]      sscanf component loaded.   
+[18:46:23] [Info] 
+[18:46:23] [Info]          Version: 2.13.8
+[18:46:23] [Info] 
+[18:46:23] [Info]    (c) 2022 Alex "Y_Less" Cole  
+[18:46:23] [Info] 
+[18:46:23] [Info]  ===============================
+[18:46:23] [Info] 
+[18:46:23] [Info] [Pawn.RakNet] plugin v1.6.0 loading...
+[18:46:23] [Info] [Pawn.RakNet] 
+
+    | Pawn.RakNet 1.6.0 | open.mp | 2016 - 2023
+    |--------------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 16:51:14
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.RakNet/tree/omp
+    |--------------------------------------------------------------
+    | Wiki: https://github.com/katursis/Pawn.RakNet/wiki
+
+[18:46:23] [Info] [Pawn.CMD] plugin v3.4.0 loading...
+[18:46:23] [Info] [Pawn.CMD] 
+
+    | Pawn.CMD 3.4.0 | open.mp | 2016 - 2023
+    |-----------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 17:25:09
+    |----------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.CMD/tree/omp
+
+[18:46:23] [Info] Loading plugin: streamer
+[18:46:23] [Info] 
+
+*** Streamer Plugin v2.9.6 by Incognito loaded ***
+
+[18:46:23] [Info] Loading plugin: mysql
+[18:46:23] [Info]  >> plugin.mysql: R41-4 successfully loaded.
+[18:46:23] [Info] Loading plugin: samp_bcrypt
+[18:46:23] [Info] [SampBcrypt] [info]: Version: 0.4.0
+[18:46:23] [Info] Loading plugin: pawnregex
+[18:46:23] [Info] [Pawn.Regex] plugin v1.2.3 loading...
+[18:46:23] [Info] [Pawn.Regex] 
+
+    | Pawn.Regex 1.2.3 | 2016 - 2021
+    |--------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Sep 26 2021 at 11:59:38
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.Regex
+
+[18:46:23] [Info] Loading plugin: CTime
+[18:46:23] [Info]  
+[18:46:23] [Info]   -----------------------------------
+[18:46:23] [Info]   |  Verificacao de jogadores MOBILE carregada com sucesso! |
+[18:46:23] [Info]   -----------------------------------
+[18:46:23] [Info]  
+[18:46:24] [Warning] Parameter count does not match specifier in `Script_Call`. callback: Iter_OnGameModeInit - fmat:  - count: 3)
+[18:46:24] [Info]  
+[18:46:24] [Info]  
+[18:46:24] [Info]          ==============================================================
+[18:46:24] [Info]          |                                                            |
+[18:46:24] [Info]          |                                                            |
+[18:46:24] [Info]          |    YYYYYYY       YYYYYYY    SSSSSSSSSSSSSSS  IIIIIIIIII    |
+[18:46:24] [Info]          |    Y:::::Y       Y:::::Y  SS:::::::::::::::S I::::::::I    |
+[18:46:24] [Info]          |    Y:::::Y       Y:::::Y S:::::SSSSSS::::::S I::::::::I    |
+[18:46:24] [Info]          |    Y::::::Y     Y::::::Y S:::::S     SSSSSSS II::::::II    |
+[18:46:24] [Info]          |    YYY:::::Y   Y:::::YYY S:::::S               I::::I      |
+[18:46:24] [Info]          |       Y:::::Y Y:::::Y    S:::::S               I::::I      |
+[18:46:24] [Info]          |        Y:::::Y:::::Y      S::::SSSS            I::::I      |
+[18:46:24] [Info]          |         Y:::::::::Y        SS::::::SSSSS       I::::I      |
+[18:46:24] [Info]          |          Y:::::::Y           SSS::::::::SS     I::::I      |
+[18:46:24] [Info]          |           Y:::::Y               SSSSSS::::S    I::::I      |
+[18:46:24] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[18:46:24] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[18:46:24] [Info]          |           Y:::::Y        SSSSSSS     S:::::S II::::::II    |
+[18:46:24] [Info]          |        YYYY:::::YYYY     S::::::SSSSSS:::::S I::::::::I    |
+[18:46:24] [Info]          |        Y:::::::::::Y     S:::::::::::::::SS  I::::::::I    |
+[18:46:24] [Info]          |        YYYYYYYYYYYYY      SSSSSSSSSSSSSSS    IIIIIIIIII    |
+[18:46:24] [Info]          |                                                            |
+[18:46:24] [Info]          |                                                            |
+[18:46:24] [Info]          |                      (c) 2021 MPL v1.1                     |
+[18:46:24] [Info]          |            Alex "Y_Less" Cole and contributors.            |
+[18:46:24] [Info]          |                                                            |
+[18:46:24] [Info]          |                                                            |
+[18:46:24] [Info]          ==============================================================
+[18:46:24] [Info]  
+[18:46:24] [Info]  
+[18:46:24] [Info]  ========================================== 
+[18:46:24] [Info]  |                                        | 
+[18:46:24] [Info]  |   Generating code, this may take a     | 
+[18:46:24] [Info]  |  little bit of time.  Note that this   | 
+[18:46:24] [Info]  |  code generation works best with the   | 
+[18:46:24] [Info]  |     JIT plugin, which you are not      | 
+[18:46:24] [Info]  |     currently using.  Get it here:     | 
+[18:46:24] [Info]  |                                        | 
+[18:46:24] [Info]  |       https://git.io/jit-plugin        | 
+[18:46:24] [Info]  |                                        | 
+[18:46:24] [Info]  |             Please wait...             | 
+[18:46:24] [Info]  |                                        | 
+[18:46:24] [Info]  |             Done in 606ms!             | 
+[18:46:24] [Info]  |                                        | 
+[18:46:24] [Info]  ========================================== 
+[18:46:24] [Info]  |                                        | 
+[18:46:24] [Info]  | Server:      open.mp 1.0.1.2409 (Wind  | 
+[18:46:24] [Info]  | Started:     26 Jul 2025 - 18:46:24    | 
+[18:46:24] [Info]  |                                        | 
+[18:46:24] [Info]  | Compiler:    3.10.11 (Windows)         | 
+[18:46:24] [Info]  | Includes:    samp-stdlib v037030       | 
+[18:46:24] [Info]  | Codepage:    <none>                    | 
+[18:46:24] [Info]  | Built:       25 Jul 2025 - 19:08:42    | 
+[18:46:24] [Info]  |                                        | 
+[18:46:24] [Info]  | YSI:         v5.07.3082                | 
+[18:46:24] [Info]  | Master:      -1                        | 
+[18:46:24] [Info]  |                                        | 
+[18:46:24] [Info]  | JIT:         <none>                    | 
+[18:46:24] [Info]  | Crashdetect: <none>                    | 
+[18:46:24] [Info]  |                                        | 
+[18:46:24] [Info]  ========================================== 
+[18:46:24] [Info]  
+[18:46:24] [Info]  
+[18:46:24] [Info] [MySQL] Estabelecendo conexão com banco de dados MySQL...
+[18:46:24] [Info] [MySQL] Conexão com o banco de dados estabelecida com sucesso em (95 ms)!
+
+[18:46:25] [Info] Unknown command or variable: name SupremoRPG (PC/ANDROID)
+[18:46:25] [Info] Unknown command or variable: network.acks_limit 12000
+[18:46:25] [Info] Unknown command or variable: network.message_hole_limit 12000
+[18:46:25] [Info] Setting server language to: "Português | Brasil"
+[18:46:25] [Info] Unknown command or variable: game.map Português/PT | Brasil
+[18:46:25] [Info] Legacy Network started on port 7777
+[18:46:25] [Info] -> 0000 : Administradores carregados.
+[18:46:25] [Info] -> 0007 : Helpers carregados.
+[18:46:25] [Info] -> 0000 : Locutores carregados.
+[18:46:25] [Info] -> 0003 : YouTubers carregados.
+[18:46:25] [Info] ERROR: 1146. Table 'database.hostname' doesn't exist, callback: CarregarHostName, query: SELECT * FROM `hostname`;
+[18:46:25] [Info] -> 0043 : Sistemas configurados carregados.
+[18:46:25] [Info] -> 0005 : Mapas carregados.
+[18:46:25] [Info] -> 0000 : Pichações carregados.
+[18:46:25] [Info] -> 0026 : Roubos carregados.
+[18:46:25] [Info] -> 0000 : Itens da Loja carregados.
+[18:46:25] [Info] -> 0000 : Impostos carregados.
+[18:46:25] [Info] -> 0001 : Anúncios de Moedas carregados.
+[18:46:25] [Info] -> 0003 : Anúncios de Itens carregados.
+[18:46:25] [Info] -> 0003 : Rifas carregadas.
+[18:46:25] [Info] -> 0000 : Grafites carregados.
+[18:46:25] [Info] ERROR: 1146. Table 'database.portoes' doesn't exist, callback: CarregarPortoes, query: SELECT * FROM `portoes`;
+[18:46:25] [Info] -> 0000 : Objetos carregados.
+[18:46:25] [Info] -> 0006 : Caixas de Equipamentos carregados.
+[18:46:25] [Info] -> 0003 : Baús de Itens carregados.
+[18:46:25] [Info] -> 0000 : Mudas de Maconhas carregados.
+[18:46:25] [Info] -> 0000 : Casas carregadas.
+[18:46:25] [Info] -> 0000 : Empresas carregadas.
+[18:46:25] [Info] -> 0017 : Empresas sem Interior carregadas.
+[18:46:25] [Info] -> 0000 : Fazendas carregadas.
+[18:46:25] [Info] -> 0026 : Organizações carregados.
+[18:46:25] [Info] -> 0026 : Black List das Organizações carregados.
+[18:46:25] [Info] -> 0000 : Veículos apreendidos foram carregados.
+[18:46:25] [Info] -> 0001 : Desmanches carregados.
+[18:46:25] [Info] -> 0006 : Famílias carregadas.
+[18:46:25] [Info] ---------------------------------------------------------------------------
+[18:46:25] [Info] [Servidor ON] Todas informações do servidor foram carregadas com sucesso em (755 ms)!
+[18:46:26] [Info] Failed to announce legacy network to open.mp list
+[18:48:02] [Info] [connection] incoming connection: 127.0.0.1:62772 id: 0
+[18:48:02] [Info] [join] Yoshii has joined the server (0:127.0.0.1)
+[18:52:44] [Info] [part] Yoshii has left the server (0:1)
+[19:11:06] [Info] [Pawn.RakNet] plugin unloaded
+[19:11:06] [Info] discord-connector: Unloading componment...
+Starting open.mp server (1.0.1.2409) from commit dcd0190a91e67c99217e8ed3254baeb86733a0e4
+Loading component Actors.dll
+	Successfully loaded component Actors (1.0.1.2409) with UID c81ca021eae2ad5c
+Loading component Checkpoints.dll
+	Successfully loaded component Checkpoints (1.0.1.2409) with UID 44a937350d611dde
+Loading component Classes.dll
+	Successfully loaded component Classes (1.0.1.2409) with UID 8cfb3183976da208
+Loading component Console.dll
+	Successfully loaded component Console (1.0.1.2409) with UID bfa24e49d0c95ee4
+Loading component CustomModels.dll
+	Successfully loaded component CustomModels (1.0.1.2409) with UID 15e3cb1e7c77ffff
+Loading component Databases.dll
+	Successfully loaded component Databases (1.0.1.2409) with UID 80092e7eb5821a96
+Loading component Dialogs.dll
+	Successfully loaded component Dialogs (1.0.1.2409) with UID 44a111350d611dde
+Loading component discord-connector.dll
+	Successfully loaded component discord-connector (0.3.6.1) with UID 493dfe4f6ea1841f
+Loading component Fixes.dll
+	Successfully loaded component Fixes (1.0.1.2409) with UID b5c615eff0329ff7
+Loading component GangZones.dll
+	Successfully loaded component GangZones (1.0.1.2409) with UID b3351d11ee8d8056
+Loading component LegacyConfig.dll
+	Successfully loaded component LegacyConfig (1.0.1.2409) with UID 24ef6216838f9ffc
+Loading component LegacyNetwork.dll
+	Successfully loaded component RakNetLegacyNetwork (1.0.1.2409) with UID ea9799fd79cf8442
+Loading component Menus.dll
+	Successfully loaded component Menus (1.0.1.2409) with UID 621e219eb97ee0b2
+Loading component Objects.dll
+	Successfully loaded component Objects (1.0.1.2409) with UID 59f8415f72da6160
+Loading component Pawn.dll
+	Successfully loaded component Pawn (1.0.1.2409) with UID 78906cd9f19c36a6
+Loading component pawncmd.dll
+	Successfully loaded component Pawn.CMD (0.3.4.0) with UID a03b47c907a96c29
+Loading component pawnraknet.dll
+	Successfully loaded component Pawn.RakNet (0.1.6.0) with UID 4a8b15c16d23e42f
+Loading component Pickups.dll
+	Successfully loaded component Pickups (1.0.1.2409) with UID cf304faa363dd971
+Loading component sscanf.dll
+	Successfully loaded component sscanf (2.13.8.0) with UID a1e7c01e55caa1f2
+Loading component TextDraws.dll
+	Successfully loaded component TextDraws (1.0.1.2409) with UID 9b5dc2b1d15c992a
+Loading component TextLabels.dll
+	Successfully loaded component TextLabels (1.0.1.2409) with UID a0c57ea80a009742
+Loading component Timers.dll
+	Successfully loaded component Timers (1.0.1.2409) with UID 2ad8124c5ea257a3
+Loading component Unicode.dll
+	Successfully loaded component Unicode (1.0.1.2409) with UID 8ffb446f8353922b
+Loading component Variables.dll
+	Successfully loaded component Variables (1.0.1.2409) with UID 75e121848bc01fa2
+Loading component Vehicles.dll
+	Successfully loaded component Vehicles (1.0.1.2409) with UID 3f1f62ee9e22ab19
+Loaded 25 component(s) from D:\Supremo RPG\components
+[19:11:29] [Info]  >> discord-connector: bot token not specified in environment variable or server config.
+[19:11:29] [Info] 
+[19:11:29] [Info]  ===============================
+[19:11:29] [Info] 
+[19:11:29] [Info]      sscanf component loaded.   
+[19:11:29] [Info] 
+[19:11:29] [Info]          Version: 2.13.8
+[19:11:29] [Info] 
+[19:11:29] [Info]    (c) 2022 Alex "Y_Less" Cole  
+[19:11:29] [Info] 
+[19:11:29] [Info]  ===============================
+[19:11:29] [Info] 
+[19:11:29] [Info] [Pawn.RakNet] plugin v1.6.0 loading...
+[19:11:29] [Info] [Pawn.RakNet] 
+
+    | Pawn.RakNet 1.6.0 | open.mp | 2016 - 2023
+    |--------------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 16:51:14
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.RakNet/tree/omp
+    |--------------------------------------------------------------
+    | Wiki: https://github.com/katursis/Pawn.RakNet/wiki
+
+[19:11:29] [Info] [Pawn.CMD] plugin v3.4.0 loading...
+[19:11:29] [Info] [Pawn.CMD] 
+
+    | Pawn.CMD 3.4.0 | open.mp | 2016 - 2023
+    |-----------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 17:25:09
+    |----------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.CMD/tree/omp
+
+[19:11:29] [Info] Loading plugin: streamer
+[19:11:29] [Info] 
+
+*** Streamer Plugin v2.9.6 by Incognito loaded ***
+
+[19:11:29] [Info] Loading plugin: mysql
+[19:11:29] [Info]  >> plugin.mysql: R41-4 successfully loaded.
+[19:11:29] [Info] Loading plugin: samp_bcrypt
+[19:11:29] [Info] [SampBcrypt] [info]: Version: 0.4.0
+[19:11:29] [Info] Loading plugin: pawnregex
+[19:11:29] [Info] [Pawn.Regex] plugin v1.2.3 loading...
+[19:11:29] [Info] [Pawn.Regex] 
+
+    | Pawn.Regex 1.2.3 | 2016 - 2021
+    |--------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Sep 26 2021 at 11:59:38
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.Regex
+
+[19:11:29] [Info] Loading plugin: CTime
+[19:11:29] [Info]  
+[19:11:29] [Info]   -----------------------------------
+[19:11:29] [Info]   |  Verificacao de jogadores MOBILE carregada com sucesso! |
+[19:11:29] [Info]   -----------------------------------
+[19:11:29] [Info]  
+[19:11:30] [Warning] Parameter count does not match specifier in `Script_Call`. callback: Iter_OnGameModeInit - fmat:  - count: 3)
+[19:11:30] [Info]  
+[19:11:30] [Info]  
+[19:11:30] [Info]          ==============================================================
+[19:11:30] [Info]          |                                                            |
+[19:11:30] [Info]          |                                                            |
+[19:11:30] [Info]          |    YYYYYYY       YYYYYYY    SSSSSSSSSSSSSSS  IIIIIIIIII    |
+[19:11:30] [Info]          |    Y:::::Y       Y:::::Y  SS:::::::::::::::S I::::::::I    |
+[19:11:30] [Info]          |    Y:::::Y       Y:::::Y S:::::SSSSSS::::::S I::::::::I    |
+[19:11:30] [Info]          |    Y::::::Y     Y::::::Y S:::::S     SSSSSSS II::::::II    |
+[19:11:30] [Info]          |    YYY:::::Y   Y:::::YYY S:::::S               I::::I      |
+[19:11:30] [Info]          |       Y:::::Y Y:::::Y    S:::::S               I::::I      |
+[19:11:30] [Info]          |        Y:::::Y:::::Y      S::::SSSS            I::::I      |
+[19:11:30] [Info]          |         Y:::::::::Y        SS::::::SSSSS       I::::I      |
+[19:11:30] [Info]          |          Y:::::::Y           SSS::::::::SS     I::::I      |
+[19:11:30] [Info]          |           Y:::::Y               SSSSSS::::S    I::::I      |
+[19:11:30] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[19:11:30] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[19:11:30] [Info]          |           Y:::::Y        SSSSSSS     S:::::S II::::::II    |
+[19:11:30] [Info]          |        YYYY:::::YYYY     S::::::SSSSSS:::::S I::::::::I    |
+[19:11:30] [Info]          |        Y:::::::::::Y     S:::::::::::::::SS  I::::::::I    |
+[19:11:30] [Info]          |        YYYYYYYYYYYYY      SSSSSSSSSSSSSSS    IIIIIIIIII    |
+[19:11:30] [Info]          |                                                            |
+[19:11:30] [Info]          |                                                            |
+[19:11:30] [Info]          |                      (c) 2021 MPL v1.1                     |
+[19:11:30] [Info]          |            Alex "Y_Less" Cole and contributors.            |
+[19:11:30] [Info]          |                                                            |
+[19:11:30] [Info]          |                                                            |
+[19:11:30] [Info]          ==============================================================
+[19:11:30] [Info]  
+[19:11:30] [Info]  
+[19:11:30] [Info]  ========================================== 
+[19:11:30] [Info]  |                                        | 
+[19:11:30] [Info]  |   Generating code, this may take a     | 
+[19:11:30] [Info]  |  little bit of time.  Note that this   | 
+[19:11:30] [Info]  |  code generation works best with the   | 
+[19:11:30] [Info]  |     JIT plugin, which you are not      | 
+[19:11:30] [Info]  |     currently using.  Get it here:     | 
+[19:11:30] [Info]  |                                        | 
+[19:11:30] [Info]  |       https://git.io/jit-plugin        | 
+[19:11:30] [Info]  |                                        | 
+[19:11:30] [Info]  |             Please wait...             | 
+[19:11:31] [Info]  |                                        | 
+[19:11:31] [Info]  |             Done in 1179ms!            | 
+[19:11:31] [Info]  |                                        | 
+[19:11:31] [Info]  ========================================== 
+[19:11:31] [Info]  |                                        | 
+[19:11:31] [Info]  | Server:      open.mp 1.0.1.2409 (Wind  | 
+[19:11:31] [Info]  | Started:     26 Jul 2025 - 19:11:30    | 
+[19:11:31] [Info]  |                                        | 
+[19:11:31] [Info]  | Compiler:    3.10.11 (Windows)         | 
+[19:11:31] [Info]  | Includes:    samp-stdlib v037030       | 
+[19:11:31] [Info]  | Codepage:    <none>                    | 
+[19:11:31] [Info]  | Built:       26 Jul 2025 - 19:10:38    | 
+[19:11:31] [Info]  |                                        | 
+[19:11:31] [Info]  | YSI:         v5.07.3082                | 
+[19:11:31] [Info]  | Master:      -1                        | 
+[19:11:31] [Info]  |                                        | 
+[19:11:31] [Info]  | JIT:         <none>                    | 
+[19:11:31] [Info]  | Crashdetect: <none>                    | 
+[19:11:31] [Info]  |                                        | 
+[19:11:31] [Info]  ========================================== 
+[19:11:31] [Info]  
+[19:11:31] [Info]  
+[19:11:31] [Info] [MySQL] Estabelecendo conexão com banco de dados MySQL...
+[19:11:31] [Info] [MySQL] Conexão com o banco de dados estabelecida com sucesso em (105 ms)!
+
+[19:11:31] [Info] Unknown command or variable: name SupremoRPG (PC/ANDROID)
+[19:11:31] [Info] Unknown command or variable: network.acks_limit 12000
+[19:11:31] [Info] Unknown command or variable: network.message_hole_limit 12000
+[19:11:31] [Info] Setting server language to: "Português | Brasil"
+[19:11:31] [Info] Unknown command or variable: game.map Português/PT | Brasil
+[19:11:31] [Info] Legacy Network started on port 7777
+[19:11:31] [Info] -> 0000 : Administradores carregados.
+[19:11:31] [Info] -> 0007 : Helpers carregados.
+[19:11:31] [Info] -> 0000 : Locutores carregados.
+[19:11:31] [Info] -> 0003 : YouTubers carregados.
+[19:11:31] [Info] ERROR: 1146. Table 'database.hostname' doesn't exist, callback: CarregarHostName, query: SELECT * FROM `hostname`;
+[19:11:31] [Info] -> 0043 : Sistemas configurados carregados.
+[19:11:31] [Info] -> 0005 : Mapas carregados.
+[19:11:31] [Info] -> 0000 : Pichações carregados.
+[19:11:31] [Info] -> 0026 : Roubos carregados.
+[19:11:31] [Info] -> 0000 : Itens da Loja carregados.
+[19:11:31] [Info] -> 0000 : Impostos carregados.
+[19:11:31] [Info] -> 0001 : Anúncios de Moedas carregados.
+[19:11:31] [Info] -> 0003 : Anúncios de Itens carregados.
+[19:11:31] [Info] -> 0003 : Rifas carregadas.
+[19:11:31] [Info] -> 0000 : Grafites carregados.
+[19:11:31] [Info] ERROR: 1146. Table 'database.portoes' doesn't exist, callback: CarregarPortoes, query: SELECT * FROM `portoes`;
+[19:11:31] [Info] -> 0000 : Objetos carregados.
+[19:11:31] [Info] -> 0006 : Caixas de Equipamentos carregados.
+[19:11:31] [Info] -> 0003 : Baús de Itens carregados.
+[19:11:31] [Info] -> 0000 : Mudas de Maconhas carregados.
+[19:11:31] [Info] -> 0000 : Casas carregadas.
+[19:11:31] [Info] -> 0020 : Empresas carregadas.
+[19:11:31] [Info] -> 0026 : Empresas sem Interior carregadas.
+[19:11:31] [Info] -> 0040 : Fazendas carregadas.
+[19:11:31] [Info] -> 0026 : Organizações carregados.
+[19:11:31] [Info] -> 0026 : Black List das Organizações carregados.
+[19:11:31] [Info] -> 0000 : Veículos apreendidos foram carregados.
+[19:11:31] [Info] -> 0001 : Desmanches carregados.
+[19:11:32] [Info] -> 0006 : Famílias carregadas.
+[19:11:32] [Info] ---------------------------------------------------------------------------
+[19:11:32] [Info] [Servidor ON] Todas informações do servidor foram carregadas com sucesso em (529 ms)!
+[19:11:32] [Info] Failed to announce legacy network to open.mp list
+[19:11:48] [Info] [connection] incoming connection: 127.0.0.1:65042 id: 0
+[19:11:48] [Info] [join] Yoshii has joined the server (0:127.0.0.1)
+[19:28:18] [Info] [Pawn.RakNet] plugin unloaded
+[19:28:18] [Info] discord-connector: Unloading componment...
+Starting open.mp server (1.0.1.2409) from commit dcd0190a91e67c99217e8ed3254baeb86733a0e4
+Loading component Actors.dll
+	Successfully loaded component Actors (1.0.1.2409) with UID c81ca021eae2ad5c
+Loading component Checkpoints.dll
+	Successfully loaded component Checkpoints (1.0.1.2409) with UID 44a937350d611dde
+Loading component Classes.dll
+	Successfully loaded component Classes (1.0.1.2409) with UID 8cfb3183976da208
+Loading component Console.dll
+	Successfully loaded component Console (1.0.1.2409) with UID bfa24e49d0c95ee4
+Loading component CustomModels.dll
+	Successfully loaded component CustomModels (1.0.1.2409) with UID 15e3cb1e7c77ffff
+Loading component Databases.dll
+	Successfully loaded component Databases (1.0.1.2409) with UID 80092e7eb5821a96
+Loading component Dialogs.dll
+	Successfully loaded component Dialogs (1.0.1.2409) with UID 44a111350d611dde
+Loading component discord-connector.dll
+	Successfully loaded component discord-connector (0.3.6.1) with UID 493dfe4f6ea1841f
+Loading component Fixes.dll
+	Successfully loaded component Fixes (1.0.1.2409) with UID b5c615eff0329ff7
+Loading component GangZones.dll
+	Successfully loaded component GangZones (1.0.1.2409) with UID b3351d11ee8d8056
+Loading component LegacyConfig.dll
+	Successfully loaded component LegacyConfig (1.0.1.2409) with UID 24ef6216838f9ffc
+Loading component LegacyNetwork.dll
+	Successfully loaded component RakNetLegacyNetwork (1.0.1.2409) with UID ea9799fd79cf8442
+Loading component Menus.dll
+	Successfully loaded component Menus (1.0.1.2409) with UID 621e219eb97ee0b2
+Loading component Objects.dll
+	Successfully loaded component Objects (1.0.1.2409) with UID 59f8415f72da6160
+Loading component Pawn.dll
+	Successfully loaded component Pawn (1.0.1.2409) with UID 78906cd9f19c36a6
+Loading component pawncmd.dll
+	Successfully loaded component Pawn.CMD (0.3.4.0) with UID a03b47c907a96c29
+Loading component pawnraknet.dll
+	Successfully loaded component Pawn.RakNet (0.1.6.0) with UID 4a8b15c16d23e42f
+Loading component Pickups.dll
+	Successfully loaded component Pickups (1.0.1.2409) with UID cf304faa363dd971
+Loading component sscanf.dll
+	Successfully loaded component sscanf (2.13.8.0) with UID a1e7c01e55caa1f2
+Loading component TextDraws.dll
+	Successfully loaded component TextDraws (1.0.1.2409) with UID 9b5dc2b1d15c992a
+Loading component TextLabels.dll
+	Successfully loaded component TextLabels (1.0.1.2409) with UID a0c57ea80a009742
+Loading component Timers.dll
+	Successfully loaded component Timers (1.0.1.2409) with UID 2ad8124c5ea257a3
+Loading component Unicode.dll
+	Successfully loaded component Unicode (1.0.1.2409) with UID 8ffb446f8353922b
+Loading component Variables.dll
+	Successfully loaded component Variables (1.0.1.2409) with UID 75e121848bc01fa2
+Loading component Vehicles.dll
+	Successfully loaded component Vehicles (1.0.1.2409) with UID 3f1f62ee9e22ab19
+Loaded 25 component(s) from D:\Supremo RPG\components
+[19:28:25] [Info]  >> discord-connector: bot token not specified in environment variable or server config.
+[19:28:25] [Info] 
+[19:28:25] [Info]  ===============================
+[19:28:25] [Info] 
+[19:28:25] [Info]      sscanf component loaded.   
+[19:28:25] [Info] 
+[19:28:25] [Info]          Version: 2.13.8
+[19:28:25] [Info] 
+[19:28:25] [Info]    (c) 2022 Alex "Y_Less" Cole  
+[19:28:25] [Info] 
+[19:28:25] [Info]  ===============================
+[19:28:25] [Info] 
+[19:28:25] [Info] [Pawn.RakNet] plugin v1.6.0 loading...
+[19:28:25] [Info] [Pawn.RakNet] 
+
+    | Pawn.RakNet 1.6.0 | open.mp | 2016 - 2023
+    |--------------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 16:51:14
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.RakNet/tree/omp
+    |--------------------------------------------------------------
+    | Wiki: https://github.com/katursis/Pawn.RakNet/wiki
+
+[19:28:25] [Info] [Pawn.CMD] plugin v3.4.0 loading...
+[19:28:25] [Info] [Pawn.CMD] 
+
+    | Pawn.CMD 3.4.0 | open.mp | 2016 - 2023
+    |-----------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 17:25:09
+    |----------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.CMD/tree/omp
+
+[19:28:25] [Info] Loading plugin: streamer
+[19:28:25] [Info] 
+
+*** Streamer Plugin v2.9.6 by Incognito loaded ***
+
+[19:28:25] [Info] Loading plugin: mysql
+[19:28:25] [Info]  >> plugin.mysql: R41-4 successfully loaded.
+[19:28:25] [Info] Loading plugin: samp_bcrypt
+[19:28:25] [Info] [SampBcrypt] [info]: Version: 0.4.0
+[19:28:25] [Info] Loading plugin: pawnregex
+[19:28:25] [Info] [Pawn.Regex] plugin v1.2.3 loading...
+[19:28:25] [Info] [Pawn.Regex] 
+
+    | Pawn.Regex 1.2.3 | 2016 - 2021
+    |--------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Sep 26 2021 at 11:59:38
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.Regex
+
+[19:28:25] [Info] Loading plugin: CTime
+[19:28:25] [Info]  
+[19:28:25] [Info]   -----------------------------------
+[19:28:25] [Info]   |  Verificacao de jogadores MOBILE carregada com sucesso! |
+[19:28:25] [Info]   -----------------------------------
+[19:28:25] [Info]  
+[19:28:25] [Warning] Parameter count does not match specifier in `Script_Call`. callback: Iter_OnGameModeInit - fmat:  - count: 3)
+[19:28:25] [Info]  
+[19:28:25] [Info]  
+[19:28:25] [Info]          ==============================================================
+[19:28:25] [Info]          |                                                            |
+[19:28:25] [Info]          |                                                            |
+[19:28:25] [Info]          |    YYYYYYY       YYYYYYY    SSSSSSSSSSSSSSS  IIIIIIIIII    |
+[19:28:25] [Info]          |    Y:::::Y       Y:::::Y  SS:::::::::::::::S I::::::::I    |
+[19:28:25] [Info]          |    Y:::::Y       Y:::::Y S:::::SSSSSS::::::S I::::::::I    |
+[19:28:25] [Info]          |    Y::::::Y     Y::::::Y S:::::S     SSSSSSS II::::::II    |
+[19:28:25] [Info]          |    YYY:::::Y   Y:::::YYY S:::::S               I::::I      |
+[19:28:26] [Info]          |       Y:::::Y Y:::::Y    S:::::S               I::::I      |
+[19:28:26] [Info]          |        Y:::::Y:::::Y      S::::SSSS            I::::I      |
+[19:28:26] [Info]          |         Y:::::::::Y        SS::::::SSSSS       I::::I      |
+[19:28:26] [Info]          |          Y:::::::Y           SSS::::::::SS     I::::I      |
+[19:28:26] [Info]          |           Y:::::Y               SSSSSS::::S    I::::I      |
+[19:28:26] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[19:28:26] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[19:28:26] [Info]          |           Y:::::Y        SSSSSSS     S:::::S II::::::II    |
+[19:28:26] [Info]          |        YYYY:::::YYYY     S::::::SSSSSS:::::S I::::::::I    |
+[19:28:26] [Info]          |        Y:::::::::::Y     S:::::::::::::::SS  I::::::::I    |
+[19:28:26] [Info]          |        YYYYYYYYYYYYY      SSSSSSSSSSSSSSS    IIIIIIIIII    |
+[19:28:26] [Info]          |                                                            |
+[19:28:26] [Info]          |                                                            |
+[19:28:26] [Info]          |                      (c) 2021 MPL v1.1                     |
+[19:28:26] [Info]          |            Alex "Y_Less" Cole and contributors.            |
+[19:28:26] [Info]          |                                                            |
+[19:28:26] [Info]          |                                                            |
+[19:28:26] [Info]          ==============================================================
+[19:28:26] [Info]  
+[19:28:26] [Info]  
+[19:28:26] [Info]  ========================================== 
+[19:28:26] [Info]  |                                        | 
+[19:28:26] [Info]  |   Generating code, this may take a     | 
+[19:28:26] [Info]  |  little bit of time.  Note that this   | 
+[19:28:26] [Info]  |  code generation works best with the   | 
+[19:28:26] [Info]  |     JIT plugin, which you are not      | 
+[19:28:26] [Info]  |     currently using.  Get it here:     | 
+[19:28:26] [Info]  |                                        | 
+[19:28:26] [Info]  |       https://git.io/jit-plugin        | 
+[19:28:26] [Info]  |                                        | 
+[19:28:26] [Info]  |             Please wait...             | 
+[19:28:27] [Info]  |                                        | 
+[19:28:27] [Info]  |             Done in 870ms!             | 
+[19:28:27] [Info]  |                                        | 
+[19:28:27] [Info]  ========================================== 
+[19:28:27] [Info]  |                                        | 
+[19:28:27] [Info]  | Server:      open.mp 1.0.1.2409 (Wind  | 
+[19:28:27] [Info]  | Started:     26 Jul 2025 - 19:28:25    | 
+[19:28:27] [Info]  |                                        | 
+[19:28:27] [Info]  | Compiler:    3.10.11 (Windows)         | 
+[19:28:27] [Info]  | Includes:    samp-stdlib v037030       | 
+[19:28:27] [Info]  | Codepage:    <none>                    | 
+[19:28:27] [Info]  | Built:       26 Jul 2025 - 19:27:20    | 
+[19:28:27] [Info]  |                                        | 
+[19:28:27] [Info]  | YSI:         v5.07.3082                | 
+[19:28:27] [Info]  | Master:      -1                        | 
+[19:28:27] [Info]  |                                        | 
+[19:28:27] [Info]  | JIT:         <none>                    | 
+[19:28:27] [Info]  | Crashdetect: <none>                    | 
+[19:28:27] [Info]  |                                        | 
+[19:28:27] [Info]  ========================================== 
+[19:28:27] [Info]  
+[19:28:27] [Info]  
+[19:28:27] [Info] [MySQL] Estabelecendo conexão com banco de dados MySQL...
+[19:28:27] [Info] [MySQL] Conexão com o banco de dados estabelecida com sucesso em (86 ms)!
+
+[19:28:27] [Info] Unknown command or variable: name SupremoRPG (PC/ANDROID)
+[19:28:27] [Info] Unknown command or variable: network.acks_limit 12000
+[19:28:27] [Info] Unknown command or variable: network.message_hole_limit 12000
+[19:28:27] [Info] Setting server language to: "Português | Brasil"
+[19:28:27] [Info] Unknown command or variable: game.map Português/PT | Brasil
+[19:28:27] [Info] Legacy Network started on port 7777
+[19:28:27] [Info] -> 0000 : Administradores carregados.
+[19:28:27] [Info] -> 0007 : Helpers carregados.
+[19:28:27] [Info] -> 0000 : Locutores carregados.
+[19:28:27] [Info] -> 0003 : YouTubers carregados.
+[19:28:27] [Info] ERROR: 1146. Table 'database.hostname' doesn't exist, callback: CarregarHostName, query: SELECT * FROM `hostname`;
+[19:28:27] [Info] -> 0043 : Sistemas configurados carregados.
+[19:28:27] [Info] -> 0005 : Mapas carregados.
+[19:28:27] [Info] -> 0000 : Pichações carregados.
+[19:28:27] [Info] -> 0026 : Roubos carregados.
+[19:28:27] [Info] -> 0000 : Itens da Loja carregados.
+[19:28:27] [Info] -> 0000 : Impostos carregados.
+[19:28:27] [Info] -> 0001 : Anúncios de Moedas carregados.
+[19:28:27] [Info] -> 0003 : Anúncios de Itens carregados.
+[19:28:27] [Info] -> 0003 : Rifas carregadas.
+[19:28:27] [Info] -> 0000 : Grafites carregados.
+[19:28:27] [Info] ERROR: 1146. Table 'database.portoes' doesn't exist, callback: CarregarPortoes, query: SELECT * FROM `portoes`;
+[19:28:27] [Info] -> 0000 : Objetos carregados.
+[19:28:27] [Info] -> 0006 : Caixas de Equipamentos carregados.
+[19:28:27] [Info] -> 0003 : Baús de Itens carregados.
+[19:28:27] [Info] -> 0000 : Mudas de Maconhas carregados.
+[19:28:27] [Info] -> 0000 : Casas carregadas.
+[19:28:27] [Info] -> 0020 : Empresas carregadas.
+[19:28:27] [Info] -> 0026 : Empresas sem Interior carregadas.
+[19:28:27] [Info] -> 0040 : Fazendas carregadas.
+[19:28:27] [Info] -> 0026 : Organizações carregados.
+[19:28:27] [Info] -> 0026 : Black List das Organizações carregados.
+[19:28:27] [Info] -> 0000 : Veículos apreendidos foram carregados.
+[19:28:27] [Info] -> 0001 : Desmanches carregados.
+[19:28:27] [Info] -> 0006 : Famílias carregadas.
+[19:28:27] [Info] ---------------------------------------------------------------------------
+[19:28:27] [Info] [Servidor ON] Todas informações do servidor foram carregadas com sucesso em (708 ms)!
+[19:28:28] [Info] Failed to announce legacy network to open.mp list
+[19:28:49] [Info] [connection] incoming connection: 127.0.0.1:59006 id: 0
+[19:28:49] [Info] [join] Yoshii has joined the server (0:127.0.0.1)
+[19:43:42] [Info] [Pawn.RakNet] plugin unloaded
+[19:43:42] [Info] discord-connector: Unloading componment...
+Starting open.mp server (1.0.1.2409) from commit dcd0190a91e67c99217e8ed3254baeb86733a0e4
+Loading component Actors.dll
+	Successfully loaded component Actors (1.0.1.2409) with UID c81ca021eae2ad5c
+Loading component Checkpoints.dll
+	Successfully loaded component Checkpoints (1.0.1.2409) with UID 44a937350d611dde
+Loading component Classes.dll
+	Successfully loaded component Classes (1.0.1.2409) with UID 8cfb3183976da208
+Loading component Console.dll
+	Successfully loaded component Console (1.0.1.2409) with UID bfa24e49d0c95ee4
+Loading component CustomModels.dll
+	Successfully loaded component CustomModels (1.0.1.2409) with UID 15e3cb1e7c77ffff
+Loading component Databases.dll
+	Successfully loaded component Databases (1.0.1.2409) with UID 80092e7eb5821a96
+Loading component Dialogs.dll
+	Successfully loaded component Dialogs (1.0.1.2409) with UID 44a111350d611dde
+Loading component discord-connector.dll
+	Successfully loaded component discord-connector (0.3.6.1) with UID 493dfe4f6ea1841f
+Loading component Fixes.dll
+	Successfully loaded component Fixes (1.0.1.2409) with UID b5c615eff0329ff7
+Loading component GangZones.dll
+	Successfully loaded component GangZones (1.0.1.2409) with UID b3351d11ee8d8056
+Loading component LegacyConfig.dll
+	Successfully loaded component LegacyConfig (1.0.1.2409) with UID 24ef6216838f9ffc
+Loading component LegacyNetwork.dll
+	Successfully loaded component RakNetLegacyNetwork (1.0.1.2409) with UID ea9799fd79cf8442
+Loading component Menus.dll
+	Successfully loaded component Menus (1.0.1.2409) with UID 621e219eb97ee0b2
+Loading component Objects.dll
+	Successfully loaded component Objects (1.0.1.2409) with UID 59f8415f72da6160
+Loading component Pawn.dll
+	Successfully loaded component Pawn (1.0.1.2409) with UID 78906cd9f19c36a6
+Loading component pawncmd.dll
+	Successfully loaded component Pawn.CMD (0.3.4.0) with UID a03b47c907a96c29
+Loading component pawnraknet.dll
+	Successfully loaded component Pawn.RakNet (0.1.6.0) with UID 4a8b15c16d23e42f
+Loading component Pickups.dll
+	Successfully loaded component Pickups (1.0.1.2409) with UID cf304faa363dd971
+Loading component sscanf.dll
+	Successfully loaded component sscanf (2.13.8.0) with UID a1e7c01e55caa1f2
+Loading component TextDraws.dll
+	Successfully loaded component TextDraws (1.0.1.2409) with UID 9b5dc2b1d15c992a
+Loading component TextLabels.dll
+	Successfully loaded component TextLabels (1.0.1.2409) with UID a0c57ea80a009742
+Loading component Timers.dll
+	Successfully loaded component Timers (1.0.1.2409) with UID 2ad8124c5ea257a3
+Loading component Unicode.dll
+	Successfully loaded component Unicode (1.0.1.2409) with UID 8ffb446f8353922b
+Loading component Variables.dll
+	Successfully loaded component Variables (1.0.1.2409) with UID 75e121848bc01fa2
+Loading component Vehicles.dll
+	Successfully loaded component Vehicles (1.0.1.2409) with UID 3f1f62ee9e22ab19
+Loaded 25 component(s) from D:\Supremo RPG\components
+[19:43:48] [Info]  >> discord-connector: bot token not specified in environment variable or server config.
+[19:43:48] [Info] 
+[19:43:48] [Info]  ===============================
+[19:43:48] [Info] 
+[19:43:48] [Info]      sscanf component loaded.   
+[19:43:48] [Info] 
+[19:43:48] [Info]          Version: 2.13.8
+[19:43:49] [Info] 
+[19:43:49] [Info]    (c) 2022 Alex "Y_Less" Cole  
+[19:43:49] [Info] 
+[19:43:49] [Info]  ===============================
+[19:43:49] [Info] 
+[19:43:49] [Info] [Pawn.RakNet] plugin v1.6.0 loading...
+[19:43:49] [Info] [Pawn.RakNet] 
+
+    | Pawn.RakNet 1.6.0 | open.mp | 2016 - 2023
+    |--------------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 16:51:14
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.RakNet/tree/omp
+    |--------------------------------------------------------------
+    | Wiki: https://github.com/katursis/Pawn.RakNet/wiki
+
+[19:43:49] [Info] [Pawn.CMD] plugin v3.4.0 loading...
+[19:43:49] [Info] [Pawn.CMD] 
+
+    | Pawn.CMD 3.4.0 | open.mp | 2016 - 2023
+    |-----------------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Feb 12 2023 at 17:25:09
+    |----------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.CMD/tree/omp
+
+[19:43:49] [Info] Loading plugin: streamer
+[19:43:49] [Info] 
+
+*** Streamer Plugin v2.9.6 by Incognito loaded ***
+
+[19:43:49] [Info] Loading plugin: mysql
+[19:43:49] [Info]  >> plugin.mysql: R41-4 successfully loaded.
+[19:43:49] [Info] Loading plugin: samp_bcrypt
+[19:43:49] [Info] [SampBcrypt] [info]: Version: 0.4.0
+[19:43:49] [Info] Loading plugin: pawnregex
+[19:43:49] [Info] [Pawn.Regex] plugin v1.2.3 loading...
+[19:43:49] [Info] [Pawn.Regex] 
+
+    | Pawn.Regex 1.2.3 | 2016 - 2021
+    |--------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Sep 26 2021 at 11:59:38
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.Regex
+
+[19:43:49] [Info] Loading plugin: CTime
+[19:43:49] [Info]  
+[19:43:49] [Info]   -----------------------------------
+[19:43:49] [Info]   |  Verificacao de jogadores MOBILE carregada com sucesso! |
+[19:43:49] [Info]   -----------------------------------
+[19:43:49] [Info]  
+[19:43:49] [Warning] Parameter count does not match specifier in `Script_Call`. callback: Iter_OnGameModeInit - fmat:  - count: 3)
+[19:43:49] [Info]  
+[19:43:49] [Info]  
+[19:43:49] [Info]          ==============================================================
+[19:43:49] [Info]          |                                                            |
+[19:43:49] [Info]          |                                                            |
+[19:43:49] [Info]          |    YYYYYYY       YYYYYYY    SSSSSSSSSSSSSSS  IIIIIIIIII    |
+[19:43:49] [Info]          |    Y:::::Y       Y:::::Y  SS:::::::::::::::S I::::::::I    |
+[19:43:49] [Info]          |    Y:::::Y       Y:::::Y S:::::SSSSSS::::::S I::::::::I    |
+[19:43:49] [Info]          |    Y::::::Y     Y::::::Y S:::::S     SSSSSSS II::::::II    |
+[19:43:49] [Info]          |    YYY:::::Y   Y:::::YYY S:::::S               I::::I      |
+[19:43:49] [Info]          |       Y:::::Y Y:::::Y    S:::::S               I::::I      |
+[19:43:49] [Info]          |        Y:::::Y:::::Y      S::::SSSS            I::::I      |
+[19:43:49] [Info]          |         Y:::::::::Y        SS::::::SSSSS       I::::I      |
+[19:43:49] [Info]          |          Y:::::::Y           SSS::::::::SS     I::::I      |
+[19:43:49] [Info]          |           Y:::::Y               SSSSSS::::S    I::::I      |
+[19:43:49] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[19:43:49] [Info]          |           Y:::::Y                    S:::::S   I::::I      |
+[19:43:49] [Info]          |           Y:::::Y        SSSSSSS     S:::::S II::::::II    |
+[19:43:49] [Info]          |        YYYY:::::YYYY     S::::::SSSSSS:::::S I::::::::I    |
+[19:43:49] [Info]          |        Y:::::::::::Y     S:::::::::::::::SS  I::::::::I    |
+[19:43:49] [Info]          |        YYYYYYYYYYYYY      SSSSSSSSSSSSSSS    IIIIIIIIII    |
+[19:43:49] [Info]          |                                                            |
+[19:43:49] [Info]          |                                                            |
+[19:43:49] [Info]          |                      (c) 2021 MPL v1.1                     |
+[19:43:49] [Info]          |            Alex "Y_Less" Cole and contributors.            |
+[19:43:49] [Info]          |                                                            |
+[19:43:49] [Info]          |                                                            |
+[19:43:49] [Info]          ==============================================================
+[19:43:49] [Info]  
+[19:43:49] [Info]  
+[19:43:49] [Info]  ========================================== 
+[19:43:49] [Info]  |                                        | 
+[19:43:49] [Info]  |   Generating code, this may take a     | 
+[19:43:49] [Info]  |  little bit of time.  Note that this   | 
+[19:43:49] [Info]  |  code generation works best with the   | 
+[19:43:49] [Info]  |     JIT plugin, which you are not      | 
+[19:43:49] [Info]  |     currently using.  Get it here:     | 
+[19:43:49] [Info]  |                                        | 
+[19:43:49] [Info]  |       https://git.io/jit-plugin        | 
+[19:43:49] [Info]  |                                        | 
+[19:43:49] [Info]  |             Please wait...             | 
+[19:43:50] [Info]  |                                        | 
+[19:43:50] [Info]  |             Done in 1125ms!            | 
+[19:43:50] [Info]  |                                        | 
+[19:43:50] [Info]  ========================================== 
+[19:43:50] [Info]  |                                        | 
+[19:43:50] [Info]  | Server:      open.mp 1.0.1.2409 (Wind  | 
+[19:43:50] [Info]  | Started:     26 Jul 2025 - 19:43:49    | 
+[19:43:50] [Info]  |                                        | 
+[19:43:50] [Info]  | Compiler:    3.10.11 (Windows)         | 
+[19:43:50] [Info]  | Includes:    samp-stdlib v037030       | 
+[19:43:50] [Info]  | Codepage:    <none>                    | 
+[19:43:50] [Info]  | Built:       26 Jul 2025 - 19:43:06    | 
+[19:43:50] [Info]  |                                        | 
+[19:43:50] [Info]  | YSI:         v5.07.3082                | 
+[19:43:50] [Info]  | Master:      -1                        | 
+[19:43:50] [Info]  |                                        | 
+[19:43:50] [Info]  | JIT:         <none>                    | 
+[19:43:50] [Info]  | Crashdetect: <none>                    | 
+[19:43:50] [Info]  |                                        | 
+[19:43:50] [Info]  ========================================== 
+[19:43:50] [Info]  
+[19:43:50] [Info]  
+[19:43:50] [Info] [MySQL] Estabelecendo conexão com banco de dados MySQL...
+[19:43:50] [Info] [MySQL] Conexão com o banco de dados estabelecida com sucesso em (96 ms)!
+
+[19:43:50] [Info] Unknown command or variable: name SupremoRPG (PC/ANDROID)
+[19:43:50] [Info] Unknown command or variable: network.acks_limit 12000
+[19:43:50] [Info] Unknown command or variable: network.message_hole_limit 12000
+[19:43:51] [Info] Setting server language to: "Português | Brasil"
+[19:43:51] [Info] Unknown command or variable: game.map Português/PT | Brasil
+[19:43:51] [Info] Legacy Network started on port 7777
+[19:43:51] [Info] -> 0000 : Administradores carregados.
+[19:43:51] [Info] -> 0007 : Helpers carregados.
+[19:43:51] [Info] -> 0000 : Locutores carregados.
+[19:43:51] [Info] -> 0003 : YouTubers carregados.
+[19:43:51] [Info] ERROR: 1146. Table 'database.hostname' doesn't exist, callback: CarregarHostName, query: SELECT * FROM `hostname`;
+[19:43:51] [Info] -> 0043 : Sistemas configurados carregados.
+[19:43:51] [Info] -> 0005 : Mapas carregados.
+[19:43:51] [Info] -> 0000 : Pichações carregados.
+[19:43:51] [Info] -> 0026 : Roubos carregados.
+[19:43:51] [Info] -> 0000 : Itens da Loja carregados.
+[19:43:51] [Info] -> 0000 : Impostos carregados.
+[19:43:51] [Info] -> 0001 : Anúncios de Moedas carregados.
+[19:43:51] [Info] -> 0003 : Anúncios de Itens carregados.
+[19:43:51] [Info] -> 0003 : Rifas carregadas.
+[19:43:51] [Info] -> 0000 : Grafites carregados.
+[19:43:51] [Info] ERROR: 1146. Table 'database.portoes' doesn't exist, callback: CarregarPortoes, query: SELECT * FROM `portoes`;
+[19:43:51] [Info] -> 0000 : Objetos carregados.
+[19:43:51] [Info] -> 0006 : Caixas de Equipamentos carregados.
+[19:43:51] [Info] -> 0003 : Baús de Itens carregados.
+[19:43:51] [Info] -> 0000 : Mudas de Maconhas carregados.
+[19:43:51] [Info] -> 0000 : Casas carregadas.
+[19:43:51] [Info] -> 0020 : Empresas carregadas.
+[19:43:51] [Info] -> 0026 : Empresas sem Interior carregadas.
+[19:43:51] [Info] -> 0040 : Fazendas carregadas.
+[19:43:51] [Info] -> 0026 : Organizações carregados.
+[19:43:51] [Info] -> 0026 : Black List das Organizações carregados.
+[19:43:51] [Info] -> 0000 : Veículos apreendidos foram carregados.
+[19:43:51] [Info] -> 0001 : Desmanches carregados.
+[19:43:51] [Info] -> 0006 : Famílias carregadas.
+[19:43:51] [Info] ---------------------------------------------------------------------------
+[19:43:51] [Info] [Servidor ON] Todas informações do servidor foram carregadas com sucesso em (743 ms)!
+[19:43:52] [Info] Failed to announce legacy network to open.mp list
+[19:44:10] [Info] [connection] incoming connection: 127.0.0.1:49551 id: 0
+[19:44:10] [Info] [join] Yoshii has joined the server (0:127.0.0.1)
+[19:45:01] [Info] [part] Yoshii has left the server (0:0)
+[19:45:09] [Info] [connection] incoming connection: 127.0.0.1:55722 id: 0
+[19:45:09] [Info] [join] Yoshii has joined the server (0:127.0.0.1)
+[19:46:43] [Info] [part] Yoshii has left the server (0:1)
+[19:56:04] [Info] [Pawn.RakNet] plugin unloaded
+[19:56:04] [Info] discord-connector: Unloading componment...
