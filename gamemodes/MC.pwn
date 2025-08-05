@@ -101739,14 +101739,24 @@ RP::CloseSalario(playerid)
 
 	// Esconder o texto de salário
 
-	Loop:i(0, 9)
+	// DESTRUIR PlayerTextDraws (0 a 7)
+	Loop:i(0, 8)
 	{
- 		PlayerTextDrawDestroy(playerid, TextSalarioPlayer[playerid][i]);
-	    TextDrawHideForPlayer(playerid, TextSalario[i]);
+		if(TextSalarioPlayer[playerid][i] != PlayerText:INVALID_TEXT_DRAW)
+		{
+			PlayerTextDrawHide(playerid, TextSalarioPlayer[playerid][i]);
+			PlayerTextDrawDestroy(playerid, TextSalarioPlayer[playerid][i]);
+			TextSalarioPlayer[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+		}
+	}
+
+	// ESCONDER TextDraws Globais (0 a 22)
+	Loop:i(0, 23)
+	{
+		TextDrawHideForPlayer(playerid, TextSalario[i]);
 	}
 	return 1;
 }
-
 stock strtok(const string[], &index)
 {
 	new length = strlen(string);

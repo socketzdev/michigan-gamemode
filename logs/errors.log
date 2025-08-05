@@ -1,8 +1,8 @@
-[05/08/2025 15:12:09] [plugins/mysql] CConnection::CConnection - establishing connection to MySQL database failed: #1049 'Unknown database 'music''
-[05/08/2025 15:12:09] [plugins/mysql] CConnection::CConnection - establishing connection to MySQL database failed: #1049 'Unknown database 'music''
-[05/08/2025 15:12:09] [plugins/mysql] CConnection::CConnection - establishing connection to MySQL database failed: #1049 'Unknown database 'music''
-[05/08/2025 15:12:09] [plugins/mysql] CConnection::CConnection - establishing connection to MySQL database failed: #1049 'Unknown database 'music''
-[05/08/2025 15:12:10] [plugins/mysql] mysql_tquery: callback error: callback "CarregarTickets" does not exist
-[05/08/2025 15:12:10] [plugins/mysql] error #1146 while executing query "SELECT * FROM `hostname`;": Table 'database.hostname' doesn't exist
-[05/08/2025 15:12:10] [plugins/mysql] error #1146 while executing query "SELECT * FROM `portoes`;": Table 'database.portoes' doesn't exist
-[05/08/2025 15:12:10] [plugins/mysql] cache_get_value_name_int: field 'item_caixaSPM' not found
+[05/08/2025 15:32:16] [plugins/mysql] CConnection::CConnection - establishing connection to MySQL database failed: #1049 'Unknown database 'music''
+[05/08/2025 15:32:16] [plugins/mysql] CConnection::CConnection - establishing connection to MySQL database failed: #1049 'Unknown database 'music''
+[05/08/2025 15:32:16] [plugins/mysql] CConnection::CConnection - establishing connection to MySQL database failed: #1049 'Unknown database 'music''
+[05/08/2025 15:32:16] [plugins/mysql] CConnection::CConnection - establishing connection to MySQL database failed: #1049 'Unknown database 'music''
+[05/08/2025 15:32:17] [plugins/mysql] mysql_tquery: callback error: callback "CarregarTickets" does not exist
+[05/08/2025 15:32:17] [plugins/mysql] error #1146 while executing query "SELECT * FROM `hostname`;": Table 'database.hostname' doesn't exist
+[05/08/2025 15:32:17] [plugins/mysql] error #1146 while executing query "SELECT * FROM `portoes`;": Table 'database.portoes' doesn't exist
+[05/08/2025 15:32:17] [plugins/mysql] cache_get_value_name_int: field 'item_caixaSPM' not found
