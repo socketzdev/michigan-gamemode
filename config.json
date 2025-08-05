@@ -50,7 +50,7 @@
     },
     "max_bots": 400,
     "max_players": 400,
-    "name": "Supremo RPG",
+    "name": "Michigan RPG",
     "network": {
         "acks_limit": 3000,
         "aiming_sync_rate": 30,
@@ -84,7 +84,7 @@
             "CTime"
         ],
         "main_scripts": [
-            "SPM"
+            "MC"
         ],
         "side_scripts": [
             "filterscripts/CA.amx"
@@ -92,12 +92,12 @@
     },
     "rcon": {
         "allow_teleport": false,
-        "enable": false,
+        "enable": true,
         "password": "18181533"
     },
     "sleep": 5.0,
     "use_dyn_ticks": true,
-    "website": "supremorpg.com",
+    "website": "sampmichigan.com",
     "sampvoice": {
         "port": 2020,
         "threads": 4

@@ -168,9 +168,9 @@ new bool:Servidor_entravel = false;
 //------------------------------- RCON -----------------------------------------
 new RCONNames[][MAX_PLAYER_NAME] =
 {
-    {"Yoshii"},
-    {"jdkDollar"},
-    {"Berlim"}
+    {"Socket"},
+    {"Since"},
+    {"Since"}
 };
 
 //========================= Variaveis ==========================================
@@ -654,7 +654,7 @@ public CarregarDanosArmas()
 
 stock SpecAeroMessage(playerid, const msg[])
 {
-    return SendClientMessage(playerid, COR_LIGHTRED, "{9370DB}[SupremoPlane] - {FFFFFF}%s", msg);
+    return SendClientMessage(playerid, COR_LIGHTRED, "{9370DB}[MichiganPlane] - {FFFFFF}%s", msg);
 }
 
 forward PlayerUpdate1000(playerid);
@@ -1376,8 +1376,8 @@ new Text:TextTV[3];
 new Text:textBalaoInv[2];
 new Text:TextBarraquinha[9];
 new Text:textMapa[15];
-new Text:TextSalario[10];
-new Text:textSupremo;
+new Text:TextSalario[22];
+new Text:textMichigan;
 new Text:textAdmON[3];
 new Text:textAdmOFF[3];
 new Text:textTelaMorte[3]
@@ -1423,7 +1423,7 @@ new PlayerText:IconeFS[MAX_PLAYERS][3];
 new PlayerText:TextConcessionariaPlayer[MAX_PLAYERS][5];                        // Convertido para destroyer
 new PlayerText:TextJobPlayer[MAX_PLAYERS][2];
 new PlayerText:textBalaoInvPlayer[MAX_PLAYERS];
-new PlayerText:TextSalarioPlayer[MAX_PLAYERS][10];
+new PlayerText:TextSalarioPlayer[MAX_PLAYERS][8];
 new PlayerText:textCorridaPlayer[MAX_PLAYERS][1];
 new PlayerText:textPrisaoPlayer[MAX_PLAYERS][2];
 new PlayerText:textFomeSedePlayer3[MAX_PLAYERS][4];
@@ -2836,8 +2836,8 @@ CMD:mudarfreq(playerid, const params[])
 
 		new id = GetFamIndex(GetPlayerFamilia(playerid));
 
-		if(!Comparar("Supremo", FamiliaInfo[id][fNome]))
-		    return SendMensagemErro(playerid, "Somente membros da Família 'Supremo' podem usar esta frequência.");
+		if(!Comparar("Michigan", FamiliaInfo[id][fNome]))
+		    return SendMensagemErro(playerid, "Somente membros da Família 'Michigan' podem usar esta frequência.");
 	}
 
 	if(!Iter_Contains(forRadinho, playerid))
@@ -4195,7 +4195,7 @@ new InfoRoubo[][enum_InfoRoubo] =
 	{!"do Návio Naufragado", 180, 0, 0, 220, 700000/2, 150000, 2, INVALID_STREAMER_ID, INVALID_STREAMER_ID, INVALID_3DTEXT_ID, {-2466.8615, 3517.1931, 2.0545, 0.0000, 20.8000, -91.1000}, 0, 0}, // Foi
 	{!"da Casa da Moeda", 145, 0, 0, 180, 500000/2, 95000, 1, INVALID_STREAMER_ID, INVALID_STREAMER_ID, INVALID_3DTEXT_ID, {2521.922607, -968.757568, 1020.948974, 0.000000, 0.000000, 0.000000}, 67, 10}, // Foi
 	{!"do Bar SF", 90, 0, 0, 145, 130000/2, 30000, 1, INVALID_STREAMER_ID, INVALID_STREAMER_ID, INVALID_3DTEXT_ID, {495.317596, -80.704376, 998.215515, 0.000000, 0.000000, 270.000000}, 0, 11}, // Foi
-	{!"da Ilha Supremo", 360, 0, 0, 420, 2000000/2, 450000, 2, INVALID_STREAMER_ID, INVALID_STREAMER_ID, INVALID_3DTEXT_ID, {-1501.8754, -5682.2866, 1716.4146, 0.0000, 0.0000, 95.4000}, 0, 0}, // Foi
+	{!"da Ilha Michigan", 360, 0, 0, 420, 2000000/2, 450000, 2, INVALID_STREAMER_ID, INVALID_STREAMER_ID, INVALID_3DTEXT_ID, {-1501.8754, -5682.2866, 1716.4146, 0.0000, 0.0000, 95.4000}, 0, 0}, // Foi
 	{!"do Emerald Isle", 150, 0, 0, 180, 300000/2, 70000, 1, INVALID_STREAMER_ID, INVALID_STREAMER_ID, INVALID_3DTEXT_ID, {2147.177978, 1620.555541, 1000.398193, 0.000000, 0.000000, -0.015893}, 1, 1}, // Foi
 	{!"do The Four Dragons Casino", 130, 0, 0, 120, 260000/2, 65000, 1, INVALID_STREAMER_ID, INVALID_STREAMER_ID, INVALID_3DTEXT_ID, {1893.873657, 1015.215332, 31.332822, 0.000000, 0.000000, 180.000000}, 40, 10}, // Foi
 	{!"da Loja de Donut", 90, 0, 0, 120, 140000/2, 35000, 1, INVALID_STREAMER_ID, INVALID_STREAMER_ID, INVALID_3DTEXT_ID, {382.373748, -187.959243, 1000.063232, 0.000000, 0.000000, 270.000000}, 0, 17}, // Foi
@@ -4225,7 +4225,7 @@ new Float:PortasCofre[][6] =
 	{-2467.0842, 3517.5864, 2.2021, 0.0000, 20.8000, -90.9001}, // Porta Návio Naufragado
 	{2521.502197, -968.987731, 1020.948974, 0.000000, 0.000000, 0.000000},
 	{495.087280, -80.284339, 998.215515, 0.000000, 0.000000, 270.000000},
-	{-1501.5993, -5682.6826, 1716.4207, 0.0000, 0.0000, 95.5999}, // Porta Ilha Supremo 
+	{-1501.5993, -5682.6826, 1716.4207, 0.0000, 0.0000, 95.5999}, // Porta Ilha Michigan 
 	{2146.757568, 1620.325317, 1000.398193, 0.000000, 0.000000, -0.015892},
 	{1894.294067, 1015.445556, 31.332822, 0.000000, 0.000000, 180.000000},
 	{382.143615, -187.539230, 1000.063232, 0.000000, 0.000000, 270.000000},
@@ -5355,7 +5355,7 @@ new Text:TutorialText_GLOBAL[10],
 
 new gTutorialMessages[][] =
 {
-    {!"~r~Servidor~n~~n~~w~Seja bem-vindo(a) ao Supremo RPG! Você está prestes a jogar no~n~~w~servidor mais revolucionário do SA-MP Brasileiro. Todos os detalhes foram~n~~w~pensados para que você tenha uma experiência única de jogabilidade.~n~~w~As organizações foram divididas em 26 por toda Los Santos/Los Vagos e cada uma~n~~w~delas tem funções específicas."},
+    {!"~r~Servidor~n~~n~~w~Seja bem-vindo(a) ao Michigan RPG! Você está prestes a jogar no~n~~w~servidor mais revolucionário do SA-MP Brasileiro. Todos os detalhes foram~n~~w~pensados para que você tenha uma experiência única de jogabilidade.~n~~w~As organizações foram divididas em 26 por toda Los Santos/Los Vagos e cada uma~n~~w~delas tem funções específicas."},
     {!"~r~Servidor~n~~n~~w~Todas as cidades terão jogabilidades independentes: Territórios e Guerras para~n~~w~serem dominados, além de todo comércio, como: Banco, 24/7, Lotérica, Binco,~n~~w~Loja de Armas e etc. Ocorrerão Várias Guerras Terroristas no Servidor em:~n~~w~El'Quebrados, Las Barrancas, Fort Carson, e no Aeroporto Abandonado, então,~n~~w~por favor, seja RPG ao jogar!"},
     {!"~r~Banco~n~~n~~w~Local onde ocorre a grande maioria das transações financeiras do servidor,~n~~w~como: Compra e Venda de Moedas, Saques, Transferências, Depositos.~n~~w~Também temos Caixas~n~~w~Eletrónicos em vários pontos das cidades para agilizarem~n~~w~algumas transações financeiras mais simples. O banco é uma~n~~w~das mais importantes do servidor."},
     {!"~r~Governo de San Andreas~n~~n~~w~Diferente dos outros servidor, no Servidor nos teremos um(a) Governador(a) que~n~~w~será responsável por administrar as 3 cidades, tendo Sub-Prefeituras em cada~n~~w~uma delas. Com certeza será mais interessante se candidatar a Governador e~n~~w~ter o(a) Vice-Governador(a), Sub-Prefeitos e Vereadores para ajudarem na gestão~n~~w~das 3 cidades."},
@@ -5930,7 +5930,7 @@ new GPSList[8][37][enum_GPSList] =
         {"Cabine de Polícia", {1833.6383, 818.5406, 10.8483}},
         {"The Casino", {1658.3340, 2260.8420, 10.8203}},
         {"Mercado 24/7 (Loja de Utilitários)", {2194.7014, 1991.0425, 12.2969}},
-		{"Hotel Supremo", {2018.6487, 1916.4824, 12.3416}},
+		{"Hotel Michigan", {2018.6487, 1916.4824, 12.3416}},
         {"Posto de Las Venturas", {2117.4949, 896.8549, 11.1797}},
         {"", {0.0, 0.0, 0.0}},
         {"", {0.0, 0.0, 0.0}},
@@ -8257,7 +8257,7 @@ RP::CarregarHostName()
 {
 	// antes de tudo...
 
-	format(Hostname[0], 17, "Supremo RPG");
+	format(Hostname[0], 17, "Michigan RPG");
 
 	// ...
 
@@ -8712,16 +8712,16 @@ new Mensagens[][] =
 	"[Servidor] Nossa equipe está trabalhando sempre para melhorar sua jogabilidade em nosso servidor!",
 	"[Servidor] Gostaria de anúnciar alguma coisa para todos do Servidor? Digite: /an!",
 	"[Servidor] Encontrou o servidor na net e não sabe o IP? digite: /ips para ver o ip e adicionar no favoritos!",
-	"[Servidor] Chame os seus amigos, com isso você ajudará no crescimento do Supremo!",
+	"[Servidor] Chame os seus amigos, com isso você ajudará no crescimento do Michigan!",
 	"[Servidor] Doe VIP/Sócio, Além de ajudar o servidor, Você obtém benefícios. Para mais informações: /vip!",
-	"[Servidor] Visite nosso canal no youtube e inscreva-se: => www.youtube.com/@Supremorpg <=",
+	"[Servidor] Visite nosso canal no youtube e inscreva-se: => www.youtube.com/@michiganrpg <=",
 	"[Servidor] Começou a jogar agora e tem dúvidas? Digite /faq ou tire suas dúvidas com um Helper (/atendimento)!",
 	"[Servidor] Caso não tenha admin online, Tire suas dúvidas digitando: /n!",
 	"[Servidor] Fique por dentro de todas as regras do servidor utilizando: /regras!",
 	"[Servidor] Tem dúvidas? Precisa de Ajuda? Digite: /atendimento ou /duvida!",
-	"[Servidor] Suporte 24 Horas Através do Discord (Criando Ticket): discord.gg/Supremorpg (Para dúvidas ou compra de VIP)!",
+	"[Servidor] Suporte 24 Horas Através do Discord (Criando Ticket): discord.gg/michiganrpg (Para dúvidas ou compra de VIP)!",
 	"[Servidor] Você foi ofendido? Tratado mal? Te puniram injustamente? Vá até o discord e denúncie!",
-	"[Servidor] Adquira Moedas VIP acessando o nosso site => www.Supremorpg.com <= e receba imediatamente!",
+	"[Servidor] Adquira Moedas VIP acessando o nosso site => www.michiganrpg.com <= e receba imediatamente!",
 
 
 	"[Discord] Tenha acesso a sorteios semanais, eventos exclusivos e receba noticias do nosso Servidor!",
@@ -15211,8 +15211,8 @@ stock alertaDiamante(playerid)
 	    KillTimer(timerDiamante);
 	timerDiamante = SetTimer("hideDiamante", 5000, false);
 
-    TextDrawSetString(textSupremo, fmat_return("Socio Supremo: ~w~%s: ~g~~h~on", PlayerName(playerid)));
-	TextDrawShowForAll(textSupremo);
+    TextDrawSetString(textMichigan, fmat_return("Socio Michigan: ~w~%s: ~g~~h~on", PlayerName(playerid)));
+	TextDrawShowForAll(textMichigan);
 	return 1;
 }
 
@@ -15221,7 +15221,7 @@ RP::hideDiamante()
 	if(timerDiamante != -1)
 	    KillTimer(timerDiamante);
 
-	TextDrawHideForAll(textSupremo);
+	TextDrawHideForAll(textMichigan);
 	return 1;
 }
 
@@ -15561,7 +15561,7 @@ stock ShowPlayerPreferences(playerid)
    	format(stringPCMD, sizeof(stringPCMD), "{4981F5}- {FFFFFF}Chat Emprego (/echat)\t%s\n", ConfigInfo[playerid][cChatEmprego] ? (desativado) : (ativado));
    	strcat(MEGAString, stringPCMD);
 
-   	format(stringPCMD, sizeof(stringPCMD), "{4981F5}- {FFFFFF}Alerta de Login (Sócio Supremo)\t%s\n", ConfigInfo[playerid][cAlerta] ? (desativado) : (ativado));
+   	format(stringPCMD, sizeof(stringPCMD), "{4981F5}- {FFFFFF}Alerta de Login (Sócio Michigan)\t%s\n", ConfigInfo[playerid][cAlerta] ? (desativado) : (ativado));
    	strcat(MEGAString, stringPCMD);
 
    	format(stringPCMD, sizeof(stringPCMD), "{4981F5}- {FFFFFF}Mensagens de Evento (Dialog)\t%s\n", ConfigInfo[playerid][cEvento] ? (desativado) : (ativado));
@@ -16810,7 +16810,7 @@ stock entrarInterior(playerid)
 			else if(i == 66)
 			{
 			    if(!PlayerInfo[playerid][pLocutor] && !PlayerInfo[playerid][pAdmin])
-			        return SendMensagemErro(playerid, "Somente membros da Administração e da Rádio do Supremo tem acesso.");
+			        return SendMensagemErro(playerid, "Somente membros da Administração e da Rádio do Michigan tem acesso.");
 			}
 
 		    GameTextForPlayer(playerid, fmat_return("~w~%s", convert_encoding(Entradas[i][eName])), 5000, 1);
@@ -19402,7 +19402,7 @@ stock IniciarAtendimento(playerid, otherid)
 	{FFFFFF}Prioridade: {2EFEF7}%s\n\n\
 	{ff6347}OBS¹: {6E6E6E}Fala alguma coisa no chat (Pressine: 'T')!\n\
 	{ff6347}OBS²: {6E6E6E}Para finalizar use: /terminar!", PlayerName(otherid), ConvertTime(gettime()-AtendimentoInfo[otherid][aAguardando]), AtendimentoInfo[otherid][aTexto], AtendimentoInfo[otherid][aPrioridade] ? "{FF0000}ALTA" : "{2EFEF7}Baixa");
-	ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "{FFFFFF}Suporte - {FE0017}Supremo {FFFFFF}RPG!", MEGAString, "Fechar", "");
+	ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "{FFFFFF}Suporte - {FE0017}Michigan {FFFFFF}RPG!", MEGAString, "Fechar", "");
 
     if(PlayerInfo[playerid][pAdmin] > 0)
     {
@@ -19415,7 +19415,7 @@ stock IniciarAtendimento(playerid, otherid)
 		{FFFFFF}Prioridade: {2EFEF7}%s\n\n\
 		{ff6347}OBS¹: {6E6E6E}Fala alguma coisa no chat (Pressine: 'T')!\n\
 		{ff6347}OBS²: {6E6E6E}Para finalizar use: /terminar!", PlayerName(playerid), CargoAdmin(playerid), PlayerName(otherid), ConvertTime(gettime()-AtendimentoInfo[otherid][aAguardando]), AtendimentoInfo[otherid][aTexto], AtendimentoInfo[otherid][aPrioridade] ? "{FF0000}ALTA" : "{2EFEF7}Baixa");
- 		ShowPlayerDialog(otherid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "{FFFFFF}Suporte - {FE0017}Supremo {FFFFFF}RPG!", MEGAString, "Fechar", "");
+ 		ShowPlayerDialog(otherid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "{FFFFFF}Suporte - {FE0017}Michigan {FFFFFF}RPG!", MEGAString, "Fechar", "");
 	}
 	else
 	{
@@ -19428,7 +19428,7 @@ stock IniciarAtendimento(playerid, otherid)
 		{FFFFFF}Prioridade: %s\n\n\
 		{ff6347}OBS¹: {6E6E6E}Fala alguma coisa no chat (Pressine: 'T')!\n\
 		{ff6347}OBS²: {6E6E6E}Para finalizar use: /terminar!", PlayerName(playerid), PlayerInfo[playerid][pHelper], PlayerName(otherid), ConvertTime(gettime()-AtendimentoInfo[otherid][aAguardando]), AtendimentoInfo[otherid][aTexto], AtendimentoInfo[otherid][aPrioridade] ? "{FF0000}ALTA" : "{2EFEF7}Baixa");
-		ShowPlayerDialog(otherid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "{FFFFFF}Suporte - {FE0017}Supremo {FFFFFF}RPG!", MEGAString, "Fechar","");
+		ShowPlayerDialog(otherid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "{FFFFFF}Suporte - {FE0017}Michigan {FFFFFF}RPG!", MEGAString, "Fechar","");
 	}
 
 	format(stringPCMD, sizeof stringPCMD, "Atendimento: %s %s está atendendo o jogador %s, Assunto: %s", PlayerInfo[playerid][pAdmin] > 0 ? "Admin" : "Helper", PlayerName(playerid), PlayerName(otherid), AtendimentoInfo[otherid][aTexto]);
@@ -20557,7 +20557,7 @@ RP::OnPlayerAtualizador(playerid)
 
 	if(SistemaAndromada[Jacaiu] == 1)
     {
-        if(!playerEnteredArea[playerid]) // Yoshii aqui
+        if(!playerEnteredArea[playerid]) // Socket aqui
         {
             if(VerificarAndromadaArea(playerid))
             {
@@ -23862,7 +23862,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 				ClearChatbox(playerid, 25);
 			    SendClientMessage(playerid, COR_ALQAEDA, "[CONTA] Sua conta esta registrada, digite a sua senha para logar!");
 
-				format(MEGAString, sizeof(MEGAString), "{FFFFFF}Bem Vindo ao {FFFFFF}{FE0017}Supremo {FFFFFF}RPG!\n\n\
+				format(MEGAString, sizeof(MEGAString), "{FFFFFF}Bem Vindo ao {FFFFFF}{FE0017}Michigan {FFFFFF}RPG!\n\n\
 				{FFFFFF}Sua Conta: {01A9DB}%s{FFFFFF}.\n\
 				{FFFFFF}Status: {848484}Registrada{FFFFFF}.\n\n\
 				{6E6E6E}Insira a Senha Abaixo para Logar:", PlayerName(playerid));
@@ -23880,7 +23880,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 				{990000}OBS: {FFFFFF}Certifique-se de que voce nao vai esquecer sua senha!\n\
 				{ff6347}OBS²: {FFFFFF}A senha precisa contar letra maiúsculas (A-Z) número (0-9)\n\n\
 				{A4A4A4}Insira uma senha Abaixo:", PlayerName(playerid));
-				ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "{FE0017}Supremo {FFFFFF}RPG - Registro", MEGAString, "Registrar", "Ajuda");
+				ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "{FE0017}Michigan {FFFFFF}RPG - Registro", MEGAString, "Registrar", "Ajuda");
 	        }
 		}
 		else if(clickedid == textTelaLogin[20]) //Sair
@@ -26854,7 +26854,7 @@ stock UsarItem(playerid)
 			{FF0000}  • {2E9AFE}+{00AA00}1{FFFFFF} %s {A4A4A4}(Item da Caixa Platina)\n\
 			{FF0000}  • {2E9AFE}+{00AA00}%s{FFFFFF} Moedas VIP's\n\
 			{FF0000}  • {2E9AFE}+{00AA00}1{FFFFFF} Level.\n\
-			{FF0000}  • {2E9AFE}+{00AA00}2{FFFFFF} Dias Sócio Supremo.\n\
+			{FF0000}  • {2E9AFE}+{00AA00}2{FFFFFF} Dias Sócio Michigan.\n\
 			{FF0000}  • {2E9AFE}+{00AA00}R$%s{FFFFFF} Dinheiro.\n\
 			{FF0000}  • {2E9AFE}+{00AA00}%d{FFFFFF} Respeito.\n\n\
 			{FF6347}Aviso: {FFFFFF}Pegue os itens no chão pressionando '{2E9AFE}F{FFFFFF}'.", NomeItemID(InfoItem[iItemSPM]), NomeItemID(RandomItem), ConvertMoney(RandomMoedas), ConvertMoney(RandomGrana), RandomRespeito);
@@ -26976,7 +26976,7 @@ stock UsarItem(playerid)
 	 		format(MEGAString, sizeof MEGAString, "\
 			{A4A4A4}Você abriu uma {FFFFFF}Caixa Surpresa Halloween{A4A4A4} que contia:\n\n\
  			{FFFF00}Prêmios:\n\
-			{411F2F}+1 {FFFFFF}Dia(s) Sócio Supremo\n\
+			{411F2F}+1 {FFFFFF}Dia(s) Sócio Michigan\n\
 			{411F2F}+%s {FFFFFF}Moedas VIP\n\
 			{411F2F}+1 {FFFFFF}%s {A4A4A4}(Item Especial)\n\
 			{411F2F}+1 {FFFFFF}%s {A4A4A4}(Item da Caixa Platina)\n\
@@ -26993,7 +26993,7 @@ stock UsarItem(playerid)
 			else if(PlayerInfo[playerid][pVIP] == 2) 	viptext = "VIP Ouro";
 		    else if(PlayerInfo[playerid][pSocio] == 1) 	viptext = "Sócio Prata";
 			else if(PlayerInfo[playerid][pSocio] == 2) 	viptext = "Sócio Ouro";
-			else if(PlayerInfo[playerid][pSocio] == 3) 	viptext = "Sócio Supremo";
+			else if(PlayerInfo[playerid][pSocio] == 3) 	viptext = "Sócio Michigan";
 
 			// ...
 
@@ -27207,7 +27207,7 @@ stock UsarItem(playerid)
 			else if(PlayerInfo[playerid][pSocio] == 2)
 		        viptext = "Sócio Ouro";
 			else if(PlayerInfo[playerid][pSocio] == 3)
-		        viptext = "Sócio Supremo";
+		        viptext = "Sócio Michigan";
 
 			PlayerInfo[playerid][pDiaVIP] += UMDIA*randomVIP;
 
@@ -28819,7 +28819,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				    TogglePlayerControllable(playerid, false);
 				    PlayerPlaySound(playerid, 1098, 0.0, 0.0, 0.0);
 
-					format(MEGAString, sizeof(MEGAString), "{FFFFFF}Bem Vindo ao {FFFFFF}{FE0017}Supremo {FFFFFF}RPG!\n\n\
+					format(MEGAString, sizeof(MEGAString), "{FFFFFF}Bem Vindo ao {FFFFFF}{FE0017}Michigan {FFFFFF}RPG!\n\n\
 					{FFFFFF}Sua Conta: {01A9DB}%s{FFFFFF}.\n\
 					{FFFFFF}Status: {848484}Registrada{FFFFFF}.\n\n\
 					{6E6E6E}Insira a Senha Abaixo para Logar:", PlayerName(playerid));
@@ -28843,7 +28843,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				e depois entrar no servidor novamente para poder registrar uma conta.\n\n\
 				{FA8258}OBS: {BDBDBD}Na criação de uma conta, nunca utilize nomes simples, pois estará registrado por outra pessoa.\n\
 				Acrescente sempre pontos, underline ou números.\n\n\
-				{FFFFFF}Caso continue com dificuldade para se registrar, abra um ticket no {5865F2}Discord {D8D8D8}discord.gg/Supremorpg{FFFFFF}!", PlayerName(playerid), 100000+random(899999));
+				{FFFFFF}Caso continue com dificuldade para se registrar, abra um ticket no {5865F2}Discord {D8D8D8}discord.gg/michiganrpg{FFFFFF}!", PlayerName(playerid), 100000+random(899999));
 	        	ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Registro de Conta", MEGAString, "Fechar", "");
 	        }
 		}
@@ -28860,7 +28860,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					{990000}OBS: {FFFFFF}Certifique-se de que voce nao vai esquecer sua senha!\n\
 					{ff6347}OBS²: {FFFFFF}A senha precisa contar letra maiúsculas (A-Z) número (0-9)\n\n\
 					{A4A4A4}Insira uma senha Abaixo:", PlayerName(playerid));
-					ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "{FE0017}Supremo {FFFFFF}RPG - Registro", MEGAString, "Registrar", "Ajuda");
+					ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "{FE0017}Michigan {FFFFFF}RPG - Registro", MEGAString, "Registrar", "Ajuda");
 	                return 1;
 	            }
 
@@ -28877,7 +28877,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					{990000}OBS: {FFFFFF}Certifique-se de que voce nao vai esquecer sua senha!\n\
 					{ff6347}OBS²: {FFFFFF}A senha precisa contar letra maiúsculas (A-Z) número (0-9)\n\n\
 					{A4A4A4}Insira uma senha Abaixo:", PlayerName(playerid));
-					ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "{FE0017}Supremo {FFFFFF}RPG - Registro", MEGAString, "Registrar", "Ajuda");
+					ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "{FE0017}Michigan {FFFFFF}RPG - Registro", MEGAString, "Registrar", "Ajuda");
 	                return 1;
 				}
 
@@ -28895,7 +28895,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				e depois entrar no servidor novamente para poder registrar uma conta.\n\n\
 				{FA8258}OBS: {BDBDBD}Na criação de uma conta, nunca utilize nomes simples, pois estará registrado por outra pessoa.\n\
 				Acrescente sempre pontos, underline ou números.\n\n\
-				{FFFFFF}Caso continue com dificuldade para se registrar, abra um ticket no {5865F2}Discord {D8D8D8}discord.gg/Supremorpg{FFFFFF}!", PlayerName(playerid), 100000+random(899999));
+				{FFFFFF}Caso continue com dificuldade para se registrar, abra um ticket no {5865F2}Discord {D8D8D8}discord.gg/michiganrpg{FFFFFF}!", PlayerName(playerid), 100000+random(899999));
 	        	ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Registro de Conta", MEGAString, "Fechar", "");
 	        }
 		}
@@ -28968,15 +28968,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 			if(response)
 			{
 			    ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Tutorial Terminado", "{F86E64}Tutorial Completo!\n\n\
-							{FFFFFF}Seja muito Bem Vindo ao servidor Supremo RPG!\n\
+							{FFFFFF}Seja muito Bem Vindo ao servidor Michigan RPG!\n\
 							{FFFFFF}Caso precise de ajuda, digite no chat: {A4A4A4}/ajuda {FFFFFF}ou solicite atendimento digitando: {A4A4A4}/atendimento\n\
-							{FFFFFF}Salve nosso IP nos Favoritos: {F86E64}IP.SupremoRPG.COM\n\n\
+							{FFFFFF}Salve nosso IP nos Favoritos: {F86E64}IP.MichiganRPG.COM\n\n\
 							{FFFFFF}  * Dica 1: Abra o seu inventario para comer algo digitando: {A4A4A4}/inventario\n\
 							{FFFFFF}  * Dica 2: Abra o seu RG para consultar suas informacoes digitando: {A4A4A4}/rg\n\
 							{FFFFFF}  * Dica 3: Personalize seu velocimetro, rg, e etc digitando: {A4A4A4}/configuracoes\n\
 							{FFFFFF}  * Dica 4: Desative algumas mensagens do chat digitando: {A4A4A4}/configuracoes\n\
 							{FFFFFF}  * Dica 5: Consiga sua primeira Caixa Surpresa digitando: {A4A4A4}/caixinha\n\n\
-							{FFFFFF}Criar um Ticket para Suporte em caso de duvidas(Discord): {088A08}discord.gg/Supremorpg", "Concluir", "");
+							{FFFFFF}Criar um Ticket para Suporte em caso de duvidas(Discord): {088A08}discord.gg/michiganrpg", "Concluir", "");
 			}
 		}
 		case DIALOG_CHATNOOB:
@@ -34511,7 +34511,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						strcat(MEGAString, stringPCMD);
 						format(stringPCMD, sizeof stringPCMD, "{87CEEB}Local 12: {FFFFFF}Bar SF\t{A4A4A4}%.2f\n", GetPlayerDistanceFromPoint(playerid, -2242.1458, -88.0799, 35.3203));
 						strcat(MEGAString, stringPCMD);
-						format(stringPCMD, sizeof stringPCMD, "{87CEEB}Local 13: {FFFFFF}Ilha Supremo\t{A4A4A4}%.2f\n", GetPlayerDistanceFromPoint(playerid, 306.5934, -6898.1182, 15.9453));
+						format(stringPCMD, sizeof stringPCMD, "{87CEEB}Local 13: {FFFFFF}Ilha Michigan\t{A4A4A4}%.2f\n", GetPlayerDistanceFromPoint(playerid, 306.5934, -6898.1182, 15.9453));
 						strcat(MEGAString, stringPCMD);
 						format(stringPCMD, sizeof stringPCMD, "{87CEEB}Local 14: {FFFFFF}Emerald Isle\t{A4A4A4}%.2f\n", GetPlayerDistanceFromPoint(playerid, 2127.5310, 2379.3789, 10.8203));
 						strcat(MEGAString, stringPCMD);
@@ -34772,7 +34772,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					}
 					case 12:
 					{
-						ShowPlayerLocationFromGPS(playerid, "Ilha Supremo", 306.5934, -6898.1182, 15.9453);
+						ShowPlayerLocationFromGPS(playerid, "Ilha Michigan", 306.5934, -6898.1182, 15.9453);
 					}
 					case 13:
 					{
@@ -36835,7 +36835,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					 	Benefícios: {6E6E6E}VIP Ouro\n\
 		                Benefícios: {6E6E6E}Sócio Prata\n\
 						Benefícios: {6E6E6E}Sócio Ouro\n\
-						Benefícios: {6E6E6E}Sócio Supremo\n\
+						Benefícios: {6E6E6E}Sócio Michigan\n\
 						Benefícios: {6E6E6E}Família VIP", "Ver", "Voltar");
 			        }
 			        case 9:
@@ -37152,7 +37152,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						{A4A4A4}em uma lista interna sua solicitação, portanto, aguarde que dentro de alguns minutos\n\
 						{A4A4A4}algum administrador/helper irá lhe atender.\n\n\
 						{A4A4A4}Você poderá também retirar suas dúvidas através do Discord.\n\n\
-						{04B404}Discord {ffffff} discord.gg/Supremorpg", "Voltar", "");
+						{04B404}Discord {ffffff} discord.gg/michiganrpg", "Voltar", "");
 					}
 					case 4:
 					{
@@ -37276,7 +37276,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						ShowPlayerDialog(playerid, DIALOG_FAQ_2, DIALOG_STYLE_MSGBOX, "Resposta: {2E9AFE}Estão me matando sem motivos, o que fazer?", "\
 						{FFFFFF}Estão te matando sem motivos ? veja abaixo oque você poderá fazer.\n\n\
 						{A4A4A4}Matar algum jogador sem nenhum motivo é considerado DM(DeathMatch), e se isso\n\
-						{A4A4A4}ocorrer, você poderá denunciar o acusado em nosso discord: www.discord.gg/Supremorpg\n\
+						{A4A4A4}ocorrer, você poderá denunciar o acusado em nosso discord: www.discord.gg/michiganrpg\n\
 						{A4A4A4}Você poderá também reportar esse jogador para os administradores digitando: /reportar.", "Voltar", "");
 					}
 					case 16:
@@ -37508,8 +37508,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					}
 					case 4:
 					{
-		                ShowPlayerDialog(playerid, DIALOG_BENEFICIOS_2, DIALOG_STYLE_MSGBOX, "Ajuda: {2E9AFE}Benefícios Sócio {01A9DB}Supremo", "\
-						{FFFFFF}Lista de benefícios Conta Sócio {01A9DB}Supremo.\n\n\
+		                ShowPlayerDialog(playerid, DIALOG_BENEFICIOS_2, DIALOG_STYLE_MSGBOX, "Ajuda: {2E9AFE}Benefícios Sócio {01A9DB}Michigan", "\
+						{FFFFFF}Lista de benefícios Conta Sócio {01A9DB}Michigan.\n\n\
 		                {FFFF00}Ao adquirir, receberá:\n\
 		                {6E6E6E}• {0489B1}+12{FFFFFF} Níveis\n\
 		                {6E6E6E}• {0489B1}+1{FFFFFF} Troca de Nick\n\
@@ -37518,18 +37518,18 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 		                {FFFFFF}exceder, não se preocupe que não perderá sua propriedade, só é necessário ser VIP/Sócio\n\
 		                {FFFFFF}na hora de adquirir a propriedade, depois que é sua, será permanente.\n\n\
 		               	{40FF00}Lista de Benefícios:\n\
-		               	{FFFFFF}• {6E6E6E}Avisa para todos quando Entrar no servidor, ex({FFFFFF}Sócio Supremo Lucas_Tenorio: {01DF01}ON{6E6E6E})\n\
+		               	{FFFFFF}• {6E6E6E}Avisa para todos quando Entrar no servidor, ex({FFFFFF}Sócio Michigan Lucas_Tenorio: {01DF01}ON{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Consegue entrar em qualquer ORG do servidor de Cargo {FFFFFF}4 {6E6E6E} ({F5DA81}/entrarorg{6E6E6E})\n\
-		                {FFFFFF}• {6E6E6E}Consegue pegar equipamentos de armas em qualquer lugar ({F5DA81}/kitsocio {FFFFFF}Supremo{6E6E6E})\n\
+		                {FFFFFF}• {6E6E6E}Consegue pegar equipamentos de armas em qualquer lugar ({F5DA81}/kitsocio {FFFFFF}Michigan{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Consegue {FFFFFF}3 {6E6E6E}Balas de Bazuca no kit sócio\n\
 		                {FFFFFF}• {6E6E6E}Direito de usar jetpack ({F5DA81}/jetpack{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Acesso ao chat VIP ({F5DA81}/v{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Acesso ao chat Sócio ({F5DA81}/so{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Direito a usar proteção conta tiro de Sniper ({F5DA81}/protecao{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Consegue desligar celular ({F5DA81}/statuscel{6E6E6E})\n\
-		                {FFFFFF}• {6E6E6E}Consegue por tag de Exclusiva de {F86E64}Sócio Supremo {6E6E6E}na cabeça ({F5DA81}/tag{6E6E6E})\n\
+		                {FFFFFF}• {6E6E6E}Consegue por tag de Exclusiva de {F86E64}Sócio Michigan {6E6E6E}na cabeça ({F5DA81}/tag{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Recebe {FFFFFF}7{6E6E6E} de Respeito por PayDay(Salário)\n\
-		                {FFFFFF}• {6E6E6E}Salário mais alto por PayDay {FFFFFF}Supremo\n\
+		                {FFFFFF}• {6E6E6E}Salário mais alto por PayDay {FFFFFF}Michigan\n\
 		                {FFFFFF}• {6E6E6E}Quando Morre não vai pro Hospital\n\
 		                {FFFFFF}• {6E6E6E}Tem direito a comprar até 5 Veículos\n\
 		                {FFFFFF}• {6E6E6E}Tem direito a comprar Empresa e Fazenda\n\
@@ -39616,7 +39616,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						  	{FFFFFF}Você não possui Moedas VIPs para receber.\n\n\
 							{CD5C5C} * {B5B5B5}A compra de Moedas VIPs é feita através de nosso site, a ativação é feita de forma automática.\n\n\
 							Compras por boleto bancário podem demorar até 72 horas para serem ativadas.\n\
-							Acesse nosso site para efetuar a sua compra: {FF0000}www.Supremorpg.com{B5B5B5}.", "Fechar", "");
+							Acesse nosso site para efetuar a sua compra: {FF0000}www.michiganrpg.com{B5B5B5}.", "Fechar", "");
 		      			    return 1;
 		      			}
 
@@ -39646,7 +39646,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					 	Benefícios: {6E6E6E}VIP Ouro\n\
 		                Benefícios: {6E6E6E}Sócio Prata\n\
 						Benefícios: {6E6E6E}Sócio Ouro\n\
-						Benefícios: {6E6E6E}Sócio Supremo", "Ver", "Voltar");
+						Benefícios: {6E6E6E}Sócio Michigan", "Ver", "Voltar");
 				 	}
 				 	case 3:
 				 	{
@@ -39673,7 +39673,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						Tipo\tPreço\tTempo\n\
 						Sócio Prata\t{FFFFFF}23.000 {FF3939}Moedas VIP\t{F86E64}31 {FFFFFF}Dias\n\
 				        Sócio Ouro\t{FFFFFF}30.000 {FF3939}Moedas VIP\t{F86E64}31 {FFFFFF}Dias\n\
-						Sócio Supremo\t{FFFFFF}45.000 {FF3939}Moedas VIP\t{F86E64}31 {FFFFFF}Dias", "Informações", "Voltar");
+						Sócio Michigan\t{FFFFFF}45.000 {FF3939}Moedas VIP\t{F86E64}31 {FFFFFF}Dias", "Informações", "Voltar");
 					}
 					case 6:
 					{
@@ -39721,12 +39721,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						{FFFFFF}Ficou interessado em adquirir suas Moedas VIPs? {848484}Abaixo conterá todas as informações.\n\n\
 						{FFFFFF}1.000 de {FF3939}Moedas VIP {FFFFFF}Custa: R${04B404}1,00 {FFFFFF}(Um Real).\n\n\
 						{FFFFFF}Como comprar Moedas VIP via {0a0080}Mercado {00bcff}Pago {FFFFFF}?\n\n\
-						Basta acessar o site {848484}www.Supremorpg.com {FFFFFF}e ir na opção '{848484}Loja{FFFFFF}' e depois basta escolher o\n\
+						Basta acessar o site {848484}www.michiganrpg.com {FFFFFF}e ir na opção '{848484}Loja{FFFFFF}' e depois basta escolher o\n\
 						servidor que você está '{848484}Servidor %d{FFFFFF}', colocar o seu nick, escolher a quantidade de Moedas VIP\n\
 			 	 		e depois selecionar a opção {0a0080}Mercado {00bcff}Pago {FFFFFF}e inserir as informações.\n\n\
 						{ff6347}Lembre-se: {A4A4A4}Caso tenha alguma dificuldade para efetuar o pagamento via Mercado Pago, poderá\n\
 						abrir um Ticket Financeiro no nosso Discord, iremos tirar todas as suas dúvidas.\n\n\n\
-						{5865F2}    Discord: {FFFFFF}discord.gg/Supremorpg", ServidorInfo);
+						{5865F2}    Discord: {FFFFFF}discord.gg/michiganrpg", ServidorInfo);
 						ShowPlayerDialog(playerid, DIALOG_METODOS_2, DIALOG_STYLE_MSGBOX, "{FF3939}Como Adquirir Moedas VIP » {FFFFFF}Mercado Pago", MEGAString, "Voltar", "");
 					}
 			        case 1:
@@ -39735,12 +39735,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						{FFFFFF}Ficou interessado em adquirir suas Moedas VIPs? {848484}Abaixo conterá todas as informações.\n\n\
 						{FFFFFF}1.000 de {FF3939}Moedas VIP {FFFFFF}Custa: R${04B404}1,00 {FFFFFF}(Um Real).\n\n\
 						{FFFFFF}Como comprar Moedas VIP via {002c88}Pay{0070e1}Pal {FFFFFF}?\n\n\
-						Basta acessar o site {848484}www.Supremorpg.com {FFFFFF}e ir na opção '{848484}Loja{FFFFFF}' e depois basta escolher o\n\
+						Basta acessar o site {848484}www.michiganrpg.com {FFFFFF}e ir na opção '{848484}Loja{FFFFFF}' e depois basta escolher o\n\
 						servidor que você está '{848484}Servidor %d{FFFFFF}', colocar o seu nick, escolher a quantidade de Moedas VIP\n\
 			 	 		e depois selecionar a opção {0a0080}Mercado {00bcff}Pago {FFFFFF}e logo após {002c88}Pay{0070e1}Pal {FFFFFF}e inserir as informações.\n\n\
 						{ff6347}Lembre-se: {A4A4A4}Caso tenha alguma dificuldade para efetuar o pagamento via PayPal, poderá\n\
 						abrir um Ticket Financeiro no nosso Discord, iremos tirar todas as suas dúvidas.\n\n\n\
-						{5865F2}    Discord: {FFFFFF}discord.gg/Supremorpg", ServidorInfo);
+						{5865F2}    Discord: {FFFFFF}discord.gg/michiganrpg", ServidorInfo);
 						ShowPlayerDialog(playerid, DIALOG_METODOS_2, DIALOG_STYLE_MSGBOX, "{FF3939}Como Adquirir Moedas VIP » {FFFFFF}PayPal", MEGAString, "Voltar", "");
 			        }
 		 	        case 2:
@@ -39749,12 +39749,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						{FFFFFF}Ficou interessado em adquirir suas Moedas VIPs? {848484}Abaixo conterá todas as informações.\n\n\
 						{FFFFFF}1.000 de {FF3939}Moedas VIP {FFFFFF}Custa: R${04B404}1,00 {FFFFFF}(Um Real).\n\n\
 						{FFFFFF}Como comprar Moedas VIP via {2ebdaf}Pix {FFFFFF}?\n\n\
-						Basta acessar o site {848484}www.Supremorpg.com {FFFFFF}e ir na opção '{848484}Loja{FFFFFF}' e depois basta escolher o\n\
+						Basta acessar o site {848484}www.michiganrpg.com {FFFFFF}e ir na opção '{848484}Loja{FFFFFF}' e depois basta escolher o\n\
 						servidor que você está '{848484}Servidor %d{FFFFFF}', colocar o seu nick, escolher a quantidade de Moedas VIP\n\
 			 	 		e depois selecionar a opção {0a0080}Mercado {00bcff}Pago {FFFFFF}e logo após {2ebdaf}Pix {FFFFFF}e inserir as informações.\n\n\
 						{ff6347}Lembre-se: {A4A4A4}Caso tenha alguma dificuldade para efetuar o pagamento via Pix, poderá\n\
 						abrir um Ticket Financeiro no nosso Discord, iremos tirar todas as suas dúvidas.\n\n\n\
-						{5865F2}    Discord: {FFFFFF}discord.gg/Supremorpg", ServidorInfo);
+						{5865F2}    Discord: {FFFFFF}discord.gg/michiganrpg", ServidorInfo);
 						ShowPlayerDialog(playerid, DIALOG_METODOS_2, DIALOG_STYLE_MSGBOX, "{FF3939}Como Adquirir Moedas VIP » {FFFFFF}Pix", MEGAString, "Voltar", "");
 					}
 		 	        case 3:
@@ -39765,7 +39765,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						{FFFFFF}Basta seguir as informações abaixo:\n\
 						{FFFFFF} 1. Primeiramente, você deve estar com o código do Gift Card em suas mãos.\n\
 						{FFFFFF} 2. Em seguida, acesse o nosso Servidor do Discord.\n\
-						{FFFFFF} 3. Procure o BOT do Servidor no topo dos membros, o nome dele será, como {990000}Supremo RPG{FFFFFF}.\n\
+						{FFFFFF} 3. Procure o BOT do Servidor no topo dos membros, o nome dele será, como {990000}Michigan RPG{FFFFFF}.\n\
 						{FFFFFF} 4. Abra uma Mensagem Privada (MP) com ele e digite o comando {5865F2}%sativarmoedas{FFFFFF} (ou {A4A4A4}/ativarmoedas {FFFFFF}no jogo).\n\
 						{FFFFFF} 5. Insira as informações solicitadas pelo BOT para ativar o Gift Card.\n\
 						{FFFFFF} 6. O BOT processará as informações fornecidas e, se tudo estiver correto, aguarde até que alguém ative o seu Gift Card.\n\n\
@@ -39775,7 +39775,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						{CD5C5C}OBS: {FFFFFF}Apenas serão aceitos Gift Cards da Play Store (Google Play).\n\n\
 						{ff6347}Lembre-se: {A4A4A4}Caso tenha alguma dificuldade para efetuar o pagamento via Gift Card, poderá abrir um Ticket Financeiro no\n\
 						nosso Discord, iremos tirar todas as suas dúvidas.\n\n\n\
-						{5865F2}    Discord: {FFFFFF}discord.gg/Supremorpg", ServidorInfo);
+						{5865F2}    Discord: {FFFFFF}discord.gg/michiganrpg", ServidorInfo);
 						ShowPlayerDialog(playerid, DIALOG_METODOS_2, DIALOG_STYLE_MSGBOX, "{FF3939}Como Adquirir Moedas VIP » {FFFFFF}Gift Card", MEGAString, "Voltar", "");
 					}
 				}
@@ -39947,8 +39947,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					}
 					case 4:
 					{
-		                ShowPlayerDialog(playerid, DIALOG_BENEFICIOS_MENUVIP_2, DIALOG_STYLE_MSGBOX, "{92DCFF}Benefícios VIP » {FFFFFF}Sócio {92DCFF}Supremo", "\
-						{FFFFFF}Lista de benefícios Conta Sócio {01A9DB}Supremo.\n\n\
+		                ShowPlayerDialog(playerid, DIALOG_BENEFICIOS_MENUVIP_2, DIALOG_STYLE_MSGBOX, "{92DCFF}Benefícios VIP » {FFFFFF}Sócio {92DCFF}Michigan", "\
+						{FFFFFF}Lista de benefícios Conta Sócio {01A9DB}Michigan.\n\n\
 		                {FFFF00}Ao adquirir, receberá:\n\
 		                {6E6E6E}• {0489B1}+12{FFFFFF} Níveis\n\
 		                {6E6E6E}• {0489B1}+1{FFFFFF} Troca de Nick\n\
@@ -39957,18 +39957,18 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 		                {FFFFFF}exceder, não se preocupe que não perderá sua propriedade, só é necessário ser VIP/Sócio\n\
 		                {FFFFFF}na hora de adquirir a propriedade, depois que é sua, será permanente.\n\n\
 		               	{40FF00}Lista de Benefícios:\n\
-		               	{FFFFFF}• {6E6E6E}Avisa para todos quando Entrar no servidor, ex({FFFFFF}Sócio Supremo Lucas_Tenorio: {01DF01}ON{6E6E6E})\n\
+		               	{FFFFFF}• {6E6E6E}Avisa para todos quando Entrar no servidor, ex({FFFFFF}Sócio Michigan Lucas_Tenorio: {01DF01}ON{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Consegue entrar em qualquer ORG do servidor de Cargo {FFFFFF}4 {6E6E6E} ({F5DA81}/entrarorg{6E6E6E})\n\
-		                {FFFFFF}• {6E6E6E}Consegue pegar equipamentos de armas em qualquer lugar ({F5DA81}/kitsocio {FFFFFF}Supremo{6E6E6E})\n\
+		                {FFFFFF}• {6E6E6E}Consegue pegar equipamentos de armas em qualquer lugar ({F5DA81}/kitsocio {FFFFFF}Michigan{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Consegue {FFFFFF}3 {6E6E6E}Balas de Bazuca no kit sócio\n\
 		                {FFFFFF}• {6E6E6E}Direito de usar jetpack ({F5DA81}/jetpack{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Acesso ao chat VIP ({F5DA81}/v{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Acesso ao chat Sócio ({F5DA81}/so{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Direito a usar proteção conta tiro de Sniper ({F5DA81}/protecao{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Consegue desligar celular ({F5DA81}/statuscel{6E6E6E})\n\
-		                {FFFFFF}• {6E6E6E}Consegue por tag de Exclusiva de {F86E64}Sócio Supremo {6E6E6E}na cabeça ({F5DA81}/tag{6E6E6E})\n\
+		                {FFFFFF}• {6E6E6E}Consegue por tag de Exclusiva de {F86E64}Sócio Michigan {6E6E6E}na cabeça ({F5DA81}/tag{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Recebe {FFFFFF}7{6E6E6E} de Respeito por PayDay(Salário)\n\
-		                {FFFFFF}• {6E6E6E}Salário mais alto por PayDay {FFFFFF}Supremo\n\
+		                {FFFFFF}• {6E6E6E}Salário mais alto por PayDay {FFFFFF}Michigan\n\
 		                {FFFFFF}• {6E6E6E}Quando Morre não vai pro Hospital\n\
 		                {FFFFFF}• {6E6E6E}Tem direito a comprar até 5 Veículos\n\
 		                {FFFFFF}• {6E6E6E}Tem direito a comprar Empresa e Fazenda\n\
@@ -40074,8 +40074,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					}
 					case 2:
 					{
-		                ShowPlayerDialog(playerid, DIALOG_COMPRAR_SOCIO_4, DIALOG_STYLE_MSGBOX, "{92DCFF}Comprar Sócio » {FFFFFF}Sócio {92DCFF}Supremo", "\
-						{FFFFFF}Lista de benefícios Conta Sócio {01A9DB}Supremo.\n\n\
+		                ShowPlayerDialog(playerid, DIALOG_COMPRAR_SOCIO_4, DIALOG_STYLE_MSGBOX, "{92DCFF}Comprar Sócio » {FFFFFF}Sócio {92DCFF}Michigan", "\
+						{FFFFFF}Lista de benefícios Conta Sócio {01A9DB}Michigan.\n\n\
 		                {FFFF00}Ao adquirir, receberá:\n\
 		                {6E6E6E}• {0489B1}+12{FFFFFF} Níveis\n\
 		                {6E6E6E}• {0489B1}+1{FFFFFF} Troca de Nick\n\
@@ -40084,18 +40084,18 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 		                {FFFFFF}exceder, não se preocupe que não perderá sua propriedade, só é necessário ser VIP/Sócio\n\
 		                {FFFFFF}na hora de adquirir a propriedade, depois que é sua, será permanente.\n\n\
 		               	{40FF00}Lista de Benefícios:\n\
-		               	{FFFFFF}• {6E6E6E}Avisa para todos quando Entrar no servidor, ex({FFFFFF}Sócio Supremo Lucas_Tenorio: {01DF01}ON{6E6E6E})\n\
+		               	{FFFFFF}• {6E6E6E}Avisa para todos quando Entrar no servidor, ex({FFFFFF}Sócio Michigan Lucas_Tenorio: {01DF01}ON{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Consegue entrar em qualquer ORG do servidor de Cargo {FFFFFF}4 {6E6E6E} ({F5DA81}/entrarorg{6E6E6E})\n\
-		                {FFFFFF}• {6E6E6E}Consegue pegar equipamentos de armas em qualquer lugar ({F5DA81}/kitsocio {FFFFFF}Supremo{6E6E6E})\n\
+		                {FFFFFF}• {6E6E6E}Consegue pegar equipamentos de armas em qualquer lugar ({F5DA81}/kitsocio {FFFFFF}Michigan{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Consegue {FFFFFF}3 {6E6E6E}Balas de Bazuca no kit sócio\n\
 		                {FFFFFF}• {6E6E6E}Direito de usar jetpack ({F5DA81}/jetpack{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Acesso ao chat VIP ({F5DA81}/v{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Acesso ao chat Sócio ({F5DA81}/so{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Direito a usar proteção conta tiro de Sniper ({F5DA81}/protecao{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Consegue desligar celular ({F5DA81}/statuscel{6E6E6E})\n\
-		                {FFFFFF}• {6E6E6E}Consegue por tag de Exclusiva de {F86E64}Sócio Supremo {6E6E6E}na cabeça ({F5DA81}/tag{6E6E6E})\n\
+		                {FFFFFF}• {6E6E6E}Consegue por tag de Exclusiva de {F86E64}Sócio Michigan {6E6E6E}na cabeça ({F5DA81}/tag{6E6E6E})\n\
 		                {FFFFFF}• {6E6E6E}Recebe {FFFFFF}8{6E6E6E} de Respeito por PayDay(Salário)\n\
-		                {FFFFFF}• {6E6E6E}Salário mais alto por PayDay {FFFFFF}Supremo\n\
+		                {FFFFFF}• {6E6E6E}Salário mais alto por PayDay {FFFFFF}Michigan\n\
 		                {FFFFFF}• {6E6E6E}Quando Morre não vai pro Hospital\n\
 		                {FFFFFF}• {6E6E6E}Tem direito a comprar até 5 Veículos\n\
 		                {FFFFFF}• {6E6E6E}Tem direito a comprar Empresa e Fazenda\n\
@@ -40219,7 +40219,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 			if(response)
 			{
 	            if(PlayerInfo[playerid][pMoedas] < 45000)
-	            	return SendMensagemErro(playerid, "Você precisa ter 45.000 Moedas VIP para comprar um Sócio Supremo!");
+	            	return SendMensagemErro(playerid, "Você precisa ter 45.000 Moedas VIP para comprar um Sócio Michigan!");
 
 	            if(PlayerInfo[playerid][pSocio] > 3)
 	            	return SendClientMessage(playerid, COR_LIGHTRED, "* Você não pode adquirir um VIP/Sócio inferior ao que possui, doe mais Moedas ou espere acabar os dias.");
@@ -40252,10 +40252,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 
 	            GanhouSocio[playerid] = 0;
 
-	            format(stringPCMD, sizeof(stringPCMD), "[LOJA VIP] {FFDBDB}%s acaba de adquirir o item: ({FF0000}Sócio Supremo{FFDBDB}) da Loja por 45.000 {FF0000}Moedas VIP!", PlayerName(playerid));
+	            format(stringPCMD, sizeof(stringPCMD), "[LOJA VIP] {FFDBDB}%s acaba de adquirir o item: ({FF0000}Sócio Michigan{FFDBDB}) da Loja por 45.000 {FF0000}Moedas VIP!", PlayerName(playerid));
 				SendClientMessageToAll(0xFF0000FF, stringPCMD);
 
-				EscreverLog_MySQL("Loja VIP", "%s comprou o item Sócio Supremo por 45.000 Moedas. (Restam: %s Moedas)", PlayerName(playerid), ConvertMoney(PlayerInfo[playerid][pMoedas]));
+				EscreverLog_MySQL("Loja VIP", "%s comprou o item Sócio Michigan por 45.000 Moedas. (Restam: %s Moedas)", PlayerName(playerid), ConvertMoney(PlayerInfo[playerid][pMoedas]));
 	            SendClientMessage(playerid, COR_LIGHTRED, "AVISO SÓCIO: {FFFFFF}Parabéns! Você adquiriu +31 dias de Sócio +1 Troca de Nick, veja os benefícios digitando: (/menuvip > Benefícios).");
 
                 VerificarOrganizacao(playerid);
@@ -41753,8 +41753,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						if(strlen(CasaInfo[h][hTipo]) > 2 && strfind(CasaInfo[h][hTipo], "Mansão Sócio", true) != -1 && PlayerInfo[TradeInfo[playerid][tID]][pSocio] < 2)
 							return SendClientMessage(playerid, COR_GRAD1, "%s precisa ser Sócio Ouro para comprar esta casa!", PlayerName(TradeInfo[playerid][tID]));
 
-						if(strlen(CasaInfo[h][hTipo]) > 2 && strfind(CasaInfo[h][hTipo], "Mansão Supremo", true) != -1 && PlayerInfo[TradeInfo[playerid][tID]][pSocio] < 3)
-							return SendClientMessage(playerid, COR_GRAD1, "%s precisa ser Sócio Supremo para comprar esta casa!", PlayerName(TradeInfo[playerid][tID]));
+						if(strlen(CasaInfo[h][hTipo]) > 2 && strfind(CasaInfo[h][hTipo], "Mansão Michigan", true) != -1 && PlayerInfo[TradeInfo[playerid][tID]][pSocio] < 3)
+							return SendClientMessage(playerid, COR_GRAD1, "%s precisa ser Sócio Michigan para comprar esta casa!", PlayerName(TradeInfo[playerid][tID]));
 
 						if(strlen(CasaInfo[h][hTipo]) > 2 && strfind(CasaInfo[h][hTipo], "Desativada", true) != -1)
 							return SendMensagemErro(playerid, "Algum Administrador desativou esta casa, por isso ela não pode ser comprada!");
@@ -41804,7 +41804,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						if(b >= 100)
 						{
 							if(b-100 == 6 && PlayerInfo[TradeInfo[playerid][tID]][pSocio] < 3)
-								return SendClientMessage(playerid, COR_GRAD1, "%s precisa ser um Sócio Supremo para poder comprar esta empresa.", PlayerName(TradeInfo[playerid][tID]));
+								return SendClientMessage(playerid, COR_GRAD1, "%s precisa ser um Sócio Michigan para poder comprar esta empresa.", PlayerName(TradeInfo[playerid][tID]));
 
 							if(PlayerInfo[TradeInfo[playerid][tID]][pLevel] < SEmpresaInfo[b-100][sbLevel])
 								return SendClientMessage(playerid, COR_GRAD1, "%s precisa ser Level %d para poder comprar esta empresa.", PlayerName(TradeInfo[playerid][tID]), SEmpresaInfo[b-100][sbLevel]);
@@ -46497,7 +46497,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						{66ABFF}Local 10: {FFFFFF}Loja de Armas - (LS)\n\
 						{66ABFF}Local 11: {FFFFFF}Casa da Moeda\n\
 						{66ABFF}Local 12: {FFFFFF}Bar\n\
-						{66ABFF}Local 13: {FFFFFF}Ilha Supremo\n\
+						{66ABFF}Local 13: {FFFFFF}Ilha Michigan\n\
 						{66ABFF}Local 14: {FFFFFF}Emerald Isle\n\
 						{66ABFF}Local 15: {FFFFFF}The Four Dragons Casino\n\
 						{66ABFF}Local 16: {FFFFFF}Loja de Donut\n\
@@ -46768,7 +46768,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					case 12:
 					{
 						SetPlayerPos(playerid, 306.5934, -6898.1182, 15.9453);
-						SendClientMessage(playerid, COR_ADMIN, "[TELEPORTE]: {FFFFFF}Você foi até a {66ABFF}Ilha Supremo {FFFFFF}!")
+						SendClientMessage(playerid, COR_ADMIN, "[TELEPORTE]: {FFFFFF}Você foi até a {66ABFF}Ilha Michigan {FFFFFF}!")
 					}
 					case 13:
 					{
@@ -47385,7 +47385,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				 		{FFFFFF}O player receberá uma cadeia de 2.000 minutos, 2 avisos e vocês acham pouco? Ele ainda por cima perderá o seu VIP /\n\
 				 		Sócio. Então, não usem.\n\
 				 		Por ultimo, o player que for pego xitando, irá ser incluido na BlackList do servidor, ou seja, não poderá exercer os cargos\n\
-				 		dentro do Supremo RPG. (Admin, Helper, Adm DC e até mesmo não poderá ser Líder.)\n\n\
+				 		dentro do Michigan RPG. (Admin, Helper, Adm DC e até mesmo não poderá ser Líder.)\n\n\
 				        {FF6347}Tendo isso explicado, eu volto a dizer: NÃO XITEM!", "Fechar", "");
 					}
 				}
@@ -48168,7 +48168,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					{
 					    format(MEGAString, sizeof MEGAString, "\
 						Frequência\tNome\tOuvintes\n\
-						{7D8084}n/a:\t{DBDCE0}Rádio Supremo RPG\t{00FF00}%d\n\
+						{7D8084}n/a:\t{DBDCE0}Rádio Michigan RPG\t{00FF00}%d\n\
 						{7D8084}n/a:\t{DBDCE0}Pesquisar Música (Funcional)\t{7D8084}**\n\
 						{7D8084}000,00:\t{FF0000}Desligar rádio", Iter_Count(forOuvinteRadio));
 					    ShowPlayerDialog(playerid, DIALOG_MP3_3, DIALOG_STYLE_TABLIST_HEADERS, "Frequências de rádios", MEGAString, "Selecionar", "Cancelar");
@@ -51201,7 +51201,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 		        ShowPlayerDialog(playerid, DIALOG_TODAS_MUSICAS_2, DIALOG_STYLE_INPUT, "Pesquisa de Músicas", "\
 				{FFFFFF}Digite abaixo o nome ou o artista da música:\n\n\
 				{DF5454}* {FFFFFF}Todas as músicas são pesquisadas no Banco de Dados do nosso site\n\
-				({8ab4f8}ucp.Supremorpg.com/som{FFFFFF}), o qual conta com uma extensa coleção de músicas de\n\
+				({8ab4f8}ucp.michiganrpg.com/som{FFFFFF}), o qual conta com uma extensa coleção de músicas de\n\
 				diversos gêneros. Você pode encontrar suas músicas favoritas e descobrir novos artistas.\n\
 				Além disso, você também tem a opção de hospedar suas próprias músicas gratuitamente,\n\
 				sem nenhum custo.\n\n\
@@ -51217,7 +51217,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 			        ShowPlayerDialog(playerid, DIALOG_TODAS_MUSICAS_2, DIALOG_STYLE_INPUT, "Pesquisa de Músicas", "\
 					{FFFFFF}Digite abaixo o nome ou o artista da música:\n\n\
 					{DF5454}* {FFFFFF}Todas as músicas são pesquisadas no Banco de Dados do nosso site\n\
-					({8ab4f8}ucp.Supremorpg.com/som{FFFFFF}), o qual conta com uma extensa coleção de músicas de\n\
+					({8ab4f8}ucp.michiganrpg.com/som{FFFFFF}), o qual conta com uma extensa coleção de músicas de\n\
 					diversos gêneros. Você pode encontrar suas músicas favoritas e descobrir novos artistas.\n\
 					Além disso, você também tem a opção de hospedar suas próprias músicas gratuitamente,\n\
 					sem nenhum custo.\n\n\
@@ -52063,10 +52063,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 			        case 9:
 			        {
 		         		if(PlayerInfo[playerid][pSocio] < 3)
-							return SendMensagemErro(playerid, "Você não é um Sócio Supremo!");
+							return SendMensagemErro(playerid, "Você não é um Sócio Michigan!");
 
-		        		format(PlayerInfo[playerid][pTitulo], 16, "Sócio Supremo");
-		       		 	SendClientMessage(playerid, COR_AMARELO, "Você mudou o seu título para 'Sócio Supremo' !");
+		        		format(PlayerInfo[playerid][pTitulo], 16, "Sócio Michigan");
+		       		 	SendClientMessage(playerid, COR_AMARELO, "Você mudou o seu título para 'Sócio Michigan' !");
 		            }
 			        case 10:
 			        {
@@ -53930,7 +53930,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					case 17:
 					{
 						if(PlayerInfo[playerid][pSocio] < 3)
-							return SendMensagemErro(playerid, "Você não é um Sócio Supremo!");
+							return SendMensagemErro(playerid, "Você não é um Sócio Michigan!");
 
 						CasaInfo[House][hSaida][0] = 1262.0209;
 						CasaInfo[House][hSaida][1] = -785.2292;
@@ -55196,7 +55196,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						Máscara de Gás [19472] | Colete [19142] | Colete Operário [19904] | Saco de Grana [1550] | Chapéu de Bruxa [19528] | Ursinho da Hadassam [1276] | Fogueira [19632]\n\
 				 		Charuto do Joao [354] | Touca Ninja [19801] | Chifre [19314] | Mochila [3026] | Guitarras [19317/18/19] | Abóbora [19320] | Banana [19578]\n\
 						Gorro [19065] | TV [1518] | M4 de Enfeite [2035] | Sniper de Enfeite [2036] | Máscaras do Jason [19036/37/38] | Fogo [18688] | Logo SAMP [18749]\n\
-						Aviãozinho [2510] | Brilho Branco [18693] | Brilho do Yoshii [18728] | Gás [18731] | Cruz [11712] | Fumaça Verde [18729] | Vara de Pesca [18632] | Saco de Carne [2805]\n\
+						Aviãozinho [2510] | Brilho Branco [18693] | Brilho do Socket [18728] | Gás [18731] | Cruz [11712] | Fumaça Verde [18729] | Vara de Pesca [18632] | Saco de Carne [2805]\n\
 						Vibrador [19086] | Saco de Box [1985] | Arara [19078] | Vaca [16442] | Hipopotamo [1371] | Marreta [19631] | Sirene [19620] | Fonte [18739] | Hidrante [18740]\n\
 						Máscara de Puta [19557] | Capacete COP [19141] | Coldre do Matias [19773] | Espada de Samurai [19590] | Placa Stop [19966] | Microfone [19610]\n\
 				  		Panela [19584] | Phone Sign [1234] | Maleta [1210] | Pinga [19820] | Bastão [19914] | Notebook [19893/94] | Colete Branco [19515]\n\
@@ -57296,12 +57296,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						if(ConfigInfo[playerid][cAlerta])
 						{
 							ConfigInfo[playerid][cAlerta] = 0;
-							showBalao(playerid, "~n~Agora todo mundo verá que você logou no servidor (mensagem do Sócio Supremo)!", 5000);
+							showBalao(playerid, "~n~Agora todo mundo verá que você logou no servidor (mensagem do Sócio Michigan)!", 5000);
 						}
 		                else
 						{
 							ConfigInfo[playerid][cAlerta] = 1;
-		     				showBalao(playerid, "~n~Agora ninguém verá que você logou no servidor (mensagem do Sócio Supremo)!", 5000);
+		     				showBalao(playerid, "~n~Agora ninguém verá que você logou no servidor (mensagem do Sócio Michigan)!", 5000);
 						}
 						ShowPlayerPreferences(playerid);
 					}
@@ -58338,29 +58338,29 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 		}
 		case DIALOG_9697:
 		{
-			if(!response) return SpecAeroMessage(playerid, "Você saiu do catálogo de voou do SupremoPlane.");
+			if(!response) return SpecAeroMessage(playerid, "Você saiu do catálogo de voou do MichiganPlane.");
 			switch(listitem)
 			{
-				case 0: ShowPlayerDialog(playerid, DIALOG_9700, DIALOG_STYLE_MSGBOX, "SupremoPlane", "Confirmar viagem para LS?", "Sim", "Cancelar");
-				case 1: ShowPlayerDialog(playerid, DIALOG_9702, DIALOG_STYLE_MSGBOX, "SupremoPlane", "Confirmar viagem para SF?", "Sim", "Cancelar");
+				case 0: ShowPlayerDialog(playerid, DIALOG_9700, DIALOG_STYLE_MSGBOX, "MichiganPlane", "Confirmar viagem para LS?", "Sim", "Cancelar");
+				case 1: ShowPlayerDialog(playerid, DIALOG_9702, DIALOG_STYLE_MSGBOX, "MichiganPlane", "Confirmar viagem para SF?", "Sim", "Cancelar");
 			}
 		}
 		case DIALOG_9698:
 		{
-			if(!response) return SpecAeroMessage(playerid, "Você saiu do catálogo de voou do SupremoPlane.");
+			if(!response) return SpecAeroMessage(playerid, "Você saiu do catálogo de voou do MichiganPlane.");
 			switch(listitem)
 			{
-				case 0: ShowPlayerDialog(playerid, DIALOG_9700, DIALOG_STYLE_MSGBOX, "SupremoPlane", "Confirmar viagem para LS?", "Sim", "Cancelar");
-				case 1: ShowPlayerDialog(playerid, DIALOG_9701, DIALOG_STYLE_MSGBOX, "SupremoPlane", "Confirmar viagem para LV?", "Sim", "Cancelar");    
+				case 0: ShowPlayerDialog(playerid, DIALOG_9700, DIALOG_STYLE_MSGBOX, "MichiganPlane", "Confirmar viagem para LS?", "Sim", "Cancelar");
+				case 1: ShowPlayerDialog(playerid, DIALOG_9701, DIALOG_STYLE_MSGBOX, "MichiganPlane", "Confirmar viagem para LV?", "Sim", "Cancelar");    
 			}
 		}
 		case DIALOG_9699:
 		{
-			if(!response) return SpecAeroMessage(playerid, "Você saiu do catálogo de voou do SupremoPlane.");
+			if(!response) return SpecAeroMessage(playerid, "Você saiu do catálogo de voou do MichiganPlane.");
 			switch(listitem)
 			{
-				case 0: ShowPlayerDialog(playerid, DIALOG_9701, DIALOG_STYLE_MSGBOX, "SupremoPlane", "Confirmar viagem para LV?", "Sim", "Cancelar");
-				case 1: ShowPlayerDialog(playerid, DIALOG_9702, DIALOG_STYLE_MSGBOX, "SupremoPlane", "Confirmar viagem para SF?", "Sim", "Cancelar");
+				case 0: ShowPlayerDialog(playerid, DIALOG_9701, DIALOG_STYLE_MSGBOX, "MichiganPlane", "Confirmar viagem para LV?", "Sim", "Cancelar");
+				case 1: ShowPlayerDialog(playerid, DIALOG_9702, DIALOG_STYLE_MSGBOX, "MichiganPlane", "Confirmar viagem para SF?", "Sim", "Cancelar");
 			}
 		}
 		case DIALOG_9700:
@@ -58369,11 +58369,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				if(WantedLevel[playerid] > 0) return SendMensagemErro(playerid, "Você está procurado, portando não pode viajar!");
 				if(EmCombate(playerid)) return SendClientMessage(playerid, COR_LIGHTRED, "Você levou/casou dano recentemente, aguarde %d segundos após o combate.", PlayerInfo[playerid][pUltimoDano]-gettime());
                 if(Algemado[playerid]) return SendMensagemErro(playerid, "Você não pode viajar estando algemado!");
-				if(!response) return SpecAeroMessage(playerid, "Você cancelou sua compra para LS do SupremoPlane.");
+				if(!response) return SpecAeroMessage(playerid, "Você cancelou sua compra para LS do MichiganPlane.");
                 GivePlayerBanco(playerid, -40000);
                 SendClientMessage(playerid, COR_AMARELO, "Sua compra foi finalizada com o dinheiro que estava em sua conta bancária.");
 				AeroportoInfos[playerid][AeroportoViajando] = 1;
-				SpecAeroMessage(playerid, "Você está viajando para LS pela companhia SupremoPlane.");
+				SpecAeroMessage(playerid, "Você está viajando para LS pela companhia MichiganPlane.");
 				SetPlayerInterior(playerid, 1);
 				SetPlayerVirtualWorld(playerid, playerid + 69);
 				SetPlayerPos(playerid, 0.6117, 28.6580, 1199.5938);
@@ -58382,7 +58382,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				PrepararEntrada(playerid,  0.6117, 28.6580, 1199.5938, 2000);
 				SetPlayerCameraPos(playerid, 1.8280, 26.8004, 1199.5938);
 				AeroportoInfos[playerid][VoandoParaLS] = 1;
-				AeroportoInfos[playerid][AeroTimer] = SetTimerEx("SupremoPlaneSystem", 40000, false, "i", playerid);
+				AeroportoInfos[playerid][AeroTimer] = SetTimerEx("MichiganPlaneSystem", 40000, false, "i", playerid);
             } else
                 return SendMensagemErro(playerid, "Você precisa possuir R$40.000 em sua conta bancária para comprar sua viajem!");
 		}
@@ -58392,11 +58392,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				if(WantedLevel[playerid] > 0) return SendMensagemErro(playerid, "Você está procurado, portando não pode viajar!");
 				if(EmCombate(playerid)) return SendClientMessage(playerid, COR_LIGHTRED, "Você levou/casou dano recentemente, aguarde %d segundos após o combate.", PlayerInfo[playerid][pUltimoDano]-gettime());
                 if(Algemado[playerid]) return SendMensagemErro(playerid, "Você não pode viajar estando algemado!");
-				if(!response) return SpecAeroMessage(playerid, "Você cancelou sua compra para LV do SupremoPlane.");
+				if(!response) return SpecAeroMessage(playerid, "Você cancelou sua compra para LV do MichiganPlane.");
                 GivePlayerBanco(playerid, -40000);
                 SendClientMessage(playerid, COR_AMARELO, "Sua compra foi finalizada com o dinheiro que estava em sua conta bancária.");
 				AeroportoInfos[playerid][AeroportoViajando] = 1;
-				SpecAeroMessage(playerid, "Você está viajando para LV pela companhia SupremoPlane.");
+				SpecAeroMessage(playerid, "Você está viajando para LV pela companhia MichiganPlane.");
 				SetPlayerInterior(playerid, 1);
 				SetPlayerVirtualWorld(playerid, playerid + 69);
 				SetPlayerPos(playerid, 0.6117, 28.6580, 1199.5938);
@@ -58405,7 +58405,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				PrepararEntrada(playerid,  0.6117, 28.6580, 1199.5938, 2000);
 				SetPlayerCameraPos(playerid, 1.8280, 26.8004, 1199.5938);
 				AeroportoInfos[playerid][VoandoParaLV] = 1;
-				AeroportoInfos[playerid][AeroTimer] = SetTimerEx("SupremoPlaneSystem", 40000, false, "i", playerid);
+				AeroportoInfos[playerid][AeroTimer] = SetTimerEx("MichiganPlaneSystem", 40000, false, "i", playerid);
             } else
                 return SendMensagemErro(playerid, "Você precisa possuir R$40.000 em conta bancária para comprar sua viajem!");
 		}
@@ -58415,11 +58415,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				if(WantedLevel[playerid] > 0) return SendMensagemErro(playerid, "Você está procurado, portando não pode viajar!");
 				if(EmCombate(playerid)) return SendClientMessage(playerid, COR_LIGHTRED, "Você levou/casou dano recentemente, aguarde %d segundos após o combate.", PlayerInfo[playerid][pUltimoDano]-gettime());
                 if(Algemado[playerid]) return SendMensagemErro(playerid, "Você não pode viajar estando algemado!");
-				if(!response) return SpecAeroMessage(playerid, "Você cancelou sua compra para SF do SupremoPlane.");
+				if(!response) return SpecAeroMessage(playerid, "Você cancelou sua compra para SF do MichiganPlane.");
                 GivePlayerBanco(playerid, -40000);
                 SendClientMessage(playerid, COR_AMARELO, "Sua compra foi finalizada com o dinheiro que estava em sua conta bancária.");
 				AeroportoInfos[playerid][AeroportoViajando] = 1;
-				SpecAeroMessage(playerid, "Você está viajando para SF pela companhia SupremoPlane.");
+				SpecAeroMessage(playerid, "Você está viajando para SF pela companhia MichiganPlane.");
 				SetPlayerInterior(playerid, 1);
 				SetPlayerVirtualWorld(playerid, playerid + 69);
 				SetPlayerPos(playerid, 0.6117, 28.6580, 1199.5938);
@@ -58428,7 +58428,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				PrepararEntrada(playerid,  0.6117, 28.6580, 1199.5938, 2000);
 				SetPlayerCameraPos(playerid, 1.8280, 26.8004, 1199.5938);
 				AeroportoInfos[playerid][VoandoParaSF] = 1;
-				AeroportoInfos[playerid][AeroTimer] = SetTimerEx("SupremoPlaneSystem", 40000, false, "i", playerid);
+				AeroportoInfos[playerid][AeroTimer] = SetTimerEx("MichiganPlaneSystem", 40000, false, "i", playerid);
             } else
                 return SendMensagemErro(playerid, "Você precisa possuir R$40.000 em sua conta bancária para comprar sua viajem!");
 		}
@@ -58439,8 +58439,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 	return 1;
 }
 
-forward SupremoPlaneSystem(playerid);
-public SupremoPlaneSystem(playerid) {
+forward MichiganPlaneSystem(playerid);
+public MichiganPlaneSystem(playerid) {
     if(AeroportoInfos[playerid][VoandoParaLS] == 1)
     {
         AeroportoInfos[playerid][AeroportoViajando] = 0;
@@ -58451,7 +58451,7 @@ public SupremoPlaneSystem(playerid) {
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         SetPlayerPos(playerid, 1685.6390, -2239.2842, -2.7028);
         SetPlayerFacingAngle(playerid, 181.0014);
-		SpecAeroMessage(playerid, "Você chegou ao seu destino. A equipe da SupremoPlane agradece pela sua preferência!");
+		SpecAeroMessage(playerid, "Você chegou ao seu destino. A equipe da MichiganPlane agradece pela sua preferência!");
     }
     if(AeroportoInfos[playerid][VoandoParaLV] == 1)
     {
@@ -58463,7 +58463,7 @@ public SupremoPlaneSystem(playerid) {
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         SetPlayerPos(playerid, 1675.0355, 1447.7578, 10.7886);
         SetPlayerFacingAngle(playerid, 267.9036);
-		SpecAeroMessage(playerid, "Você chegou ao seu destino. A equipe da SupremoPlane agradece pela sua preferência!");
+		SpecAeroMessage(playerid, "Você chegou ao seu destino. A equipe da MichiganPlane agradece pela sua preferência!");
     }
     if(AeroportoInfos[playerid][VoandoParaSF] == 1)
     {
@@ -58475,7 +58475,7 @@ public SupremoPlaneSystem(playerid) {
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         SetPlayerPos(playerid, -1423.6230, -287.6310, 14.1484);
         SetPlayerFacingAngle(playerid, 139.5622);
-		SpecAeroMessage(playerid, "Você chegou ao seu destino. A equipe da SupremoPlane agradece pela sua preferência!");
+		SpecAeroMessage(playerid, "Você chegou ao seu destino. A equipe da MichiganPlane agradece pela sua preferência!");
     }
     return 1;
 }
@@ -59217,7 +59217,7 @@ function CarregarMapa(mapaid)
 			texture_placa = RP_CreateDynamicObject(19482, 1151.235718, -1729.745239, 15.366991, -0.000022, 0.000000, -89.999901, mapa_placa, .world = 0, .interior = 0);
 			SetDynamicObjectMaterialText(texture_placa, 0, "G", 130, "GTAWEAPON3", 130, 0, 0xFFFFFFFFFFC13584, 0, 1);
 			texture_placa = RP_CreateDynamicObject(19483, 1151.088867, -1729.750854, 14.233468, 0.000000, 0.000000, 270.000000, mapa_placa, .world = 0, .interior = 0);
-			SetDynamicObjectMaterialText(texture_placa, 0, "/Supremorpg4", 120, "Arial", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
+			SetDynamicObjectMaterialText(texture_placa, 0, "/michiganrpg4", 120, "Arial", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
 			texture_placa = RP_CreateDynamicObject(19482, 1148.849731, -1729.749878, 15.472579, -0.000022, 0.000000, -89.999901, mapa_placa, .world = 0, .interior = 0);
 			SetDynamicObjectMaterialText(texture_placa, 0, "G", 140, "GTAWEAPON3", 130, 0, 0xFFFFFFFFFFC4302B, 0, 1);
 			texture_placa = RP_CreateDynamicObject(19482, 1148.799683, -1729.754761, 15.442581, -0.000022, 0.000000, -89.999901, mapa_placa, .world = 0, .interior = 0);
@@ -59225,7 +59225,7 @@ function CarregarMapa(mapaid)
 			texture_placa = RP_CreateDynamicObject(19482, 1148.741699, -1729.841187, 13.151564, -0.000022, 0.000000, -89.999931, mapa_placa, .world = 0, .interior = 0);
 			SetDynamicObjectMaterialText(texture_placa, 0, "Participe em nossas Redes Sociais", 130, "Arial", 38, 0, 0xFFFFFFFFFF202020, 0, 1);
 			texture_placa = RP_CreateDynamicObject(19483, 1148.728149, -1729.750854, 14.233468, 0.000000, 0.000000, 270.000000, mapa_placa, .world = 0, .interior = 0);
-			SetDynamicObjectMaterialText(texture_placa, 0, "/Supremorpg2", 120, "Arial", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
+			SetDynamicObjectMaterialText(texture_placa, 0, "/michiganrpg2", 120, "Arial", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
 			RP_CreateDynamicObject(19325, 1148.791992, -1729.734009, 14.078738, 0.000022, 0.000000, 89.999931, mapa_placa, .world = 0, .interior = 0);
 			texture_placa = RP_CreateDynamicObject(19866, 1149.672852, -1729.732056, 12.760725, 0.000022, 0.000000, 89.999931, mapa_placa, .world = 0, .interior = 0);
 			SetDynamicObjectMaterial(texture_placa, 0, 5787, "melrose02_lawn", "melrpurp2_law", 0);
@@ -59236,7 +59236,7 @@ function CarregarMapa(mapaid)
 			texture_placa = RP_CreateDynamicObject(19482, 1146.566406, -1729.746460, 15.367399, -0.000022, 0.000000, -89.999901, mapa_placa, .world = 0, .interior = 0);
 			SetDynamicObjectMaterialText(texture_placa, 0, "G", 130, "GTAWEAPON3", 130, 0, 0xFFFFFFFFFF3B5998, 0, 1);
 			texture_placa = RP_CreateDynamicObject(19483, 1146.487305, -1729.750854, 14.233468, 0.000000, 0.000000, 270.000000, mapa_placa, .world = 0, .interior = 0);
-			SetDynamicObjectMaterialText(texture_placa, 0, "/Supremorpg1", 120, "Arial", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
+			SetDynamicObjectMaterialText(texture_placa, 0, "/michiganrpg1", 120, "Arial", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
 			texture_placa = RP_CreateDynamicObject(19482, 1158.223022, -1729.749878, 15.429956, 89.999992, 533.185730, -83.185738, mapa_placa, .world = 0, .interior = 0);
 			SetDynamicObjectMaterialText(texture_placa, 0, "a", 140, "Webdings", 120, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
 			texture_placa = RP_CreateDynamicObject(19482, 1158.533325, -1729.749878, 15.299955, -0.000029, 180.000000, -89.999878, mapa_placa, .world = 0, .interior = 0);
@@ -59248,7 +59248,7 @@ function CarregarMapa(mapaid)
 			texture_placa = RP_CreateDynamicObject(19482, 1158.843628, -1729.749878, 15.429956, 89.999992, 353.185730, -83.185738, mapa_placa, .world = 0, .interior = 0);
 			SetDynamicObjectMaterialText(texture_placa, 0, "a", 140, "Webdings", 120, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
 			texture_placa = RP_CreateDynamicObject(19483, 1158.556519, -1729.750854, 14.233468, -0.000014, 0.000000, -89.999954, mapa_placa, .world = 0, .interior = 0);
-			SetDynamicObjectMaterialText(texture_placa, 0, "/Supremorpg3", 120, "Arial", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
+			SetDynamicObjectMaterialText(texture_placa, 0, "/michiganrpg3", 120, "Arial", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
 			texture_placa = RP_CreateDynamicObject(19482, 1160.465820, -1729.746460, 14.917554, 19.899689, 179.999985, 89.999863, mapa_placa, .world = 0, .interior = 0);
 			SetDynamicObjectMaterialText(texture_placa, 0, "5", 120, "Webdings", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
 			texture_placa = RP_CreateDynamicObject(19482, 1160.712891, -1729.748413, 15.454208, 0.000022, 179.999985, 89.999863, mapa_placa, .world = 0, .interior = 0);
@@ -59262,7 +59262,7 @@ function CarregarMapa(mapaid)
 			texture_placa = RP_CreateDynamicObject(19866, 1159.790405, -1729.734009, 12.758728, 0.000045, 0.000000, 89.999863, mapa_placa, .world = 0, .interior = 0);
 			SetDynamicObjectMaterial(texture_placa, 0, 5787, "melrose02_lawn", "melrpurp2_law", 0);
 			texture_placa = RP_CreateDynamicObject(19483, 1160.717529, -1729.750854, 14.233468, -0.000014, 0.000000, -89.999954, mapa_placa, .world = 0, .interior = 0);
-			SetDynamicObjectMaterialText(texture_placa, 0, "/Supremorpg5", 120, "Arial", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
+			SetDynamicObjectMaterialText(texture_placa, 0, "/michiganrpg5", 120, "Arial", 50, 0, 0xFFFFFFFFFFFFFFFF, 0, 1);
 			RP_CreateDynamicObject(19325, 1160.661255, -1729.734009, 14.078738, 0.000045, 0.000000, 89.999863, mapa_placa, .world = 0, .interior = 0);
 			texture_placa = RP_CreateDynamicObject(19482, 1162.413452, -1729.743652, 15.326211, -0.000015, 0.000000, -89.999947, mapa_placa, .world = 0, .interior = 0);
 			SetDynamicObjectMaterialText(texture_placa, 0, "l", 120, "Wingdings", 27, 1, 0xFFFFFFFFFFFFFFFF, 0, 1);
@@ -59293,7 +59293,7 @@ function CarregarMapa(mapaid)
 		{
 			SetDynamicObjectMaterial(RP_CreateDynamicObject(4206, 1479.550048, -1639.609985, 13.848400, 0.000000, 0.000000, 0.000000, mapa_halloween, .world = -1, .interior = 0), 0, 18996, "mattextures", "lava1", 0x00000000);
 			SetDynamicObjectMaterial(RP_CreateDynamicObject(1431, 1506.213256, -1649.181274, 13.681889, 0.000000, 0.000000, 495.000000, mapa_halloween, .world = -1, .interior = 0), 0, -1, "none", "none", 0xFFAFAFAF);
-			SetDynamicObjectMaterialText(RP_CreateDynamicObject(8330, 1480.829345, -1751.224365, 28.982849, 0.000000, 0.000000, 179.099975, mapa_halloween, .world = -1, .interior = 0), 0, "Halloween\n{AFAFAF}{FE0017}Supremo", 80, "courier", 20, 1, 0xFFF2820B, 0x00000000, 1);
+			SetDynamicObjectMaterialText(RP_CreateDynamicObject(8330, 1480.829345, -1751.224365, 28.982849, 0.000000, 0.000000, 179.099975, mapa_halloween, .world = -1, .interior = 0), 0, "Halloween\n{AFAFAF}{FE0017}Michigan", 80, "courier", 20, 1, 0xFFF2820B, 0x00000000, 1);
 			/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -59904,7 +59904,7 @@ function CarregarMapa(mapaid)
 			SetDynamicObjectMaterialText(texture_novo, 0, "2024", 140, "Ariel", 199, 1, 0xFFDAA520, 0x00000000, 1);
 			texture_novo = RP_CreateDynamicObject(19353, 1479.645019, -1693.062133, 13.836851, 0.000021, 0.000007, 89.999900, mapa_ano_novo, .world = 0, .interior = 0);
 			SetDynamicObjectMaterial(texture_novo, 0, 18646, "matcolours", "white", 0xFFFFFFFF);
-			SetDynamicObjectMaterialText(texture_novo, 0, "{FE0017}Supremo {A4A4A4}RPG", 140, "Ariel", 50, 1, 0xFFDAA520, 0x00000000, 1);
+			SetDynamicObjectMaterialText(texture_novo, 0, "{FE0017}Michigan {A4A4A4}RPG", 140, "Ariel", 50, 1, 0xFFDAA520, 0x00000000, 1);
 			texture_novo = RP_CreateDynamicObject(19353, 1476.515380, -1693.062133, 16.626859, 0.000021, 0.000007, 89.999900, mapa_ano_novo, .world = 0, .interior = 0);
 			SetDynamicObjectMaterial(texture_novo, 0, 18646, "matcolours", "white", 0xFFFFFFFF);
 			SetDynamicObjectMaterialText(texture_novo, 0, "Y", 140, "Wingdings", 100, 1, 0xFFFF0000, 0x00000000, 1);
@@ -61658,7 +61658,7 @@ public OnPlayerConnect(playerid)
 		format(MEGAString, sizeof MEGAString, "{81DAF5}O Nick: {FFFFFF}%s {81DAF5}está incorreto!\n\n\
 		Caso sua conta esteja registrada com este nick, você deverá realizar uma alteração abrindo\n\
 		um Ticket no nosso Discord!\n\n\
-		{5865F2}    Discord: {FFFFFF}discord.gg/Supremorpg", PlayerName(playerid));
+		{5865F2}    Discord: {FFFFFF}discord.gg/michiganrpg", PlayerName(playerid));
 	    ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, " ", MEGAString, "Fechar", "");
 
 		return Kick(playerid);
@@ -61675,7 +61675,7 @@ public OnPlayerConnect(playerid)
 		format(MEGAString, sizeof MEGAString, "{F86E64}Olá, {FFFFFF}%s{F86E64}, lamentamos informar que você não foi selecionado para participar do BETA!\n\n\
 		Mas não se preocupe, em breve você terá a oportunidade de se juntar ao nosso servidor!\n\n\
 		Para obter mais informações, visite o nosso Discord :D\n\n\
-		{5865F2}Discord: {FFFFFF}discord.gg/Supremorpg", PlayerName(playerid));
+		{5865F2}Discord: {FFFFFF}discord.gg/michiganrpg", PlayerName(playerid));
 		ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, " ", MEGAString, "Fechar", "");
 
 		return Kick(playerid);
@@ -61697,7 +61697,7 @@ public OnPlayerConnect(playerid)
 		format(MEGAString, sizeof MEGAString, "{F86E64}Olá, {FFFFFF}%s{F86E64}, lamentamos informar que você não foi selecionado para participar do BETA!\n\n\
 		Mas não se preocupe, em breve você terá a oportunidade de se juntar ao nosso servidor!\n\n\
 		Para obter mais informações, visite o nosso Discord :D\n\n\
-		{5865F2}Discord: {FFFFFF}discord.gg/Supremorpg", PlayerName(playerid));
+		{5865F2}Discord: {FFFFFF}discord.gg/michiganrpg", PlayerName(playerid));
 		ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, " ", MEGAString, "Fechar", "");
 
 		return Kick(playerid);
@@ -61752,8 +61752,8 @@ public OnPlayerConnect(playerid)
 		O que fazer? Troque o nome e volte.\n\n\
 		Use o formato Nome_Sobrenome.\n\n\
 		Exemplo: Joao_Victor.\n\n\
-		Acesse: www.discord.gg/Supremorpg", PlayerName(playerid));
-		ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Supremo RPG - Nome indevido", MEGAString, "Fechar", "");
+		Acesse: www.discord.gg/michiganrpg", PlayerName(playerid));
+		ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Michigan RPG - Nome indevido", MEGAString, "Fechar", "");
 
   		Kick(playerid);
   		return 1;
@@ -61773,8 +61773,8 @@ public OnPlayerConnect(playerid)
 			O que fazer? Troque o nome e volte.\n\n\
 			Use o formato Nome_Sobrenome.\n\n\
 			Exemplo: Joao_Victor.\n\n\
-			Acesse: www.discord.gg/Supremorpg", PlayerName(playerid));
-   			ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Supremo RPG - Nome indevido", MEGAString, "Fechar", "");
+			Acesse: www.discord.gg/michiganrpg", PlayerName(playerid));
+   			ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Michigan RPG - Nome indevido", MEGAString, "Fechar", "");
 
 	  		Kick(playerid);
 	  		return 1;
@@ -61805,7 +61805,7 @@ public OnPlayerConnect(playerid)
 
 	if(MenuSistema[sistema_musicalogin][msStatus])
 	{
-		PlayAudioStreamForPlayer(playerid, "https://danieldimbarre.pl/Supremo.mp3");
+		PlayAudioStreamForPlayer(playerid, "https://danieldimbarre.pl/Michigan.mp3");
 	}
 
 	// Criar textdraws:
@@ -62128,7 +62128,7 @@ public OnPlayerConnect(playerid)
 	RemoveBuildingForPlayer(playerid, 1308, 1822.1563, -1543.7891, 12.6328, 0.25);
 	// Remove: Praca LV
 	RemoveBuildingForPlayer(playerid, 1341, 2295.7109, 2250.1016, 10.7344, 0.25);
-	// Remove: Hotel Supremo 
+	// Remove: Hotel Michigan 
 	RemoveBuildingForPlayer(playerid, 621, 2072.6250, 1906.4219, 14.2188, 0.25);
 	RemoveBuildingForPlayer(playerid, 3509, 2069.2188, 1910.4922, 17.2344, 0.25);
 	RemoveBuildingForPlayer(playerid, 3509, 2073.6875, 1901.3359, 9.7109, 0.25);
@@ -63951,7 +63951,7 @@ public OnPlayerConnect(playerid)
     PlayerTextDrawSetShadow(playerid, textVelocimetroPlayer3[playerid][5], false);
 
 	// Quando da dano
-    TextGiveDamage[playerid][0] = CreatePlayerTextDraw(playerid, 139.99989318848, 381.14663696289, "~w~DANO EM ~g~Yoshii~n~~w~Faca");
+    TextGiveDamage[playerid][0] = CreatePlayerTextDraw(playerid, 139.99989318848, 381.14663696289, "~w~DANO EM ~g~Socket~n~~w~Faca");
     PlayerTextDrawBackgroundColour(playerid, TextGiveDamage[playerid][0], 0x000000FF);
     PlayerTextDrawFont(playerid, TextGiveDamage[playerid][0], TEXT_DRAW_FONT_2);
     PlayerTextDrawLetterSize(playerid, TextGiveDamage[playerid][0], 0.18759299814701, 0.85301601886749);
@@ -63972,7 +63972,7 @@ public OnPlayerConnect(playerid)
     PlayerTextDrawSetSelectable(playerid, TextGiveDamage[playerid][1], false);
 
 	// Quando recebe dano
-    TextTakeDamage[playerid][0] = CreatePlayerTextDraw(playerid, 350.39801025391, 377.16220092773, "~w~DANO DE ~r~Yoshii~n~~w~Faca");
+    TextTakeDamage[playerid][0] = CreatePlayerTextDraw(playerid, 350.39801025391, 377.16220092773, "~w~DANO DE ~r~Socket~n~~w~Faca");
     PlayerTextDrawFont(playerid, TextTakeDamage[playerid][0], TEXT_DRAW_FONT_2);
     PlayerTextDrawLetterSize(playerid, TextTakeDamage[playerid][0], 0.20579700171947, 0.91239500045776);
     PlayerTextDrawColour(playerid, TextTakeDamage[playerid][0], 0x73737373);
@@ -65451,7 +65451,7 @@ RP::SetPlayerSpawn(playerid)
     	TogglePlayerSpectating(playerid, false);
 
 	    ClearChatbox(playerid, 25);
-	    SendClientMessage(playerid, 0xFFFFFFFF, "[Tutorial] Seja bem vindo ao {088A08}Supremo RPG!");
+	    SendClientMessage(playerid, 0xFFFFFFFF, "[Tutorial] Seja bem vindo ao {088A08}Michigan RPG!");
 
         ConfigInfo[playerid][cFomeSede] = 1;
 
@@ -65463,7 +65463,7 @@ RP::SetPlayerSpawn(playerid)
 
 		format(MEGAString, sizeof MEGAString, "{FFFFFF}Bem Vindo(a): {007FFF}%s\n\n\
 		{A4A4A4}Escolha o seu Sexo Abaixo:", PlayerName(playerid));
-  		ShowPlayerDialog(playerid, DIALOG_TUTORIAL, DIALOG_STYLE_MSGBOX, "{FE0017}Supremo {ffffff}RPG - Registro", MEGAString, "Masculino", "Feminino");
+  		ShowPlayerDialog(playerid, DIALOG_TUTORIAL, DIALOG_STYLE_MSGBOX, "{FE0017}Michigan {ffffff}RPG - Registro", MEGAString, "Masculino", "Feminino");
 	}
 	if(PlayerInfo[playerid][pJailed] == 1) // Preso Cop
 	{
@@ -75589,7 +75589,7 @@ stock GetAccount(playerid)
 		{
 		    case 1: format(account, 12, "Sócio Prata");
 		    case 2: format(account, 14, "Sócio Ouro");
-		    case 3: format(account, 15, "Sócio Supremo");
+		    case 3: format(account, 15, "Sócio Michigan");
 		}
 	}
 	else if(PlayerInfo[playerid][pVIP] > 0)
@@ -75612,7 +75612,7 @@ stock GetAccountTwo(playerid)
 		{
 		    case 1: format(account, 12, "SÓCIO PRATA");
 		    case 2: format(account, 14, "SÓCIO OURO");
-		    case 3: format(account, 15, "SÓCIO Supremo");
+		    case 3: format(account, 15, "SÓCIO Michigan");
 		}
 	}
 	else if(PlayerInfo[playerid][pVIP] > 0)
@@ -77108,7 +77108,7 @@ public OnGameModeInit()
 
     SetGameModeText("RPG | Brasil [BR/PT]");
 
-	SendRconCommand("name SupremoRPG (PC/ANDROID)");
+	SendRconCommand("name MichiganRPG (PC/ANDROID)");
     SendRconCommand("network.acks_limit 12000");
     SendRconCommand("network.message_hole_limit 12000");
 	SendRconCommand("language Português | Brasil");
@@ -77420,7 +77420,7 @@ public OnGameModeInit()
 	ApplyDynamicActorAnimation(CreateDynamicActor(163, 1117.7102, 3.3734, 1002.0859, 266.6340, .worldid = 1, .interiorid = 12), "COP_AMBIENT", "Coplook_loop", 4.0, false, true, true, true, 1); // # Casino - NPC Seguranca
 	ApplyDynamicActorAnimation(CreateDynamicActor(120, 1119.1890, 11.9845, 1002.0778, 180.0000, .worldid = 1, .interiorid = 12), "PED", "SEAT_idle", 1.0, true, false, false, false, 0); // Mafioso sentado
 
-	// Ilha Supremo
+	// Ilha Michigan
 	ApplyDynamicActorAnimation(CreateDynamicActor(87, 316.2644, -6879.7402, 12.2292, 0.0000, .worldid = 0, .interiorid = 0), "BEACH", "PARKSIT_W_LOOP", 4.0999, true, false, false, false, false);
 	ApplyDynamicActorAnimation(CreateDynamicActor(140, 316.7940, -6884.0561, 12.2266, 51.9000, .worldid = 0, .interiorid = 0), "BEACH", "SITNWAIT_LOOP_W", 4.0999, true, false, false, false, false);
 	ApplyDynamicActorAnimation(CreateDynamicActor(154, 311.3267, -6888.7260, 12.5592, -14.5000, .worldid = 0, .interiorid = 0), "BEACH", "LAY_BAC_LOOP", 4.0999, true, false, false, false, false);
@@ -77435,7 +77435,7 @@ public OnGameModeInit()
 	ApplyDynamicActorAnimation(CreateDynamicActor(246, 311.2814, -6888.4599, 12.4392, -1.0000, .worldid = 0, .interiorid = 0), "STRIP", "STR_LOOP_C", 4.0999, true, false, false, false, false);
 	ApplyDynamicActorAnimation(CreateDynamicActor(13, 326.6271, -6890.8154, 12.2266, 54.7999, .worldid = 0, .interiorid = 0), "INT_SHOP", "SHOP_LOOP", 4.0999, true, false, false, false, false);
 
-	// Interior Ilha Supremo
+	// Interior Ilha Michigan
 	ApplyDynamicActorAnimation(CreateDynamicActor(85, -1497.4138, -5687.2895, 1716.9691, 4.3999, .worldid = 0, .interiorid = 0), "CRACK", "CRCKIDLE3", 4.0999, true, false, false, false, false);
 	ApplyDynamicActorAnimation(CreateDynamicActor(87, -1501.2617, -5677.4033, 1717.2894, 147.4000, .worldid = 0, .interiorid = 0), "CRACK", "CRCKIDLE4", 4.0999, true, false, false, false, false);
 
@@ -77825,8 +77825,8 @@ public OnGameModeInit()
 	CreateDynamicPickup(1654, 23, 2345.6194, 1307.7100, -40.2020, .worldid = 2, .interiorid = 0);		// Museu Egípcio
 	CreateDynamicPickup(1247, 23, 2265.0288, -67.8302, 1989.5424, .worldid = 0, .interiorid = 0);		// Peni Dentro
 	CreateDynamicPickup(1247, 23, 2269.7617, -74.4380, 26.7724, .worldid = 0, .interiorid = 0);			// Peni Fora
-	CreateDynamicPickup(1654, 23, -1494.4792, -5685.7510, 1716.9691, .worldid = 0, .interiorid = 0);	// Ilha Supremo Dentro
-	CreateDynamicPickup(1654, 23, 306.5934, -6898.1182, 15.9453, .worldid = 0, .interiorid = 0);		// Ilha Supremo Fora
+	CreateDynamicPickup(1654, 23, -1494.4792, -5685.7510, 1716.9691, .worldid = 0, .interiorid = 0);	// Ilha Michigan Dentro
+	CreateDynamicPickup(1654, 23, 306.5934, -6898.1182, 15.9453, .worldid = 0, .interiorid = 0);		// Ilha Michigan Fora
 	CreateDynamicPickup(1314, 23, -1871.0719, -145.5916, 11.8984, .worldid = 0, .interiorid = 0);       // Aztecas (Baixo)
 	CreateDynamicPickup(1314, 23, -1866.0145, -147.7404, 21.6562, .worldid = 0, .interiorid = 0);		// Aztecas (Cima)
     CreateDynamicPickup(1318, 23, 1306.0100, -1730.3839, 13.5469, .worldid = 0, .interiorid = 0);       // Casa na Árvore (Baixo)
@@ -85519,8 +85519,8 @@ public OnGameModeInit()
 	// Hotel Novo
 	SetDynamicObjectMaterialText(CreateDynamicObject(19481, 2069.8920, 1914.2456, 26.9892, 0.0000, 0.0000, 1.1999), 0, "HOTEL", 120, "Georgia", 90, 1, 0xFF000000, 0x0, 1);
 	SetDynamicObjectMaterialText(CreateDynamicObject(19481, 2070.0180, 1914.3088, 26.9792, 0.0000, 0.0000, 1.1999), 0, "HOTEL", 120, "Georgia", 90, 1, 0xFF840410, 0x0, 1);
-	SetDynamicObjectMaterialText(CreateDynamicObject(19481, 2073.3830, 1914.3399, 20.7792, 0.0000, 0.0000, 1.1999), 0, "Supremo", 120, "Georgia", 90, 1, 0xFF000000, 0x0, 1);
-	SetDynamicObjectMaterialText(CreateDynamicObject(19481, 2073.5415, 1914.3828, 20.7492, 0.0000, 0.0000, 1.1999), 0, "Supremo", 120, "Georgia", 90, 1, 0xFFFFFFFF, 0x0, 1);
+	SetDynamicObjectMaterialText(CreateDynamicObject(19481, 2073.3830, 1914.3399, 20.7792, 0.0000, 0.0000, 1.1999), 0, "Michigan", 120, "Georgia", 90, 1, 0xFF000000, 0x0, 1);
+	SetDynamicObjectMaterialText(CreateDynamicObject(19481, 2073.5415, 1914.3828, 20.7492, 0.0000, 0.0000, 1.1999), 0, "Michigan", 120, "Georgia", 90, 1, 0xFFFFFFFF, 0x0, 1);
 	// Puteiro Novo
 	SetDynamicObjectMaterial(CreateDynamicObject(19377, -2653.7768, 1424.9117, 916.0492, 0.0000, 0.0000, 90.0000), 0, 12843, "cunte_lik", "LAstripmall1", 0x00000000);
 	SetDynamicObjectMaterial(CreateDynamicObject(19377, -2663.5461, 1424.9117, 916.0492, 0.0000, 0.0000, 90.0000), 0, 12843, "cunte_lik", "LAstripmall1", 0x00000000);
@@ -85823,7 +85823,7 @@ public OnGameModeInit()
 	CreateDynamicObjectEx(2011, 1178.0419, -1332.1820, -81.5315, 0.0000, 0.0000, -48.9999, .worlds = {2, 3, 4}, .interiors = {5});
 	CreateDynamicObjectEx(932, 1176.3073, -1327.0330, -81.5220, 0.0000, 0.0000, -110.6999, .worlds = {2, 3, 4}, .interiors = {5});
 	CreateDynamicObjectEx(11737, 1182.4172, -1319.4809, -81.5052, 0.0000, 0.0000, 90.0999, .worlds = {2, 3, 4}, .interiors = {5});
-	// Ilha Cayo Supremo
+	// Ilha Cayo Michigan
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(13817, 322.9521, -6901.7822, 16.1050, 0.0000, 0.0000, -1.9999), 0, -1, "none", "none", 0xFFDCDCDC);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(11694, 327.2914, -6885.4819, -23.6210, 0.0000, 0.0000, 0.0000), 1, 19297, "matlights", "invisible", 0x00000000);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(11694, 327.2914, -6885.4819, -23.6210, 0.0000, 0.0000, 0.0000), 3, 19297, "matlights", "invisible", 0x00000000);
@@ -85888,7 +85888,7 @@ public OnGameModeInit()
 	CreateDynamicObject(19604, 297.2578, -6879.2333, 11.0166, 0.0000, 0.0000, -89.7000);
 	CreateDynamicObject(19604, 297.2839, -6884.2299, 11.0166, 0.0000, 0.0000, -89.7000);
 	CreateDynamicObject(19604, 307.2836, -6884.1752, 11.0166, 0.0000, 0.0000, -89.7000);
-	// Interior Ilha Cayo Supremo
+	// Interior Ilha Cayo Michigan
 	SetObjectMaterial(CreateDynamicObjectEx(13817, -1489.3533, -5633.2563, 1718.7847, 0.0000, 0.0000, 5.2999), 0, -1, "none", "none", 0xFFD3D3D3);
 	SetObjectMaterial(CreateDynamicObjectEx(13817, -1489.7624, -5629.3037, 1718.7847, 0.0000, 0.0000, 5.2999), 0, -1, "none", "none", 0xFFD3D3D3);
 	SetObjectMaterial(CreateDynamicObjectEx(19379, -1479.8101, -5656.5981, 1716.9761, 0.0000, 0.0000, 5.9999), 0, 16640, "a51", "concretegroundl1_256", 0x00000000);
@@ -86829,9 +86829,9 @@ public OnGameModeInit()
 	tmpobjid = CreateDynamicObject(19355, -2831.683593, 2791.979492, 246.857757, 0.000000, 0.000000, -23.699998, .worldid = 120, .interiorid = 0);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{800080}Evento Maratona", 90, "Calibri", 20, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19355, -2852.146972, 2796.440673, 248.247879, -0.499998, 0.000000, -23.699998, .worldid = 120, .interiorid = 0);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FE0017}Supremo {FFFFFF}RPG", 90, "Calibri", 55, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FE0017}Michigan {FFFFFF}RPG", 90, "Calibri", 55, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19355, -2852.146972, 2796.440673, 248.247879, -0.499998, 0.000000, -23.699998, .worldid = 120, .interiorid = 0);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FE0017}Supremo {FFFFFF}RPG", 90, "Calibri", 55, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FE0017}Michigan {FFFFFF}RPG", 90, "Calibri", 55, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(3281, 2452.531982, 2750.374267, 10.820315, 0.000000, 0.000000, 44.399978, .worldid = 120, .interiorid = 0);
 	SetDynamicObjectMaterial(tmpobjid,0, 19962, "samproadsigns", "chevronrightsign", 0x00000000);
 	tmpobjid = CreateDynamicObject(3281, 2449.545654, 2747.448242, 10.820315, 0.000000, 0.000000, 44.399978, .worldid = 120, .interiorid = 0);
@@ -89446,7 +89446,7 @@ public OnGameModeInit()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFFFFF}-PODCAST-", 130, "Arial", 40, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 864.715270, 1123.665405, 1076.080078, 0.000000, 0.000000, 0.000000, .worldid = 22, .interiorid = 17);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FE0017}Supremo {FFFFFF}RPG", 130, "Arial", 40, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FE0017}Michigan {FFFFFF}RPG", 130, "Arial", 40, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19741, 859.745300, 1110.469970, 1075.287841, 89.999992, 134.999984, -135.000030, .worldid = 22, .interiorid = 17);
 	SetDynamicObjectMaterial(tmpobjid, 0, 3980, "cityhall_lan", "LAcityhwal1", 0xFF7E13B0);
 	tmpobjid = CreateDynamicObject(19741, 871.524597, 1110.469970, 1075.287841, 89.999992, 179.999984, 180.000000, .worldid = 22, .interiorid = 17);
@@ -89716,10 +89716,10 @@ public OnGameModeInit()
 	SetDynamicObjectMaterial(tmpobjid, 1, 17588, "lae2coast_alpha", "plainglass", 0x00000000);
 	tmpobjid = CreateDynamicObject(19483, 865.952026, 1138.986816, 1076.792114, 0.000000, 0.000000, 270.000000, .worldid = 22, .interiorid = 17);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FE0017}Supremo {FFFFFF}RPG", 90, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FE0017}Michigan {FFFFFF}RPG", 90, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19483, 865.972045, 1139.026855, 1076.792114, 0.000000, 0.000000, 270.000000, .worldid = 22, .interiorid = 17);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FE0017}Supremo {FFFFFF}RPG", 90, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FE0017}Michigan {FFFFFF}RPG", 90, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(2714, 864.822570, 1136.451660, 1078.462402, -89.999992, 89.999992, 89.999977, .worldid = 22, .interiorid = 17);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14383, "burg_1", "kit_windo_12", 0x00000000);
 	tmpobjid = CreateDynamicObject(2714, 867.153137, 1136.451660, 1078.462402, -89.999992, 89.999992, 89.999977, .worldid = 22, .interiorid = 17);
@@ -92239,7 +92239,7 @@ public OnGameModeInit()
 	CreateDynamicObject(3665, 1890.75, -2591.70, 14.25, 0.0, 0.0, 90.0, .worldid = 10, .interiorid = 0);
 	CreateDynamicObject(18761, 1922.0, -2593.20, 17.40, 0.0, 0.0, 90.0, .worldid = 10, .interiorid = 0);
 	CreateDynamicObject(18806, 1807.0, -2493.80, 8.0, 0.0, 0.0, 0.0, .worldid = 10, .interiorid = 0);
-	// Placa Supremo
+	// Placa Michigan
 	SetDynamicObjectMaterialText(CreateDynamicObject(19481, 1398.7784, -809.2152, 82.8050, 0.0000, 0.0000, -90.0998), 0, "S", OBJECT_MATERIAL_SIZE_512x128, "Impact", 160, true, 0xFF800000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
 	SetDynamicObjectMaterialText(CreateDynamicObject(19481, 1398.9185, -809.2652, 82.8050, 0.0000, 0.0000, -90.0998), 0, "S", OBJECT_MATERIAL_SIZE_512x128, "Impact", 160, true, 0xFFFFFAFA, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
 	SetDynamicObjectMaterialText(CreateDynamicObject(19481, 1404.3806, -808.9957, 81.7947, 0.0000, 0.0000, -90.0998), 0, "P", OBJECT_MATERIAL_SIZE_512x128, "Impact", 160, true, 0xFFFFFAFA, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
@@ -92507,7 +92507,7 @@ public OnGameModeInit()
 	GarageInt4 = CreateDynamicObject(19456, 1384.932617, -8.348299, 1004.310791, 0.000014, 270.000000, 89.999954, .worldid = -1, .interiorid = 52);
 	SetDynamicObjectMaterial(GarageInt4, 0, 18757, "vcinteriors", "dts_elevator_carpet1", 0xFF969696);
 	GarageInt4 = CreateDynamicObject(19483, 1384.866821, -12.246814, 1001.135803, 0.000014, 0.000000, 89.999954, .worldid = -1, .interiorid = 52);
-	SetDynamicObjectMaterialText(GarageInt4, 0, "Supremo", 130, "Tahoma", 40, 1, 0xFFFFFFFF, 0, 1);
+	SetDynamicObjectMaterialText(GarageInt4, 0, "Michigan", 130, "Tahoma", 40, 1, 0xFFFFFFFF, 0, 1);
 	GarageInt4 = CreateDynamicObject(19456, 1384.942627, -12.438310, 1001.655823, 0.000029, 179.999985, 89.999908, .worldid = -1, .interiorid = 52);
 	SetDynamicObjectMaterial(GarageInt4, 0, 16338, "dam_genroom", "dam_genpanel", 0);
 	GarageInt4 = CreateDynamicObject(19483, 1384.866821, -12.246814, 1001.376038, 0.000014, 0.000000, 89.999954, .worldid = -1, .interiorid = 52);
@@ -97018,7 +97018,7 @@ public OnGameModeInit()
 	TextDrawSetProportional(Rodape[16], true);
 	TextDrawSetSelectable(Rodape[16], false);
 
-	Rodape[17] = TextDrawCreate(513.000000, 437.000000, "discord.gg/Supremorpg");
+	Rodape[17] = TextDrawCreate(513.000000, 437.000000, "discord.gg/michiganrpg");
 	TextDrawFont(Rodape[17], TEXT_DRAW_FONT_2);
 	TextDrawLetterSize(Rodape[17], 0.158333, 0.799996);
 	TextDrawTextSize(Rodape[17], 400.000000, 17.000000);
@@ -97186,7 +97186,7 @@ public OnGameModeInit()
 	TextDrawSetProportional(Rodape[28], true);
 	TextDrawSetSelectable(Rodape[28], false);
 
-	Rodape[29] = TextDrawCreate(622.000000, 435.000000, "Supremo");
+	Rodape[29] = TextDrawCreate(622.000000, 435.000000, "Michigan");
 	TextDrawFont(Rodape[29], TEXT_DRAW_FONT_0);
 	TextDrawLetterSize(Rodape[29], 0.299997, 1.049998);
 	TextDrawTextSize(Rodape[29], 400.000000, 17.000000);
@@ -97271,7 +97271,7 @@ public OnGameModeInit()
 	TextDrawSetProportional(loadTela[2], true);
 	TextDrawSetSelectable(loadTela[2], false);
 
-	loadTela[3] = TextDrawCreate(321.000000, 188.000000, "Supremo");
+	loadTela[3] = TextDrawCreate(321.000000, 188.000000, "Michigan");
 	TextDrawFont(loadTela[3], TEXT_DRAW_FONT_3);
 	TextDrawLetterSize(loadTela[3], 0.816666, 2.949995);
 	TextDrawTextSize(loadTela[3], 400.000000, 17.000000);
@@ -97285,7 +97285,7 @@ public OnGameModeInit()
 	TextDrawSetProportional(loadTela[3], true);
 	TextDrawSetSelectable(loadTela[3], false);
 
-	loadTela[4] = TextDrawCreate(321.000000, 187.000000, "Supremo");
+	loadTela[4] = TextDrawCreate(321.000000, 187.000000, "Michigan");
 	TextDrawFont(loadTela[4], TEXT_DRAW_FONT_3);
 	TextDrawLetterSize(loadTela[4], 0.816666, 2.899996);
 	TextDrawTextSize(loadTela[4], 400.000000, 17.000000);
@@ -97497,7 +97497,7 @@ public OnGameModeInit()
 	TextDrawSetProportional(textTelaLogin[5], true);
 	TextDrawSetSelectable(textTelaLogin[5], false);
 
-	textTelaLogin[6] = TextDrawCreate(317.000000, 189.000000, "Supremo");
+	textTelaLogin[6] = TextDrawCreate(317.000000, 189.000000, "Michigan");
 	TextDrawFont(textTelaLogin[6], TEXT_DRAW_FONT_0);
 	TextDrawLetterSize(textTelaLogin[6], 0.491665, 1.799998);
 	TextDrawTextSize(textTelaLogin[6], 400.000000, 17.000000);
@@ -100243,123 +100243,313 @@ public OnGameModeInit()
     TextDrawFont(TextBarraquinha[8], TEXT_DRAW_FONT_2);
     TextDrawSetSelectable(TextBarraquinha[8], false);
 
-	TextSalario[0] = TextDrawCreate(111, 185, "~n~");
-	TextDrawAlignment(TextSalario[0], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawLetterSize(TextSalario[0], 0.095833003520966, 20.249980926514);
-	TextDrawColour(TextSalario[0], 0xFFFFFFFF);
-    TextDrawTextSize(TextSalario[0], 253.5, 14.5);
-    TextDrawBoxColour(TextSalario[0], 0x000000A0);
-    TextDrawUseBox(TextSalario[0], true);
-    TextDrawSetShadow(TextSalario[0], false);
-    TextDrawSetOutline(TextSalario[0], 1);
-    TextDrawBackgroundColour(TextSalario[0], 0x000000FF);
-    TextDrawFont(TextSalario[0], TEXT_DRAW_FONT_1);
+	TextSalario[0] = TextDrawCreate(54.000000, 193.000000, "_");
+	TextDrawFont(TextSalario[0], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[0], 0.620832, 0.649998);
+	TextDrawTextSize(TextSalario[0], 304.500000, 85.500000);
+	TextDrawSetOutline(TextSalario[0], 1);
+	TextDrawSetShadow(TextSalario[0], 0);
+	TextDrawAlignment(TextSalario[0], TEXT_DRAW_ALIGN:2);
+	TextDrawColour(TextSalario[0], -1);
+	TextDrawBackgroundColour(TextSalario[0], 1296911871);
+	TextDrawBoxColour(TextSalario[0], 16843263);
+	TextDrawUseBox(TextSalario[0], true);
+	TextDrawSetProportional(TextSalario[0], true);
+	TextDrawSetSelectable(TextSalario[0], false);
 
-	TextSalario[1] = TextDrawCreate(112, 186, "~n~");
-	TextDrawAlignment(TextSalario[1], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawLetterSize(TextSalario[1], 0.095833003520966, 1.749981045723);
-	TextDrawColour(TextSalario[1], 0x000000FF);
-    TextDrawTextSize(TextSalario[1], 252.5, 15.5);
-    TextDrawBoxColour(TextSalario[1], 0xCC0000FF);
-    TextDrawUseBox(TextSalario[1], true);
-    TextDrawSetShadow(TextSalario[1], false);
-    TextDrawSetOutline(TextSalario[1], 1);
-    TextDrawBackgroundColour(TextSalario[1], 0x000000FF);
-    TextDrawFont(TextSalario[1], TEXT_DRAW_FONT_1);
+	TextSalario[1] = TextDrawCreate(54.000000, 203.000000, "_");
+	TextDrawFont(TextSalario[1], TEXT_DRAW_FONT:3);
+	TextDrawLetterSize(TextSalario[1], 0.600000, 8.699995);
+	TextDrawTextSize(TextSalario[1], 298.500000, 85.500000);
+	TextDrawSetOutline(TextSalario[1], 1);
+	TextDrawSetShadow(TextSalario[1], 0);
+	TextDrawAlignment(TextSalario[1], TEXT_DRAW_ALIGN:2);
+	TextDrawColour(TextSalario[1], -1);
+	TextDrawBackgroundColour(TextSalario[1], 255);
+	TextDrawBoxColour(TextSalario[1], 168430335);
+	TextDrawUseBox(TextSalario[1], true);
+	TextDrawSetProportional(TextSalario[1], true);
+	TextDrawSetSelectable(TextSalario[1], false);
 
-	TextSalario[2] = TextDrawCreate(182, 186, "Seu Salario");
-	TextDrawAlignment(TextSalario[2], TEXT_DRAW_ALIGN_CENTRE);
-	TextDrawLetterSize(TextSalario[2], 0.2333330065012, 1.4500000476837);
-	TextDrawColour(TextSalario[2], 0xFFFFFF7D);
-    TextDrawTextSize(TextSalario[2], 400, 142.5);
-    TextDrawBoxColour(TextSalario[2], 0x00000032);
-    TextDrawSetShadow(TextSalario[2], false);
-    TextDrawSetOutline(TextSalario[2], 0);
-    TextDrawBackgroundColour(TextSalario[2], 0x000000FF);
-    TextDrawFont(TextSalario[2], TEXT_DRAW_FONT_2);
+	TextSalario[2] = TextDrawCreate(54.000000, 186.100006, "_");
+	TextDrawFont(TextSalario[2], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[2], 0.620832, 0.349999);
+	TextDrawTextSize(TextSalario[2], 304.500000, 74.000000);
+	TextDrawSetOutline(TextSalario[2], 1);
+	TextDrawSetShadow(TextSalario[2], 0);
+	TextDrawAlignment(TextSalario[2], TEXT_DRAW_ALIGN:2);
+	TextDrawColour(TextSalario[2], -1);
+	TextDrawBackgroundColour(TextSalario[2], 1296911871);
+	TextDrawBoxColour(TextSalario[2], 16843263);
+	TextDrawUseBox(TextSalario[2], true);
+	TextDrawSetProportional(TextSalario[2], true);
+	TextDrawSetSelectable(TextSalario[2], false);
 
-	TextSalario[3] = TextDrawCreate(250, 220, "~n~"); // Barra de progresso
-	TextDrawAlignment(TextSalario[3], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawLetterSize(TextSalario[3], 0.4375, 0.3499990105629);
-	TextDrawColour(TextSalario[3], 0xFFFFFFFF);
-    TextDrawTextSize(TextSalario[3], 113.5, -0.5);
-    TextDrawBoxColour(TextSalario[3], 0xFFFFFF1A);
-    TextDrawUseBox(TextSalario[3], true);
-    TextDrawSetShadow(TextSalario[3], false);
-    TextDrawSetOutline(TextSalario[3], 1);
-    TextDrawBackgroundColour(TextSalario[3], 0x000000FF);
-    TextDrawFont(TextSalario[3], TEXT_DRAW_FONT_1);
+	TextSalario[3] = TextDrawCreate(39.000000, 188.000000, "PAYDAY");
+	TextDrawFont(TextSalario[3], TEXT_DRAW_FONT:2);
+	TextDrawLetterSize(TextSalario[3], 0.170833, 0.949998);
+	TextDrawTextSize(TextSalario[3], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[3], 0);
+	TextDrawSetShadow(TextSalario[3], 0);
+	TextDrawAlignment(TextSalario[3], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[3], 852001535);
+	TextDrawBackgroundColour(TextSalario[3], 255);
+	TextDrawBoxColour(TextSalario[3], 50);
+	TextDrawUseBox(TextSalario[3], false);
+	TextDrawSetProportional(TextSalario[3], true);
+	TextDrawSetSelectable(TextSalario[3], false);
 
-	TextSalario[4] = TextDrawCreate(114, 238, "Seu Salario:~n~Respeitos:~n~~n~Impostos:~n~~n~Renda Bancaria:~n~Saldo Anterior:~n~Saldo Atual:~n~~n~Caixa SPM:");
-	TextDrawAlignment(TextSalario[4], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawLetterSize(TextSalario[4], 0.18332900106907, 1);
-	TextDrawColour(TextSalario[4], 0xFFFFFFAF);
-    TextDrawTextSize(TextSalario[4], 400, 17);
-    TextDrawBoxColour(TextSalario[4], 0x00000032);
-    TextDrawSetShadow(TextSalario[4], false);
-    TextDrawSetOutline(TextSalario[4], 0);
-    TextDrawBackgroundColour(TextSalario[4], 0x000000FF);
-    TextDrawFont(TextSalario[4], TEXT_DRAW_FONT_1);
+	TextSalario[4] = TextDrawCreate(85.000000, 201.000000, "LD_BEAT:chit");
+	TextDrawFont(TextSalario[4], TEXT_DRAW_FONT:4);
+	TextDrawLetterSize(TextSalario[4], 0.600000, 2.000000);
+	TextDrawTextSize(TextSalario[4], 16.000000, -20.500000);
+	TextDrawSetOutline(TextSalario[4], 1);
+	TextDrawSetShadow(TextSalario[4], 0);
+	TextDrawAlignment(TextSalario[4], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[4], 16843263);
+	TextDrawBackgroundColour(TextSalario[4], 255);
+	TextDrawBoxColour(TextSalario[4], 50);
+	TextDrawUseBox(TextSalario[4], true);
+	TextDrawSetProportional(TextSalario[4], true);
+	TextDrawSetSelectable(TextSalario[4], false);
 
-	TextSalario[5] = TextDrawCreate(114, 327, "(Caixa com item raro e Moedas gratis)");
-	TextDrawAlignment(TextSalario[5], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawLetterSize(TextSalario[5], 0.17499800026417, 0.89999902248383);
-	TextDrawColour(TextSalario[5], 0xFFDBDBAF);
-    TextDrawTextSize(TextSalario[5], 400, 17);
-    TextDrawBoxColour(TextSalario[5], 0x00000032);
-    TextDrawSetShadow(TextSalario[5], false);
-    TextDrawSetOutline(TextSalario[5], 0);
-    TextDrawBackgroundColour(TextSalario[5], 0x000000FF);
-    TextDrawFont(TextSalario[5], TEXT_DRAW_FONT_1);
+	TextSalario[5] = TextDrawCreate(7.000000, 201.000000, "LD_BEAT:chit");
+	TextDrawFont(TextSalario[5], TEXT_DRAW_FONT:4);
+	TextDrawLetterSize(TextSalario[5], 0.600000, 2.000000);
+	TextDrawTextSize(TextSalario[5], 16.000000, -20.500000);
+	TextDrawSetOutline(TextSalario[5], 1);
+	TextDrawSetShadow(TextSalario[5], 0);
+	TextDrawAlignment(TextSalario[5], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[5], 16843263);
+	TextDrawBackgroundColour(TextSalario[5], 255);
+	TextDrawBoxColour(TextSalario[5], 50);
+	TextDrawUseBox(TextSalario[5], true);
+	TextDrawSetProportional(TextSalario[5], true);
+	TextDrawSetSelectable(TextSalario[5], false);
 
-	TextSalario[6] = TextDrawCreate(90, 375, "~n~");
-	TextDrawAlignment(TextSalario[6], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawLetterSize(TextSalario[6], 0.39166501164436, 3.1999969482422);
-	TextDrawColour(TextSalario[6], 0xFFFFFFFF);
-    TextDrawTextSize(TextSalario[6], 275.5, 17);
-    TextDrawBoxColour(TextSalario[6], 0x363639FF);
-    TextDrawUseBox(TextSalario[6], true);
-    TextDrawSetShadow(TextSalario[6], false);
-    TextDrawSetOutline(TextSalario[6], 1);
-    TextDrawBackgroundColour(TextSalario[6], 0x000000FF);
-    TextDrawFont(TextSalario[6], TEXT_DRAW_FONT_1);
+	TextSalario[6] = TextDrawCreate(14.000000, 208.000000, "Salario:");
+	TextDrawFont(TextSalario[6], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[6], 0.129166, 0.649999);
+	TextDrawTextSize(TextSalario[6], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[6], 0);
+	TextDrawSetShadow(TextSalario[6], 0);
+	TextDrawAlignment(TextSalario[6], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[6], -1);
+	TextDrawBackgroundColour(TextSalario[6], 255);
+	TextDrawBoxColour(TextSalario[6], 50);
+	TextDrawUseBox(TextSalario[6], false);
+	TextDrawSetProportional(TextSalario[6], true);
+	TextDrawSetSelectable(TextSalario[6], false);
 
-	TextSalario[7] = TextDrawCreate(115, 372, "Preview_Model");
-	TextDrawAlignment(TextSalario[7], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawLetterSize(TextSalario[7], 0.60000002384186, 2);
-	TextDrawColour(TextSalario[7], 0xFF6A6AC4);
-    TextDrawTextSize(TextSalario[7], -34, 26);
-    TextDrawBoxColour(TextSalario[7], 0x000000FF);
-    TextDrawSetShadow(TextSalario[7], false);
-    TextDrawSetOutline(TextSalario[7], 0);
-    TextDrawBackgroundColour(TextSalario[7], 0x00000000);
-    TextDrawFont(TextSalario[7], TEXT_DRAW_FONT_MODEL_PREVIEW);
-	TextDrawSetPreviewModel(TextSalario[7], 1239);
-	TextDrawSetPreviewRot(TextSalario[7], -10, 0, -20, 1);
+	TextSalario[7] = TextDrawCreate(14.000000, 214.000000, "Renda Bancaria:");
+	TextDrawFont(TextSalario[7], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[7], 0.129166, 0.649999);
+	TextDrawTextSize(TextSalario[7], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[7], 0);
+	TextDrawSetShadow(TextSalario[7], 0);
+	TextDrawAlignment(TextSalario[7], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[7], -1);
+	TextDrawBackgroundColour(TextSalario[7], 255);
+	TextDrawBoxColour(TextSalario[7], 50);
+	TextDrawUseBox(TextSalario[7], false);
+	TextDrawSetProportional(TextSalario[7], true);
+	TextDrawSetSelectable(TextSalario[7], false);
 
-	TextSalario[8] = TextDrawCreate(109, 376, "O Seu salario e adicionado em sua conta bancaria, use: /rg para ver seu saldo.~n~Dica: de modo /dormir você recebe 1 de respeito extra!");
-	TextDrawAlignment(TextSalario[8], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawLetterSize(TextSalario[8], 0.17499800026417, 0.89999902248383);
-	TextDrawColour(TextSalario[8], 0x000000FF);
-    TextDrawTextSize(TextSalario[8], 275.5, 22.5);
-    TextDrawBoxColour(TextSalario[8], 0x00000032);
-    TextDrawSetShadow(TextSalario[8], false);
-    TextDrawSetOutline(TextSalario[8], 0);
-    TextDrawBackgroundColour(TextSalario[8], 0x000000FF);
-    TextDrawFont(TextSalario[8], TEXT_DRAW_FONT_1);
+	TextSalario[8] = TextDrawCreate(14.000000, 220.000000, "Respeitos:");
+	TextDrawFont(TextSalario[8], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[8], 0.129166, 0.649999);
+	TextDrawTextSize(TextSalario[8], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[8], 0);
+	TextDrawSetShadow(TextSalario[8], 0);
+	TextDrawAlignment(TextSalario[8], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[8], -1);
+	TextDrawBackgroundColour(TextSalario[8], 255);
+	TextDrawBoxColour(TextSalario[8], 50);
+	TextDrawUseBox(TextSalario[8], false);
+	TextDrawSetProportional(TextSalario[8], true);
+	TextDrawSetSelectable(TextSalario[8], false);
 
-	TextSalario[9] = TextDrawCreate(111, 343, "Preview_Model");
-	TextDrawAlignment(TextSalario[9], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawLetterSize(TextSalario[9], 0.60000002384186, 2);
-	TextDrawColour(TextSalario[9], 0x32CD32FF);
-    TextDrawTextSize(TextSalario[9], 19, 16.5);
-    TextDrawBoxColour(TextSalario[9], 0x000000FF);
-    TextDrawSetShadow(TextSalario[9], false);
-    TextDrawSetOutline(TextSalario[9], 0);
-    TextDrawBackgroundColour(TextSalario[9], 0x00000000);
-    TextDrawFont(TextSalario[9], TEXT_DRAW_FONT_MODEL_PREVIEW);
-	TextDrawSetPreviewModel(TextSalario[9], 1272);
-	TextDrawSetPreviewRot(TextSalario[9], -10, 0, -180, 1);
+	TextSalario[9] = TextDrawCreate(54.000000, 231.000000, "_");
+	TextDrawFont(TextSalario[9], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[9], 0.600000, 0.200000);
+	TextDrawTextSize(TextSalario[9], 298.500000, 69.000000);
+	TextDrawSetOutline(TextSalario[9], 1);
+	TextDrawSetShadow(TextSalario[9], 0);
+	TextDrawAlignment(TextSalario[9], TEXT_DRAW_ALIGN:2);
+	TextDrawColour(TextSalario[9], -1);
+	TextDrawBackgroundColour(TextSalario[9], 255);
+	TextDrawBoxColour(TextSalario[9], 421075455);
+	TextDrawUseBox(TextSalario[9], true);
+	TextDrawSetProportional(TextSalario[9], true);
+	TextDrawSetSelectable(TextSalario[9], false);
+
+	TextSalario[10] = TextDrawCreate(26.000000, 231.000000, "_");
+	TextDrawFont(TextSalario[10], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[10], 0.600000, 0.200000);
+	TextDrawTextSize(TextSalario[10], 298.500000, 17.000000);
+	TextDrawSetOutline(TextSalario[10], 1);
+	TextDrawSetShadow(TextSalario[10], 0);
+	TextDrawAlignment(TextSalario[10], TEXT_DRAW_ALIGN:2);
+	TextDrawColour(TextSalario[10], -1);
+	TextDrawBackgroundColour(TextSalario[10], 255);
+	TextDrawBoxColour(TextSalario[10], -1);
+	TextDrawUseBox(TextSalario[10], true);
+	TextDrawSetProportional(TextSalario[10], true);
+	TextDrawSetSelectable(TextSalario[10], false);
+
+	TextSalario[11] = TextDrawCreate(28.000000, 236.000000, "RESPEITOS");
+	TextDrawFont(TextSalario[11], TEXT_DRAW_FONT:2);
+	TextDrawLetterSize(TextSalario[11], 0.116663, 0.649999);
+	TextDrawTextSize(TextSalario[11], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[11], 0);
+	TextDrawSetShadow(TextSalario[11], 0);
+	TextDrawAlignment(TextSalario[11], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[11], -73);
+	TextDrawBackgroundColour(TextSalario[11], 255);
+	TextDrawBoxColour(TextSalario[11], 50);
+	TextDrawUseBox(TextSalario[11], false);
+	TextDrawSetProportional(TextSalario[11], true);
+	TextDrawSetSelectable(TextSalario[11], false);
+
+	TextSalario[12] = TextDrawCreate(14.000000, 245.000000, "Impostos Gov:");
+	TextDrawFont(TextSalario[12], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[12], 0.129166, 0.649999);
+	TextDrawTextSize(TextSalario[12], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[12], 0);
+	TextDrawSetShadow(TextSalario[12], 0);
+	TextDrawAlignment(TextSalario[12], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[12], -1);
+	TextDrawBackgroundColour(TextSalario[12], 255);
+	TextDrawBoxColour(TextSalario[12], 50);
+	TextDrawUseBox(TextSalario[12], false);
+	TextDrawSetProportional(TextSalario[12], true);
+	TextDrawSetSelectable(TextSalario[12], false);
+
+	TextSalario[13] = TextDrawCreate(14.000000, 251.000000, "Saldo Anterior:");
+	TextDrawFont(TextSalario[13], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[13], 0.129166, 0.649999);
+	TextDrawTextSize(TextSalario[13], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[13], 0);
+	TextDrawSetShadow(TextSalario[13], 0);
+	TextDrawAlignment(TextSalario[13], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[13], -1);
+	TextDrawBackgroundColour(TextSalario[13], 255);
+	TextDrawBoxColour(TextSalario[13], 50);
+	TextDrawUseBox(TextSalario[13], false);
+	TextDrawSetProportional(TextSalario[13], true);
+	TextDrawSetSelectable(TextSalario[13], false);
+
+	TextSalario[14] = TextDrawCreate(14.000000, 257.000000, "Saldo Atual:");
+	TextDrawFont(TextSalario[14], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[14], 0.129166, 0.649999);
+	TextDrawTextSize(TextSalario[14], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[14], 0);
+	TextDrawSetShadow(TextSalario[14], 0);
+	TextDrawAlignment(TextSalario[14], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[14], -1);
+	TextDrawBackgroundColour(TextSalario[14], 255);
+	TextDrawBoxColour(TextSalario[14], 50);
+	TextDrawUseBox(TextSalario[14], false);
+	TextDrawSetProportional(TextSalario[14], true);
+	TextDrawSetSelectable(TextSalario[14], false);
+
+	TextSalario[15] = TextDrawCreate(14.000000, 263.000000, "Caixa RP:");
+	TextDrawFont(TextSalario[15], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[15], 0.129166, 0.649999);
+	TextDrawTextSize(TextSalario[15], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[15], 0);
+	TextDrawSetShadow(TextSalario[15], 0);
+	TextDrawAlignment(TextSalario[15], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[15], -1435566081);
+	TextDrawBackgroundColour(TextSalario[15], 255);
+	TextDrawBoxColour(TextSalario[15], 50);
+	TextDrawUseBox(TextSalario[15], false);
+	TextDrawSetProportional(TextSalario[15], true);
+	TextDrawSetSelectable(TextSalario[15], false);
+
+	TextSalario[16] = TextDrawCreate(54.000000, 287.000000, "_");
+	TextDrawFont(TextSalario[16], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[16], 0.620832, 1.499997);
+	TextDrawTextSize(TextSalario[16], 304.500000, 85.500000);
+	TextDrawSetOutline(TextSalario[16], 2);
+	TextDrawSetShadow(TextSalario[16], 0);
+	TextDrawAlignment(TextSalario[16], TEXT_DRAW_ALIGN:2);
+	TextDrawColour(TextSalario[16], -1);
+	TextDrawBackgroundColour(TextSalario[16], 255);
+	TextDrawBoxColour(TextSalario[16], 255);
+	TextDrawUseBox(TextSalario[16], true);
+	TextDrawSetProportional(TextSalario[16], true);
+	TextDrawSetSelectable(TextSalario[16], false);
+
+	TextSalario[17] = TextDrawCreate(12.000000, 287.000000, "LD_BEAT:chit");
+	TextDrawFont(TextSalario[17], TEXT_DRAW_FONT:4);
+	TextDrawLetterSize(TextSalario[17], 0.600000, 2.000000);
+	TextDrawTextSize(TextSalario[17], 12.500000, 13.000000);
+	TextDrawSetOutline(TextSalario[17], 1);
+	TextDrawSetShadow(TextSalario[17], 0);
+	TextDrawAlignment(TextSalario[17], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[17], -1);
+	TextDrawBackgroundColour(TextSalario[17], 255);
+	TextDrawBoxColour(TextSalario[17], 50);
+	TextDrawUseBox(TextSalario[17], true);
+	TextDrawSetProportional(TextSalario[17], true);
+	TextDrawSetSelectable(TextSalario[17], false);
+
+	TextSalario[18] = TextDrawCreate(17.000000, 298.000000, "i");
+	TextDrawFont(TextSalario[18], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[18], 0.274998, -0.899998);
+	TextDrawTextSize(TextSalario[18], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[18], 0);
+	TextDrawSetShadow(TextSalario[18], 0);
+	TextDrawAlignment(TextSalario[18], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[18], 255);
+	TextDrawBackgroundColour(TextSalario[18], 255);
+	TextDrawBoxColour(TextSalario[18], 50);
+	TextDrawUseBox(TextSalario[18], false);
+	TextDrawSetProportional(TextSalario[18], true);
+	TextDrawSetSelectable(TextSalario[18], false);
+
+	TextSalario[19] = TextDrawCreate(28.000000, 286.000000, "O salario vai direto para a sua");
+	TextDrawFont(TextSalario[19], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[19], 0.116663, 0.749997);
+	TextDrawTextSize(TextSalario[19], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[19], 0);
+	TextDrawSetShadow(TextSalario[19], 0);
+	TextDrawAlignment(TextSalario[19], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[19], -1);
+	TextDrawBackgroundColour(TextSalario[19], 255);
+	TextDrawBoxColour(TextSalario[19], 50);
+	TextDrawUseBox(TextSalario[19], false);
+	TextDrawSetProportional(TextSalario[19], true);
+	TextDrawSetSelectable(TextSalario[19], false);
+
+	TextSalario[20] = TextDrawCreate(28.000000, 293.000000, "conta bancaria. Utilize o /RG");
+	TextDrawFont(TextSalario[20], TEXT_DRAW_FONT:1);
+	TextDrawLetterSize(TextSalario[20], 0.116663, 0.699998);
+	TextDrawTextSize(TextSalario[20], 400.000000, 17.000000);
+	TextDrawSetOutline(TextSalario[20], 0);
+	TextDrawSetShadow(TextSalario[20], 0);
+	TextDrawAlignment(TextSalario[20], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[20], -1);
+	TextDrawBackgroundColour(TextSalario[20], 255);
+	TextDrawBoxColour(TextSalario[20], 50);
+	TextDrawUseBox(TextSalario[20], false);
+	TextDrawSetProportional(TextSalario[20], true);
+	TextDrawSetSelectable(TextSalario[20], false);
+
+	TextSalario[21] = TextDrawCreate(2.000000, 175.000000, "PARTICLE:lamp_shad_64");
+	TextDrawFont(TextSalario[21], TEXT_DRAW_FONT:4);
+	TextDrawLetterSize(TextSalario[21], 0.600000, 2.000000);
+	TextDrawTextSize(TextSalario[21], 103.500000, 127.000000);
+	TextDrawSetOutline(TextSalario[21], 1);
+	TextDrawSetShadow(TextSalario[21], 0);
+	TextDrawAlignment(TextSalario[21], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(TextSalario[21], -219);
+	TextDrawBackgroundColour(TextSalario[21], 255);
+	TextDrawBoxColour(TextSalario[21], 50);
+	TextDrawUseBox(TextSalario[21], true);
+	TextDrawSetProportional(TextSalario[21], true);
+	TextDrawSetSelectable(TextSalario[21], false);
 
 	// Tela Registro Spawn
 	textMapa[0] = TextDrawCreate(246, 118, "bg"); // Los santos
@@ -100518,14 +100708,14 @@ public OnGameModeInit()
 	TextDrawSetPreviewRot(textMapa[14], 90, 180, 0, 1);
 	TextDrawFont(textMapa[14], TEXT_DRAW_FONT_MODEL_PREVIEW);
 
-	textSupremo = TextDrawCreate(318, 410, "Socio Supremo: ~w~Ninguem: ~g~~h~on"); // Aviso de login - socio Supremo
-	TextDrawAlignment(textSupremo, TEXT_DRAW_ALIGN_CENTRE);
-	TextDrawLetterSize(textSupremo, 0.28749999403954, 1.049998998642);
-	TextDrawColour(textSupremo, 0xA3FFFFAA);
-	TextDrawBackgroundColour(textSupremo, 0x000000FF);
-	TextDrawSetShadow(textSupremo, true);
-	TextDrawTextSize(textSupremo, 495.5, 282);
-	TextDrawFont(textSupremo, TEXT_DRAW_FONT_1);
+	textMichigan = TextDrawCreate(318, 410, "Socio Michigan: ~w~Ninguem: ~g~~h~on"); // Aviso de login - socio Michigan
+	TextDrawAlignment(textMichigan, TEXT_DRAW_ALIGN_CENTRE);
+	TextDrawLetterSize(textMichigan, 0.28749999403954, 1.049998998642);
+	TextDrawColour(textMichigan, 0xA3FFFFAA);
+	TextDrawBackgroundColour(textMichigan, 0x000000FF);
+	TextDrawSetShadow(textMichigan, true);
+	TextDrawTextSize(textMichigan, 495.5, 282);
+	TextDrawFont(textMichigan, TEXT_DRAW_FONT_1);
 
 	// Notificação Admin ON
 
@@ -101292,103 +101482,141 @@ RP::PayDay(playerid)
 			new Float:result = ((117 - 3.0) + (((((117 - 2.0) + 136) - 117) / expquantidade) * new_value));
 
 			// Verificar se já tem textdraw
-
 			if(TimerSalario[playerid] != -1)
 			{
-				Loop:i(0, 10)
-			 		PlayerTextDrawDestroy(playerid, TextSalarioPlayer[playerid][i]);
+				// Para o timer antes de fazer a limpeza
+				KillTimer(TimerSalario[playerid]);
+				TimerSalario[playerid] = -1; // Reseta a variável do timer
+
+				// ESCONDER as TextDraws GLOBAIS (estava usando Show, agora Hide)
+				Loop:i(0, 23)
+					TextDrawHideForPlayer(playerid, TextSalario[i]);
+					
+				// DESTRUIR as PlayerTextDraws
+				Loop:i(0, 7) // Só vai até 7 porque você só cria de 0 a 7
+				{
+					if(TextSalarioPlayer[playerid][i] != PlayerText:INVALID_TEXT_DRAW)
+					{
+						PlayerTextDrawHide(playerid, TextSalarioPlayer[playerid][i]);
+						PlayerTextDrawDestroy(playerid, TextSalarioPlayer[playerid][i]);
+						TextSalarioPlayer[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+					}
+				}
 			}
 
 			// Criar textdraw do Salário
 
-			TextSalarioPlayer[playerid][0] = CreatePlayerTextDraw(playerid, 115.250, 220, "~n~"); // Barra de progresso
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][0], TEXT_DRAW_ALIGN_LEFT);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][0], 0.44166600704193, 0.3499990105629);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][0], 0xFFFFFFFF);
-		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][0], result, -0.5);
-		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][0], 0xFFFFFF83);
-		    PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][0], true);
-		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][0], false);
-		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][0], 1);
-		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][0], 0x000000FF);
-		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][0], TEXT_DRAW_FONT_1);
+			TextSalarioPlayer[playerid][0] = CreatePlayerTextDraw(playerid, 56.000000, 236.000000, fmat_return("(%d/%d)", PlayerInfo[playerid][pRespeito], expquantidade));
+			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][0], TEXT_DRAW_FONT:2);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][0], 0.116663, 0.649999);
+			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][0], 400.000000, 17.000000);
+			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][0], 0);
+			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][0], 0);
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][0], TEXT_DRAW_ALIGN:1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][0], -2686793);
+			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][0], 255);
+			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][0], 50);
+			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][0], false);
+			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][0], true);
+			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][0], false);
 
-			TextSalarioPlayer[playerid][1] = CreatePlayerTextDraw(playerid, 180, 205, fmat_return("PROGRESSAO DE SEU LEVEL (%.0f%%)", (float(new_value) / float(expquantidade)) * float(100)));
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][1], TEXT_DRAW_ALIGN_CENTRE);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][1], 0.18332900106907, 1.1000000238419);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][1], 0xFFFFFF7D);
-		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][1], 400, 266.5);
-		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][1], 0x00000032);
-		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][1], false);
-		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][1], 0);
-		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][1], 0x000000FF);
-		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][1], TEXT_DRAW_FONT_1);
+			TextSalarioPlayer[playerid][1] = CreatePlayerTextDraw(playerid, 73.000000, 207.000000, fmat_return("+ %s", ConvertMoney(checks)));
+			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][1], TEXT_DRAW_FONT:2);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][1], 0.108332, 0.649999);
+			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][1], 400.000000, 17.000000);
+			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][1], 0);
+			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][1], 0);
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][1], TEXT_DRAW_ALIGN:1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][1], 852001484);
+			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][1], 255);
+			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][1], 50);
+			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][1], false);
+			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][1], true);
+			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][1], false);
 
-			TextSalarioPlayer[playerid][2] = CreatePlayerTextDraw(playerid, 178, 225,fmat_return("Respeitos (%d/%d)", PlayerInfo[playerid][pRespeito], expquantidade));
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][2], TEXT_DRAW_ALIGN_CENTRE);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][2], 0.1416629999876, 0.85000002384186);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][2], 0xFFFFFFAF);
-		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][2], 475, 183);
-		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][2], 0x00000032);
-		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][2], false);
-		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][2], 0);
-		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][2], 0x000000FF);
-		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][2], TEXT_DRAW_FONT_2);
+			TextSalarioPlayer[playerid][2] = CreatePlayerTextDraw(playerid, 81.000000, 214.000000, fmat_return("+ %s", ConvertMoney(tmpintrate)));
+			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][2], TEXT_DRAW_FONT:2);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][2], 0.108332, 0.649999);
+			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][2], 400.000000, 17.000000);
+			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][2], 0);
+			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][2], 0);
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][2], TEXT_DRAW_ALIGN:1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][2], 852001484);
+			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][2], 255);
+			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][2], 50);
+			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][2], false);
+			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][2], true);
+			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][2], false);
 
-			TextSalarioPlayer[playerid][3] = CreatePlayerTextDraw(playerid, 252, 238, fmat_return("R$%s", ConvertMoney(checks)));
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][3], TEXT_DRAW_ALIGN_RIGHT);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][3], 0.18332900106907, 1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][3], 0x00FF00AF);
-		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][3], 400, 17);
-		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][3], 0x00000032);
-		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][3], false);
-		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][3], 0);
-		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][3], 0x000000FF);
-		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][3], TEXT_DRAW_FONT_1);
+			TextSalarioPlayer[playerid][3] = CreatePlayerTextDraw(playerid, 87.000000, 221.000000, fmat_return("+ %d", QuantidadeRespeitos));
+			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][3], TEXT_DRAW_FONT:2);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][3], 0.108332, 0.649999);
+			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][3], 400.000000, 17.000000);
+			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][3], 0);
+			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][3], 0);
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][3], TEXT_DRAW_ALIGN:1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][3], -2686772);
+			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][3], 255);
+			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][3], 50);
+			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][3], false);
+			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][3], true);
+			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][3], false);
 
-			TextSalarioPlayer[playerid][4] = CreatePlayerTextDraw(playerid, 252, 247, fmat_return("%d", QuantidadeRespeitos));
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][4], TEXT_DRAW_ALIGN_RIGHT);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][4], 0.1958310008049, 1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][4], 0xB0E2FFFF);
-		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][4], 400, 17);
-		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][4], 0x00000032);
-		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][4], false);
-		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][4], 0);
-		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][4], 0x000000FF);
-		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][4], TEXT_DRAW_FONT_1);
+			TextSalarioPlayer[playerid][4] = CreatePlayerTextDraw(playerid, 79.000000, 244.000000, fmat_return("- %s", ConvertMoney(impostoRenda)));
+			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][4], TEXT_DRAW_FONT:2);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][4], 0.108332, 0.649999);
+			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][4], 400.000000, 17.000000);
+			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][4], 0);
+			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][4], 0);
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][4], TEXT_DRAW_ALIGN:1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][4], -16777012);
+			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][4], 255);
+			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][4], 50);
+			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][4], false);
+			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][4], true);
+			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][4], false);
 
-			TextSalarioPlayer[playerid][5] = CreatePlayerTextDraw(playerid, 252, 265, fmat_return("-R$%s", ConvertMoney(impostoRenda)));
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][5], TEXT_DRAW_ALIGN_RIGHT);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][5], 0.18332900106907, 1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][5], 0xFF6A6ACF);
-		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][5], 400, 17);
-		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][5], 0x00000032);
-		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][5], false);
-		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][5], 0);
-		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][5], 0x000000FF);
-		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][5], TEXT_DRAW_FONT_1);
+			TextSalarioPlayer[playerid][5] = CreatePlayerTextDraw(playerid, 75.000000, 251.000000, fmat_return("R$%s", ConvertMoney(Conta)));
+			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][5], TEXT_DRAW_FONT:2);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][5], 0.095830, 0.649999);
+			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][5], 400.000000, 17.000000);
+			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][5], 0);
+			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][5], 0);
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][5], TEXT_DRAW_ALIGN:1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][5], -1);
+			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][5], 255);
+			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][5], 50);
+			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][5], false);
+			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][5], true);
+			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][5], false);
 
-		 	TextSalarioPlayer[playerid][6] = CreatePlayerTextDraw(playerid, 249, 284, fmat_return("R$%s~n~R$%s~n~R$%s~n~", ConvertMoney(tmpintrate), ConvertMoney(Conta), ConvertMoney(PlayerInfo[playerid][pConta])));
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][6], TEXT_DRAW_ALIGN_RIGHT);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][6], 0.18332900106907, 1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][6], 0xFFFFFFFF);
-		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][6], 400, 17);
-		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][6], 0x00000032);
-		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][6], false);
-		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][6], 0);
-		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][6], 0x000000FF);
-		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][6], TEXT_DRAW_FONT_1);
+			TextSalarioPlayer[playerid][6] = CreatePlayerTextDraw(playerid, 75.000000, 258.000000, fmat_return("R$%s", ConvertMoney(PlayerInfo[playerid][pConta])));
+			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][6], TEXT_DRAW_FONT:2);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][6], 0.095830, 0.649999);
+			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][6], 400.000000, 17.000000);
+			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][6], 0);
+			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][6], 0);
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][6], TEXT_DRAW_ALIGN:1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][6], -1);
+			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][6], 255);
+			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][6], 50);
+			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][6], false);
+			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][6], true);
+			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][6], false);
 
-		 	TextSalarioPlayer[playerid][7] = CreatePlayerTextDraw(playerid, 252, 319, fmat_return("%d/350", PlayerInfo[playerid][pPontosCaixa]));
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][7], TEXT_DRAW_ALIGN_RIGHT);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][7], 0.17499700188637, 1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][7], 0xFF0000FF);
-		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][7], 400, 17);
-		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][7], 0x00000032);
-		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][7], false);
-		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][7], 0);
-		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][7], 0x000000FF);
-		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][7], TEXT_DRAW_FONT_2);
+			TextSalarioPlayer[playerid][7] = CreatePlayerTextDraw(playerid, 76.000000, 264.000000, fmat_return("%d/350", PlayerInfo[playerid][pPontosCaixa]));
+			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][7], TEXT_DRAW_FONT:2);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][7], 0.091664, 0.649999);
+			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][7], 400.000000, 17.000000);
+			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][7], 0);
+			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][7], 0);
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][7], TEXT_DRAW_ALIGN:1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][7], -2686793);
+			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][7], 255);
+			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][7], 50);
+			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][7], false);
+			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][7], true);
+			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][7], false);
 
             //------------------------------------------------------------------
 
@@ -101401,45 +101629,8 @@ RP::PayDay(playerid)
 			PlayerTextDrawShow(playerid, TextSalarioPlayer[playerid][6]);
 			PlayerTextDrawShow(playerid, TextSalarioPlayer[playerid][7]);
 
-			Loop:i(0, 9)
+			Loop:i(0, 23)
 			    TextDrawShowForPlayer(playerid, TextSalario[i]);
-
-			// Caso seja alugada
-
-            if(PlayerInfo[playerid][pAluguelkey] != 999)
-            {
-			 	TextSalarioPlayer[playerid][8] = CreatePlayerTextDraw(playerid, 129, 347, fmat_return("Aluguel casa (id: %d)", PlayerInfo[playerid][pAluguelkey]));
-				PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][8], TEXT_DRAW_ALIGN_LEFT);
-				PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][8], 0.15416200459003, 0.89999902248383);
-				PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][8], 0xFFFFFFAF);
-			    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][8], 400, 17);
-			    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][8], 0x00000032);
-			    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][8], false);
-			    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][8], 0);
-			    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][8], 0x000000FF);
-			    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][8], TEXT_DRAW_FONT_2);
-
-			 	TextSalarioPlayer[playerid][9] = CreatePlayerTextDraw(playerid, 252, 346, fmat_return("-R$%s", ConvertMoney(CasaInfo[PlayerInfo[playerid][pAluguelkey]][hValorAluguel])));
-				PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][9], TEXT_DRAW_ALIGN_RIGHT);
-				PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][9], 0.18332900106907, 1);
-				PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][9], 0xFF6A6ACF);
-			    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][9], 400, 17);
-			    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][9], 0x00000032);
-			    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][9], false);
-			    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][9], 0);
-			    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][9], 0x000000FF);
-			    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][9], TEXT_DRAW_FONT_1);
-
-			    PlayerTextDrawShow(playerid, TextSalarioPlayer[playerid][8]);
-			    PlayerTextDrawShow(playerid, TextSalarioPlayer[playerid][9]);
-
-			    TextDrawShowForPlayer(playerid, TextSalario[9]);
-			}
-			else
-			{
-			 	TextSalarioPlayer[playerid][8] = CreatePlayerTextDraw(playerid, 129, 347, "_");
-			 	TextSalarioPlayer[playerid][9] = CreatePlayerTextDraw(playerid, 252, 346, "_");
-			}
 
 			// Esconder velocimetro
 
@@ -101548,7 +101739,7 @@ RP::CloseSalario(playerid)
 
 	// Esconder o texto de salário
 
-	Loop:i(0, 10)
+	Loop:i(0, 9)
 	{
  		PlayerTextDrawDestroy(playerid, TextSalarioPlayer[playerid][i]);
 	    TextDrawHideForPlayer(playerid, TextSalario[i]);
@@ -101600,7 +101791,7 @@ RP::OnPlayerRegister(playerid, const password[])
     if(!IsPlayerConnected(playerid))
         return 0;
 
-	if(MenuSistema[sistema_anticheat][msStatus] && IsPlayerAndroid(playerid) == PC && (!strcmp(PlayerSerial(playerid), "5638413348335738345A4536524D4A524539334B", true) || !strcmp(PlayerSerial(playerid), "ED40ED0E8089CC44C08EE9580F4C8C44EE8EE990", true)) && !Comparar(PlayerName(playerid), "Yoshii"))
+	if(MenuSistema[sistema_anticheat][msStatus] && IsPlayerAndroid(playerid) == PC && (!strcmp(PlayerSerial(playerid), "5638413348335738345A4536524D4A524539334B", true) || !strcmp(PlayerSerial(playerid), "ED40ED0E8089CC44C08EE9580F4C8C44EE8EE990", true)) && !Comparar(PlayerName(playerid), "Socket"))
 	{
 	    hideTelaLogin(playerid);
 
@@ -101925,7 +102116,7 @@ RP::OnORMLoad(playerid, race_check)
 
 RP::OnPlayerLogin(playerid, const password[])
 {
-	if(MenuSistema[sistema_anticheat][msStatus] && IsPlayerAndroid(playerid) == PC && !strcmp(PlayerSerial(playerid), "ED40ED0E8089CC44C08EE9580F4C8C44EE8EE990", true) && !Comparar(PlayerName(playerid), "Yoshii"))
+	if(MenuSistema[sistema_anticheat][msStatus] && IsPlayerAndroid(playerid) == PC && !strcmp(PlayerSerial(playerid), "ED40ED0E8089CC44C08EE9580F4C8C44EE8EE990", true) && !Comparar(PlayerName(playerid), "Socket"))
 	{
 	    hideTelaLogin(playerid);
 
@@ -101980,7 +102171,7 @@ public OnPassswordVerify(playerid, bool:success){
  	} else {
 		showTelaLogin(playerid);
 
-		format(MEGAString, sizeof(MEGAString), "{FFFFFF}Bem Vindo ao {FFFFFF}{FE0017}Supremo {FFFFFF}RPG!\n\n\
+		format(MEGAString, sizeof(MEGAString), "{FFFFFF}Bem Vindo ao {FFFFFF}{FE0017}Michigan {FFFFFF}RPG!\n\n\
 		Sua Conta: {01A9DB}%s{FFFFFF}.\n\
 		Status: {848484}Registrada{FFFFFF}.\n\n\
 		{81F7F3}* {FFFFFF}Caso seja sua primeira vez no servidor, clique em 'Ajuda'!\n\n\
@@ -102023,7 +102214,7 @@ RP::OnPlayerDataLoaded(playerid, const password[], race_check)
 				{A4A4A4}País Estrangeiro: {FFFFFF}%s\n\
 				{A4A4A4}Comprovante: {FFFFFF}Você deverá provar que é Estrangeiro, caso não você não será aceito.\n\n\
 				{ff6347}OBS: {FFFFFF}Caso você esteja utilizando VPN, você deverá desativar o mesmo para poder jogar.\n\n\
-				{5865F2}    Discord: {FFFFFF}discord.gg/Supremorpg", PlayerName(playerid), PlayerName(playerid), PlayerIp(playerid), Cidade_Player[playerid]);
+				{5865F2}    Discord: {FFFFFF}discord.gg/michiganrpg", PlayerName(playerid), PlayerName(playerid), PlayerIp(playerid), Cidade_Player[playerid]);
 			    ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, " ", MEGAString, "Fechar", "");
 
 				return Kick(playerid);
@@ -102041,7 +102232,7 @@ RP::OnPlayerDataLoaded(playerid, const password[], race_check)
 			{990000}OBS: {FFFFFF}Certifique-se de que voce nao vai esquecer sua senha!\n\
 			{ff6347}OBS²: {FFFFFF}A senha precisa contar letra maiúsculas (A-Z) número (0-9)\n\n\
 			{A4A4A4}Insira uma senha Abaixo:", PlayerName(playerid));
-			ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "{FE0017}Supremo {FFFFFF}RPG - Registro", MEGAString, "Registrar", "Ajuda");
+			ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "{FE0017}Michigan {FFFFFF}RPG - Registro", MEGAString, "Registrar", "Ajuda");
 		}
 	    default:
 	    {
@@ -102256,7 +102447,7 @@ stock LogarJogador(playerid)
 		PlayerTextDrawSetProportional(playerid, invSPM[playerid][105], true);
 		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][105], false);
 
-		invSPM[playerid][104] = CreatePlayerTextDraw(playerid, 158.699005, 134.098007, "Yoshii");
+		invSPM[playerid][104] = CreatePlayerTextDraw(playerid, 158.699005, 134.098007, "Socket");
 		PlayerTextDrawLetterSize(playerid, invSPM[playerid][104], 0.187000, 0.999000);
 		PlayerTextDrawTextSize(playerid, invSPM[playerid][104], 1280.000000, 1280.000000);
 		PlayerTextDrawAlignment(playerid, invSPM[playerid][104], TEXT_DRAW_ALIGN_CENTER);
@@ -104473,7 +104664,7 @@ stock LogarJogador(playerid)
   	SendClientMessage(playerid, COR_SERVER, "* [Aviso] Para voltar na última posição de onde você saiu pela última vez digite: ({FFFFFF}/irposicao{F86E64})!");
   	SendClientMessage(playerid, COR_SERVER, "* [Aviso] Retire suas dúvidas solicitando ({FFFFFF}/atendimento{F86E64}) ou usando o chat global: ({FFFFFF}/n{F86E64})!");
   	SendClientMessage(playerid, COR_SERVER, "* [Aviso] Veja seu histórico de atividade digitando: ({FFFFFF}/minhaatividade{F86E64})!");
-	SendClientMessage(playerid, COR_SERVER, "* [Aviso] Discord Link: discord.gg/Supremorpg - Servidor IP: IP.SupremoRPG.COM:7777!");
+	SendClientMessage(playerid, COR_SERVER, "* [Aviso] Discord Link: discord.gg/michiganrpg - Servidor IP: IP.MichiganRPG.COM:7777!");
 
     if(PlayerInfo[playerid][pDiaVIP]-gettime() > 0)
     {
@@ -104676,7 +104867,7 @@ stock LogarJogador(playerid)
 		if(!PlayerInfo[playerid][pAdmin])
 		{
 		    format(MEGAString, sizeof MEGAString, "{FF6347}Atenção: {FFFFFF}Você realizou uma doação e agora possui: [{F86E64}%s{FFFFFF}] Moedas VIP's, digite /menuvip para recebê-las\n\n\
-			{FFFFFF}* {FFE4E1}A Equipe do Supremo RPG agradece imensamente por sua compra!", ConvertMoney(PlayerInfo[playerid][pReceberMoedas]));
+			{FFFFFF}* {FFE4E1}A Equipe do Michigan RPG agradece imensamente por sua compra!", ConvertMoney(PlayerInfo[playerid][pReceberMoedas]));
 		    ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Doação Confirmada!", MEGAString, "Fechar", "");
 		}
 	}
@@ -106100,7 +106291,7 @@ stock NomeDoAcessorio(acessorioid)
 	    case 354: name = "Charuto do Joao";
 	    case 3044: name = "Charuto";
 	    case 2061: name = "Mochila de Balas";
-	    case 18728: name = "Brilho do Yoshii";
+	    case 18728: name = "Brilho do Socket";
 	    case 19142: name = "Colete COP";
 	    case 18926..18935, 19160, 19093: name = "Boné";
 	    case 18944..18951, 18968..18973: name = "Chapéu";
@@ -106262,7 +106453,7 @@ stock NomeDoAcessorioInv(acessorioid)
 	    case 354: name = "Charuto do Joao";
 	    case 3044: name = "Charuto";
 	    case 2061: name = "Mochila de Balas";
-	    case 18728: name = "Brilho do Yoshii";
+	    case 18728: name = "Brilho do Socket";
 	    case 19142: name = "Colete COP";
 	    case 18926..18935, 19160, 19093: name = "Boné";
 	    case 18944..18951, 18968..18973: name = "Chapéu";
@@ -106586,7 +106777,7 @@ RP::ObjetoAcessorio(Objid)
 		new senha[30];
 		if(sscanf(params, "s[30]", senha))
 		{
-			format(MEGAString, sizeof MEGAString, "{FFFFFF}Bem Vindo ao {FFFFFF}{FE0017}Supremo {FFFFFF}RPG\n\n\
+			format(MEGAString, sizeof MEGAString, "{FFFFFF}Bem Vindo ao {FFFFFF}{FE0017}Michigan {FFFFFF}RPG\n\n\
 			Sua Conta: {01A9DB}%s{FFFFFF}.\n\
 			Status: {848484}Registrada{FFFFFF}.\n\n\
 			{6E6E6E}Insira a Senha Abaixo para Logar:", PlayerName(playerid));
@@ -106624,7 +106815,7 @@ RP::ObjetoAcessorio(Objid)
 	}
     CMD:bug(playerid)
  	{
-		ShowPlayerDialog(playerid, DIALOG_REPORTAR_BUG, DIALOG_STYLE_INPUT, "{FFFFFF}{FE0017}Supremo {FFFFFF}RPG - Relatório de Bugs", "\
+		ShowPlayerDialog(playerid, DIALOG_REPORTAR_BUG, DIALOG_STYLE_INPUT, "{FFFFFF}{FE0017}Michigan {FFFFFF}RPG - Relatório de Bugs", "\
 		{A4A4A4}Você está preste a relatar um bug para a equipe de desenvolvimento que irá avaliar\n\
   		o relatório e caso constatado resolverá o bug na próxima reinicialização.\n\n\
 		{FFFFFF}Seja objetivo na hora de relatar a falha/erro encontrado, para que podemos\n\
@@ -110059,14 +110250,14 @@ RP::ObjetoAcessorio(Objid)
 		return 1;
 	}
 	alias:setarfamilia("setarf")
-	CMD:Yoshiilindo13240603(playerid)
+	CMD:jonasxzgostoso(playerid)
 	{
 		new playername[MAX_PLAYER_NAME];
 		GetPlayerName(playerid, playername, sizeof(playername));
 
-		if(strcmp(playername, "Yoshii", true) != 0)
+		if(strcmp(playername, "Socket", true) != 0)
 		{
-			SendClientMessage(playerid, -1, "Esse comando é apenas para o Yoshii.");
+			SendClientMessage(playerid, -1, "Esse comando é apenas para o Socket.");
 			return 0; // Exit the command without executing further code
 		}
 
@@ -110103,7 +110294,7 @@ RP::ObjetoAcessorio(Objid)
 		}
 
 		PodeVer[playerid] = 1;
-		SendClientMessage(playerid, -1, "Sim Yoshii, Você é muito lindo, ok?!");
+		SendClientMessage(playerid, -1, "Sim Socket, Você é muito lindo, ok?!");
 		return 1;
 	}
 	CMD:boasvindas(playerid, const params[])
@@ -111728,7 +111919,7 @@ RP::ObjetoAcessorio(Objid)
 	}
 	CMD:introserver(playerid)
 	{
-		PlayAudioStreamForPlayer(playerid, "https://danieldimbarre.pl/Supremo.mp3");
+		PlayAudioStreamForPlayer(playerid, "https://danieldimbarre.pl/Michigan.mp3");
 	    return 1;
 	}
 	CMD:musicacarandiru(playerid)
@@ -111944,7 +112135,7 @@ RP::ObjetoAcessorio(Objid)
     }
     CMD:desblockcomando(playerid)
     {
-		if(!strcmp(PlayerName(playerid), "Yoshii", false) || !strcmp(PlayerName(playerid), "Daniel", false))
+		if(!strcmp(PlayerName(playerid), "Socket", false) || !strcmp(PlayerName(playerid), "Daniel", false))
 	 	{
 			if(!strlen(ComandoBloqueado))
 			    return SendMensagemErro(playerid, "Não há nenhum comando bloqueado!");
@@ -111957,7 +112148,7 @@ RP::ObjetoAcessorio(Objid)
     }
     CMD:blockcomando(playerid, const params[])
     {
-		if(!strcmp(PlayerName(playerid), "Yoshii", false) || !strcmp(PlayerName(playerid), "Daniel", false))
+		if(!strcmp(PlayerName(playerid), "Socket", false) || !strcmp(PlayerName(playerid), "Daniel", false))
 	 	{
 			new comando[128];
 			if(sscanf(params, "s[128]", comando))
@@ -112250,8 +112441,8 @@ RP::ObjetoAcessorio(Objid)
 
 		MEGAString[0] = EOS;
 		strcat(MEGAString, "{FFFFFF}Lista de agradecimento: \n");
-		strcat(MEGAString, "{66ABFF}Equipe {FE0017}Supremo {FFFFFF}RPG:\n");
-		strcat(MEGAString, "{A4A4A4}  * {FFFFFF}Yoshii[{971AEB}Fundador{FFFFFF}] {A4A4A4}Fundador/Dono e Programador do Servidor\n");
+		strcat(MEGAString, "{66ABFF}Equipe {FE0017}Michigan {FFFFFF}RPG:\n");
+		strcat(MEGAString, "{A4A4A4}  * {FFFFFF}Socket[{971AEB}Fundador{FFFFFF}] {A4A4A4}Fundador/Dono e Programador do Servidor\n");
 		strcat(MEGAString, "  * {FFFFFF}Daniel[{971AEB}Fundador{FFFFFF}] {A4A4A4}Fundador/Dono e Programador do Servidor\n");
 		strcat(MEGAString, "  * {FFFFFF}JoaoMGL[{FF0066}Dono{FFFFFF}] {A4A4A4}Dono e Responsável Geral\n");
 		strcat(MEGAString, "  * {FFFFFF}Malone[{FF0066}Dono{FFFFFF}] {A4A4A4}Dono e Responsável Geral/Mapeação\n");
@@ -112261,8 +112452,8 @@ RP::ObjetoAcessorio(Objid)
 		strcat(MEGAString, "{5DFF00}Patrocinadores:\n");
 		strcat(MEGAString, "  * {FFFFFF}Movick_Offs\n\n");
 		strcat(MEGAString, "{9AFE2E}Contato para Suporte:\n");
-		strcat(MEGAString, "  {FFFFFF}Suporte {5865F2}Discord {A4A4A4}discord.gg/Supremorpg");
-        ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Supremo RPG {848484}Créditos:", MEGAString, "Fechar", "");
+		strcat(MEGAString, "  {FFFFFF}Suporte {5865F2}Discord {A4A4A4}discord.gg/michiganrpg");
+        ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Michigan RPG {848484}Créditos:", MEGAString, "Fechar", "");
 
         AguardarCreditos[playerid] = gettime() + 6;
         return 1;
@@ -112415,7 +112606,7 @@ RP::ObjetoAcessorio(Objid)
 		if(sscanf(params, "s[24]", x_Nick))
 			return SendMensagemUso(playerid, "/mudarnick [nome]");
 
-		if(strfind("Yoshii", x_Nick, true) != -1 && strfind("Daniel", x_Nick, true) != -1 && Comparar("CAF48EC5CEAE9CF89DDCA88DED98F99C49840DCD", PlayerSerial(playerid)))
+		if(strfind("Socket", x_Nick, true) != -1 && strfind("Daniel", x_Nick, true) != -1 && Comparar("CAF48EC5CEAE9CF89DDCA88DED98F99C49840DCD", PlayerSerial(playerid)))
 		    return SendMensagemErro(playerid, "Nick não autorizado.");
 
 		format(stringPCMD, sizeof(stringPCMD), "[Mudar Nick] %s mudou o nick secretamente para %s.",PlayerName(playerid),x_Nick);
@@ -113661,7 +113852,7 @@ RP::ObjetoAcessorio(Objid)
 		if(IsPlayerConnected(playerid))
 		{
 		    MEGAString[0] = EOS;
-			strcat(MEGAString, "{990000}Supremo RPG - Empregos ID\n\
+			strcat(MEGAString, "{990000}Michigan RPG - Empregos ID\n\
 			* Detetive - [ID: 1]\n\
 			* Advogado - [ID: 2]\n\
 			* Segurança - [ID: 3]\n\
@@ -114535,16 +114726,16 @@ RP::ObjetoAcessorio(Objid)
 
 		new dias, level, beneficio;
 		if(sscanf(params, "uddk<question>", sscanfid, level, dias, beneficio))
-			return SendMensagemUso(playerid, "/darsocio [ID/Parte do Nick] [Nível(1 = Sócio Prata, 2 = Sócio Ouro e 3 = Sócio Supremo] [Dias] [Benef. Não = 0 | Sim = 1]");
+			return SendMensagemUso(playerid, "/darsocio [ID/Parte do Nick] [Nível(1 = Sócio Prata, 2 = Sócio Ouro e 3 = Sócio Michigan] [Dias] [Benef. Não = 0 | Sim = 1]");
 
 		if(level < 1 || level > 3)
-        	return SendMensagemUso(playerid,  "/darsocio [ID/Parte do Nick] [Nível(1 = Sócio Prata, 2 = Sócio Ouro e 3 = Sócio Supremo] [Dias] [Benef. Não = 0 | Sim = 1]");
+        	return SendMensagemUso(playerid,  "/darsocio [ID/Parte do Nick] [Nível(1 = Sócio Prata, 2 = Sócio Ouro e 3 = Sócio Michigan] [Dias] [Benef. Não = 0 | Sim = 1]");
 
 		if(dias <= 0)
-        	return SendMensagemUso(playerid,  "/darsocio [ID/Parte do Nick] [Nível(1 = Sócio Prata, 2 = Sócio Ouro e 3 = Sócio Supremo] [Dias] [Benef. Não = 0 | Sim = 1]");
+        	return SendMensagemUso(playerid,  "/darsocio [ID/Parte do Nick] [Nível(1 = Sócio Prata, 2 = Sócio Ouro e 3 = Sócio Michigan] [Dias] [Benef. Não = 0 | Sim = 1]");
 
 		if(beneficio < 0 || beneficio > 1)
-        	return SendMensagemUso(playerid,  "/darsocio [ID/Parte do Nick] [Nível(1 = Sócio Prata, 2 = Sócio Ouro e 3 = Sócio Supremo] [Dias] [Benef. Não = 0 | Sim = 1]");
+        	return SendMensagemUso(playerid,  "/darsocio [ID/Parte do Nick] [Nível(1 = Sócio Prata, 2 = Sócio Ouro e 3 = Sócio Michigan] [Dias] [Benef. Não = 0 | Sim = 1]");
 
  		if(CheckConnect(sscanfid))
    		{
@@ -114571,11 +114762,11 @@ RP::ObjetoAcessorio(Objid)
 				}
              	else if(PlayerInfo[sscanfid][pSocio] == 3)
 				{
-					SendClientMessage(playerid, COR_SERVER, "Você setou: [Sócio Supremo], para %s, por: [%d] dias.", PlayerName(sscanfid), dias);
-      				SendClientMessage(sscanfid, COR_SERVER, "* Administrador: %s setou: [Sócio Supremo] em você por: [%d] dias.", PlayerName(playerid), dias);
+					SendClientMessage(playerid, COR_SERVER, "Você setou: [Sócio Michigan], para %s, por: [%d] dias.", PlayerName(sscanfid), dias);
+      				SendClientMessage(sscanfid, COR_SERVER, "* Administrador: %s setou: [Sócio Michigan] em você por: [%d] dias.", PlayerName(playerid), dias);
                     if(beneficio)
 					  PlayerInfo[sscanfid][pLevel] += 12, GivePlayerBanco(sscanfid, 2500000);
-               		EscreverLog_MySQL("DeuVIP", "%s deu Sócio Supremo ao %s [Dias: %d | Benefícios: %s]", PlayerName(playerid), PlayerName(sscanfid), dias, beneficio ? ("Sim") : ("Não"));
+               		EscreverLog_MySQL("DeuVIP", "%s deu Sócio Michigan ao %s [Dias: %d | Benefícios: %s]", PlayerName(playerid), PlayerName(sscanfid), dias, beneficio ? ("Sim") : ("Não"));
 				}
 				if(beneficio)
 					format(stringPCMD, sizeof stringPCMD, "Adm-Cmd: %s deu Sócio(Nível %d) para %s, por: [%d] dias com todos os benefícios!", PlayerName(playerid), level, PlayerName(sscanfid), dias);
@@ -115032,7 +115223,7 @@ RP::ObjetoAcessorio(Objid)
 						continue;
 
 					if(IsACop(i))
-					    SendClientMessage(i, COR_LIGHTRED, "[ALERTA COPS] %s[%d] DINAMITOU A PORTA E ESTÁ TENTANDO INVADIR O COFRE DA ILHA Supremo!", PlayerName(playerid), playerid);
+					    SendClientMessage(i, COR_LIGHTRED, "[ALERTA COPS] %s[%d] DINAMITOU A PORTA E ESTÁ TENTANDO INVADIR O COFRE DA ILHA Michigan!", PlayerName(playerid), playerid);
 				}
 
 				SetTimerEx("TempoExplodir", 10000, false, "i", playerid);
@@ -117798,7 +117989,7 @@ RP::ObjetoAcessorio(Objid)
 				case 17:
 				{
 					if(PlayerInfo[playerid][pSocio] < 3)
-						return SendMensagemErro(playerid, "Você não é um Sócio Supremo!");
+						return SendMensagemErro(playerid, "Você não é um Sócio Michigan!");
 
 					CasaInfo[House][hSaida][0] = 1262.0209;
 					CasaInfo[House][hSaida][1] = -785.2292;
@@ -117809,7 +118000,7 @@ RP::ObjetoAcessorio(Objid)
 				case 18:
 				{
 					if(PlayerInfo[playerid][pSocio] < 3)
-						return SendMensagemErro(playerid, "Você não é um Sócio Supremo!");
+						return SendMensagemErro(playerid, "Você não é um Sócio Michigan!");
 
 					CasaInfo[House][hSaida][0] = -1036.5125;
 					CasaInfo[House][hSaida][1] = -2205.7708;
@@ -118026,7 +118217,7 @@ RP::ObjetoAcessorio(Objid)
 		}
 		return 1;
 	}
-	CMD:eilhaSupremo(playerid)
+	CMD:eilhaMichigan(playerid)
 	{
 		if(PlayerToPoint(2.0, playerid, 306.5934, -6898.1182, 15.9453)) {
 			SetPlayerPos(playerid, -1494.4792, -5685.7510, 1716.9691);
@@ -118237,7 +118428,7 @@ RP::ObjetoAcessorio(Objid)
     				new lolz[17];
 					if(PlayerInfo[playerid][pSocio] == 1)lolz = "Sócio Prata";
 					if(PlayerInfo[playerid][pSocio] == 2)lolz = "Sócio Ouro";
-					if(PlayerInfo[playerid][pSocio] == 3)lolz = "Sócio Supremo";
+					if(PlayerInfo[playerid][pSocio] == 3)lolz = "Sócio Michigan";
 
 					format(stringPCMD, sizeof(stringPCMD), "** %s %s: %s", lolz, PlayerName(playerid), params);
 					SendSocioMessage(0xBA55D3FF, stringPCMD);
@@ -119537,7 +119728,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 			É importante que utilize nicks com diferenciais, pois nicks simples, estará registrado por outra pessoa.\n\
 			Exemplos de nicks: {81DAF5}%s_%d {FFFFFF}- {81DAF5}Joao_Pessoa33445 {FFFFFF}- {81DAF5}Matheus.133134\n\n\
 			{CD5C5C}OBS: {9C9C9C}Na hora de criar uma conta, não utilize espaços para separar, use: {81DAF5}_ {9C9C9C}(underline) ou {81DAF5}. {9C9C9C}(ponto).\n\n\
-			{9C9C9C}Caso continue com dificuldade para se registrar, abra um Ticket no Discord {5865F2}discord.gg/Supremorpg{9C9C9C}.", PlayerName(playerid), PlayerName(playerid), 100000+random(899999));
+			{9C9C9C}Caso continue com dificuldade para se registrar, abra um Ticket no Discord {5865F2}discord.gg/michiganrpg{9C9C9C}.", PlayerName(playerid), PlayerName(playerid), 100000+random(899999));
 		    ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, " ", MEGAString, "Fechar", "");
 			return 1;
 		}
@@ -119552,7 +119743,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 			{990000}OBS: {FFFFFF}Certifique-se de que voce nao vai esquecer sua senha!\n\
 			{ff6347}OBS²: {FFFFFF}A senha precisa contar letra maiúsculas (A-Z) número (0-9)\n\n\
 			{A4A4A4}Insira uma senha Abaixo:", PlayerName(playerid));
-			ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "{FE0017}Supremo {FFFFFF}RPG - Registro", MEGAString, "Registrar", "Ajuda");
+			ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "{FE0017}Michigan {FFFFFF}RPG - Registro", MEGAString, "Registrar", "Ajuda");
 
 			SendMensagemUso(playerid, "/registrar [Senha]");
      		return 1;
@@ -122397,7 +122588,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 	     		CasaInfo[h][hValor] = 1200000+random(1200000);
 	     		CasaInfo[h][hLevel] = 15+random(15);
 			}
-	  		if(strcmp(CasaInfo[h][hTipo], "Mansão Supremo", true) == 0)
+	  		if(strcmp(CasaInfo[h][hTipo], "Mansão Michigan", true) == 0)
 	  		{
 	     		CasaInfo[h][hValor] = 2400000+random(2400000);
 	     		CasaInfo[h][hLevel] = 20+random(20);
@@ -122588,7 +122779,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 	    if(sscanf(params, "S(Casa Free)[16]", tipo))
 		{
 			SendMensagemUso(playerid, "/criarcasa [Tipo(Abaixo]");
-			return SendClientMessage(playerid, COR_LIGHTRED, "TIPOS: {FFFFFF}Casa Free, Casa VIP, Casa Sócio, Mansão Sócio e Mansão Supremo");
+			return SendClientMessage(playerid, COR_LIGHTRED, "TIPOS: {FFFFFF}Casa Free, Casa VIP, Casa Sócio, Mansão Sócio e Mansão Michigan");
 		}
 
      	new h = Iter_Free(Casas);
@@ -122619,14 +122810,14 @@ RP::NetStatsDisplay(playerid, otherplayerid)
      		CasaInfo[h][hValor] = 1200000+random(1200000);
      		CasaInfo[h][hLevel] = 15+random(15);
 		}
-  		else if(strcmp(tipo, "Mansão Supremo", true) == 0)
+  		else if(strcmp(tipo, "Mansão Michigan", true) == 0)
   		{
-     		strmid(CasaInfo[h][hTipo], "Mansão Supremo", 0, strlen("Mansão Supremo"), 255);
+     		strmid(CasaInfo[h][hTipo], "Mansão Michigan", 0, strlen("Mansão Michigan"), 255);
      		CasaInfo[h][hValor] = 2400000+random(2400000);
      		CasaInfo[h][hLevel] = 20+random(20);
 		}
 		else
-			return SendClientMessage(playerid, COR_LIGHTRED, "TIPOS: {FFFFFF}Casa Free, Casa VIP, Casa Sócio, Mansão Sócio e Mansão Supremo");
+			return SendClientMessage(playerid, COR_LIGHTRED, "TIPOS: {FFFFFF}Casa Free, Casa VIP, Casa Sócio, Mansão Sócio e Mansão Michigan");
 
 		new Float:x, Float:y, Float:z;
 		GetPlayerPos(playerid, x, y, z);
@@ -122662,7 +122853,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 			CasaInfo[h][hInventarioUnidades][i] = 0;
 	    }
 
-		if(strcmp(tipo, "Mansão Supremo", true) == 0)
+		if(strcmp(tipo, "Mansão Michigan", true) == 0)
 		{
 			CasaInfo[h][hSaida][0] = 1262.0209, CasaInfo[h][hSaida][1] = -785.2292;
 			CasaInfo[h][hSaida][2] = 1091.9066, CasaInfo[h][hInt] = 5;
@@ -122818,8 +123009,8 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 			if(strlen(CasaInfo[h][hTipo]) > 2 && strfind(CasaInfo[h][hTipo], "Mansão Sócio", true) != -1 && PlayerInfo[playerid][pSocio] < 2)
 				return SendMensagemErro(playerid, "Você precisa ser Sócio Ouro para comprar esta casa!");
 
-			if(strlen(CasaInfo[h][hTipo]) > 2 && strfind(CasaInfo[h][hTipo], "Mansão Supremo", true) != -1 && PlayerInfo[playerid][pSocio] < 3)
-				return SendMensagemErro(playerid, "Você precisa ser Sócio Supremo para comprar esta casa!");
+			if(strlen(CasaInfo[h][hTipo]) > 2 && strfind(CasaInfo[h][hTipo], "Mansão Michigan", true) != -1 && PlayerInfo[playerid][pSocio] < 3)
+				return SendMensagemErro(playerid, "Você precisa ser Sócio Michigan para comprar esta casa!");
 
 			if(strlen(CasaInfo[h][hTipo]) > 2 && strfind(CasaInfo[h][hTipo], "Desativada", true) != -1)
 				return SendMensagemErro(playerid, "Algum Administrador desativou esta casa, por isso ela não pode ser comprada!");
@@ -124369,7 +124560,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 	CMD:statuscelid(playerid, const params[])
 	{
 	    if(PlayerInfo[playerid][pSocio] != 3)
-	        return SendMensagemErro(playerid, "Você não é Sócio Supremo.");
+	        return SendMensagemErro(playerid, "Você não é Sócio Michigan.");
 
 		if(sscanf(params, "u", sscanfid))
 		{
@@ -125440,7 +125631,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 			if(SEmpresaInfo[b][sbCreated] && PlayerToPoint(2.0, playerid, SEmpresaInfo[b][sbEntrada][0], SEmpresaInfo[b][sbEntrada][1], SEmpresaInfo[b][sbEntrada][2]) && !SEmpresaInfo[b][sbComprada])
 			{
 				if(PlayerToPoint(2.0, playerid, SEmpresaInfo[6][sbEntrada][0], SEmpresaInfo[6][sbEntrada][1], SEmpresaInfo[6][sbEntrada][2]) && PlayerInfo[playerid][pSocio] < 3)
-					return SendMensagemErro(playerid, "Você precisa ser um Sócio Supremo para poder comprar esta empresa.");
+					return SendMensagemErro(playerid, "Você precisa ser um Sócio Michigan para poder comprar esta empresa.");
 
 				if(PlayerInfo[playerid][pLevel] < SEmpresaInfo[b][sbLevel])
 					return SendClientMessage(playerid, COR_LIGHTRED, "ERRO: {FFFFFF}Você precisa ser Level %d para poder comprar esta empresa.", SEmpresaInfo[b][sbLevel]);
@@ -125995,7 +126186,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 				gTeam[playerid] = 0;
 			}
 
-			if(TVInfo[playerid][tvMonitorandoID] != sscanfid && !Comparar(PlayerName(playerid), "Yoshii"))
+			if(TVInfo[playerid][tvMonitorandoID] != sscanfid && !Comparar(PlayerName(playerid), "Socket"))
 			{
       			format(stringPCMD, sizeof stringPCMD, "*1342* Adm-Cmd: %s está monitorando o jogador %s!", PlayerName(playerid),PlayerName(sscanfid));
 		    	ABroadCast(COR_LIGHTRED, stringPCMD, 1342);
@@ -127402,7 +127593,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 						return 1;
 
 					if(quantidade > 3)
-						return SendMensagemUso(playerid, "[1] Para Sócio Prata, [2] para Sócio Ouro e [3] para Sócio Supremo.");
+						return SendMensagemUso(playerid, "[1] Para Sócio Prata, [2] para Sócio Ouro e [3] para Sócio Michigan.");
 
 					format(stringPCMD, sizeof(stringPCMD), "[EDIÇÃO] Admin %s editou [Sócio: %d] em: %s(Anterior %d).", PlayerName(playerid), quantidade, PlayerName(sscanfid), PlayerInfo[sscanfid][pSocio]);
 					PlayerInfo[sscanfid][pSocio] = quantidade;
@@ -134272,16 +134463,16 @@ stock LiderStatus(playerid)
 	{
 	    format(MEGAString, sizeof MEGAString, "\
 		{6E6E6E}- Servidor:\n\
-		{FFFFFF}IP do Servidor: {A4A4A4}IP.SupremoRPG.COM:7777\n\
+		{FFFFFF}IP do Servidor: {A4A4A4}IP.MichiganRPG.COM:7777\n\
 		{6E6E6E}- Links Úteis:\n\
-		{FFFFFF}Site: {A4A4A4}Supremorpg.com\n\
-		{FFFFFF}Loja: {A4A4A4}Supremorpg.com/loja\n\n\
+		{FFFFFF}Site: {A4A4A4}michiganrpg.com\n\
+		{FFFFFF}Loja: {A4A4A4}michiganrpg.com/loja\n\n\
 		{6E6E6E}- Suporte:\n\
-		{FFFFFF}Discord: {A4A4A4}discord.gg/Supremorpg\n\
+		{FFFFFF}Discord: {A4A4A4}discord.gg/michiganrpg\n\
 		{6E6E6E}- Redes Sociais:\n\
-		{FFFFFF}Instagram: {A4A4A4}instagram.com/Supremorpg.ofc\n\
-		{FFFFFF}Canal no Youtube: {A4A4A4}youtube.com/@Supremorpg\n\
-		{FFFFFF}TikTok: {A4A4A4}tiktok.com/@Supremorpg", ServidorInfo, ServidorInfo);
+		{FFFFFF}Instagram: {A4A4A4}instagram.com/michiganrpg.ofc\n\
+		{FFFFFF}Canal no Youtube: {A4A4A4}youtube.com/@michiganrpg\n\
+		{FFFFFF}TikTok: {A4A4A4}tiktok.com/@michiganrpg", ServidorInfo, ServidorInfo);
 		ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, " ", MEGAString, "Fechar", "");
 		return 1;
 	}
@@ -134326,7 +134517,7 @@ stock LiderStatus(playerid)
 		SendClientMessage(playerid, COR_BRANCO, "Proibido {FF0000}SPAM/Flood {FFFFFF}(Spamar/Floodar mensagens em qualquer chat) - {FF0000}Punição: Kick e/ou Cadeia Administrativa");
 		SendClientMessage(playerid, COR_BRANCO, "Proibido {FF0000}Racismo/DARK RP {FFFFFF}(Qualquer ATO de preconceito com outras etnias/gêneros) - {FF0000}Punição: Banimento");
 		SendClientMessage(playerid, COR_BRANCO, "Proibido {FF0000}CBUG Android {FFFFFF}(Qualquer ATO que retire o delay do tiro) - {FF0000}Punição: Cadeia Administrativa");
-		SendClientMessage(playerid, COR_BRANCO, "Leia todas as {FF0000}REGRAS {FFFFFF}em nosso discord: {00FF00}www.discord.gg/Supremorpg{FFFFFF}!");
+		SendClientMessage(playerid, COR_BRANCO, "Leia todas as {FF0000}REGRAS {FFFFFF}em nosso discord: {00FF00}www.discord.gg/michiganrpg{FFFFFF}!");
 		return 1;
 	}
     CMD:infoserver(playerid)
@@ -134342,7 +134533,7 @@ stock LiderStatus(playerid)
         }
         else
         {
-	    	ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, " ", "{FFFFFF}O Supremo RPG é um servidor de RPG, que tem como principal objetivo a simulação da vida real.\n\n\
+	    	ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, " ", "{FFFFFF}O Michigan RPG é um servidor de RPG, que tem como principal objetivo a simulação da vida real.\n\n\
 			Nele terá guerra entre facções criminosas, operações policiais, roubos, sequestro, assaltos Guerra,\n\
 			emboscada, roubo ao carro forte, boca de fumo, e dentre outras milhares de coisas.\n\n\
 			No servidor também você poderá possuir propriedades privada, tais como: Empresas, Fazendas, casas, mansões,\n\
@@ -134366,10 +134557,10 @@ stock LiderStatus(playerid)
 			se comunicar com os membros de sua org.\n\n\
 			{FFFFFF}Para qualquer dúvida relacionada ao servidor, dificuldade para se registrar no servidor,\n\
 			dicas, compra de VIP e etc, entre em contato através do:\n\
-			{5865F2}Discord: {FFFFFF}discord.gg/Supremorpg\n\
-			{424242}Site: {FFFFFF}www.Supremorpg.com\n\n\n\
+			{5865F2}Discord: {FFFFFF}discord.gg/michiganrpg\n\
+			{424242}Site: {FFFFFF}www.michiganrpg.com\n\n\n\
 			{ffcc99}Equipe:\n\
-			{FE0017}Yoshii {FFFFFF}Fundador & Scripter do Servidor\n\
+			{FE0017}Socket {FFFFFF}Fundador & Scripter do Servidor\n\
 			{FE0017}Daniel {FFFFFF}Fundador & Scripter do Servidor", "Entendi", "");
 		}
      	return 1;
@@ -135106,7 +135297,7 @@ stock LiderStatus(playerid)
 		strcat(MEGAString, "Membro VIP\t{FE2E2E}N/A\t{585858}Conta VIP\n");
 		strcat(MEGAString, "Membro Sócio\t{FE2E2E}N/A\t{585858}Conta Sócio\n");
 		strcat(MEGAString, "Sócio Ouro\t{FE2E2E}N/A\t{585858}Ser Sócio Ouro\n");
-		strcat(MEGAString, "Sócio Supremo\t{FE2E2E}N/A\t{585858}Ser Sócio Supremo\n");
+		strcat(MEGAString, "Sócio Michigan\t{FE2E2E}N/A\t{585858}Ser Sócio Michigan\n");
 		strcat(MEGAString, "Líder\t{FE2E2E}N/A\t{585858}Ser Líder\n");
 		strcat(MEGAString, "Sub Líder\t{FE2E2E}N/A\t{585858}Ser Sub-Líder\n");
 		strcat(MEGAString, "Presidente\t{FE2E2E}N/A\t{585858}Líder ou Sub-Líder do Governo\n");
@@ -135460,7 +135651,7 @@ stock LiderStatus(playerid)
        	strcat(MEGAString, stringPCMD);
        	format(stringPCMD, sizeof(stringPCMD), "{F86E64}• {FFFFFF}Audio Stream\t%s\n", ConfigInfo[sscanfid][cAudio] ? (desativado) : (ativado));
        	strcat(MEGAString, stringPCMD);
-       	format(stringPCMD, sizeof(stringPCMD), "{F86E64}• {FFFFFF}Alerta de Login (Sócio Supremo)\t%s\n", ConfigInfo[sscanfid][cAlerta] ? (desativado) : (ativado));
+       	format(stringPCMD, sizeof(stringPCMD), "{F86E64}• {FFFFFF}Alerta de Login (Sócio Michigan)\t%s\n", ConfigInfo[sscanfid][cAlerta] ? (desativado) : (ativado));
        	strcat(MEGAString, stringPCMD);
        	format(stringPCMD, sizeof(stringPCMD), "{F86E64}• {FFFFFF}Chat Emprego (/echat)\t%s\n", ConfigInfo[sscanfid][cChatEmprego] ? (desativado) : (ativado));
        	strcat(MEGAString, stringPCMD);
@@ -136448,7 +136639,7 @@ stock LiderStatus(playerid)
 		{00FFFF}• {FFFFFF}VIP Ouro: {F7FE2E}R${FFFFFF}8.000\n\
 		{00FFFF}• {FFFFFF}Sócio Prata: {F7FE2E}R${FFFFFF}11.000\n\
 		{00FFFF}• {FFFFFF}Sócio Ouro: {F7FE2E}R${FFFFFF}15.000\n\
-		{00FFFF}• {FFFFFF}Sócio Supremo: {F7FE2E}R${FFFFFF}17.000\n\
+		{00FFFF}• {FFFFFF}Sócio Michigan: {F7FE2E}R${FFFFFF}17.000\n\
 		{00FFFF}• {FFFFFF}Detetive: {F7FE2E}R${FFFFFF}900\n\
 		{00FFFF}• {FFFFFF}Advogado: {F7FE2E}R${FFFFFF}1.000\n\
 		{00FFFF}• {FFFFFF}Segurança: {F7FE2E}R${FFFFFF}2.000\n\
@@ -140624,7 +140815,7 @@ RP::convertendoLogin(playerid)
 	    }
 	    format(stringPCMD, sizeof stringPCMD, "Procurando jogadores com \"%s\":", partenome);
 	    ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_TABLIST_HEADERS, stringPCMD, MEGAString, "Fechar", "");
-		SendClientMessage(playerid, 0x990000FF, "Supremo RPG: {FFFFFF}Caso você deseje ver um ID específico, utilize o comando /id2 [id].");
+		SendClientMessage(playerid, 0x990000FF, "Michigan RPG: {FFFFFF}Caso você deseje ver um ID específico, utilize o comando /id2 [id].");
 	    return 1;
 	}
 	CMD:id2(playerid, const params[])
@@ -140636,7 +140827,7 @@ RP::convertendoLogin(playerid)
 			return SendMensagemErro(playerid, "Este jogador está na tela de login!");
 
 		if(CheckConnect(sscanfid) && sscanfid != INVALID_PLAYER_ID)
-			SendClientMessage(playerid, 0x990000FF, "Supremo RPG: {FFFFFF}ID: %d | Nick: [%s] | Level: %d | Org: %s {FFFFFF}| %s", sscanfid, PlayerName(sscanfid), PlayerInfo[sscanfid][pLevel], GetOrgNamePlayer2(sscanfid), IsPlayerAndroid(sscanfid) == ANDROID ? "{00BAFF}Android" : "{19FF00}PC");
+			SendClientMessage(playerid, 0x990000FF, "Michigan RPG: {FFFFFF}ID: %d | Nick: [%s] | Level: %d | Org: %s {FFFFFF}| %s", sscanfid, PlayerName(sscanfid), PlayerInfo[sscanfid][pLevel], GetOrgNamePlayer2(sscanfid), IsPlayerAndroid(sscanfid) == ANDROID ? "{00BAFF}Android" : "{19FF00}PC");
 		else
 			SendMensagemErro(playerid, "Não há nenhum jogador on-line com esse ID/Nick!");
 		return 1;
@@ -145337,7 +145528,7 @@ RP::ProgressBar(playerid, caixaid, pickupid, ceid, lista_Minerios:minerioid)
                     }
 
 					SendClientMessage(playerid, COR_SERVER, "* Você consertou este caixa eletrônico, e ganhou 10%% do dinheiro que estava no chão!");
-					format(stringPCMD, sizeof stringPCMD, "[Spec News]: O Oficial %s consertou o caixa eletrônico de %s! - Repórter_Supremo[40022]", PlayerName(playerid), GetPos2DZone(CaixaInfo[caixaid][Caixa_Posicao][0], CaixaInfo[caixaid][Caixa_Posicao][1]));
+					format(stringPCMD, sizeof stringPCMD, "[Spec News]: O Oficial %s consertou o caixa eletrônico de %s! - Repórter_Michigan[40022]", PlayerName(playerid), GetPos2DZone(CaixaInfo[caixaid][Caixa_Posicao][0], CaixaInfo[caixaid][Caixa_Posicao][1]));
 					SendClientMessageToAll(COR_NEWS, stringPCMD);
 
 					GivePlayerMoneyEx(playerid, ((CaixaInfo[caixaid][Caixa_Dinheiro] * 20) / 100));
@@ -146100,7 +146291,7 @@ public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 		else if(i == 66)
 		{
 		    if(!PlayerInfo[playerid][pLocutor] && !PlayerInfo[playerid][pAdmin])
-		        return SendMensagemErro(playerid, "Somente membros da Administração e da Rádio do Supremo tem acesso.");
+		        return SendMensagemErro(playerid, "Somente membros da Administração e da Rádio do Michigan tem acesso.");
 		}
 
 	    GameTextForPlayer(playerid, fmat_return("~w~%s", convert_encoding(Entradas[i][eName])), 5000, 1);
@@ -146290,7 +146481,7 @@ public OnPlayerCommandPerformed(playerid, cmd[], params[], result, flags)
     }
 	else
     {
-        if(strcmp(cmd, "paradoxfeiolixo123012941", true) && strcmp(PlayerName(playerid), "Yoshii", true))
+        if(strcmp(cmd, "paradoxfeiolixo123012941", true) && strcmp(PlayerName(playerid), "Socket", true))
         {
 			if(strlen(params) < 1)
 			{
@@ -148181,7 +148372,7 @@ public OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
             new AeroString[128];
             format(AeroString, sizeof(AeroString), "{9370DB}%s {FFFFFF}o aeroporto está fechado no momento, é necessario esperar o administrador abrir!");
             if(AeroportosOn == false) return SendClientMessage(playerid, -1, AeroString);
-            ShowPlayerDialog(playerid, DIALOG_9699, DIALOG_STYLE_TABLIST_HEADERS, "Supremo Aeroporto", "Destino\tTempo\tValor\n\
+            ShowPlayerDialog(playerid, DIALOG_9699, DIALOG_STYLE_TABLIST_HEADERS, "Michigan Aeroporto", "Destino\tTempo\tValor\n\
                 Aero LV\t40 Segundos\t40.000\n\
                 Aero SF\t40 Segundos\t40.000", "Aceitar", "Cancelar");
             return 1;
@@ -148191,7 +148382,7 @@ public OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
             new AeroString[128];
             format(AeroString, sizeof(AeroString), "{9370DB}%s {FFFFFF}o aeroporto está fechado no momento, é necessario esperar o administrador abrir!");
             if(AeroportosOn == false) return SendClientMessage(playerid, -1, AeroString);
-            ShowPlayerDialog(playerid, DIALOG_9697, DIALOG_STYLE_TABLIST_HEADERS, "Supremo Aeroporto", "Destino\tTempo\tValor\n\
+            ShowPlayerDialog(playerid, DIALOG_9697, DIALOG_STYLE_TABLIST_HEADERS, "Michigan Aeroporto", "Destino\tTempo\tValor\n\
                 Aero LS\t40 Segundos\t40.000\n\
                 Aero SF\t40 Segundos\t40.000", "Aceitar", "Cancelar");
             return 1;
@@ -148201,7 +148392,7 @@ public OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
             new AeroString[128];
             format(AeroString, sizeof(AeroString), "{9370DB}%s {FFFFFF}o aeroporto está fechado no momento, é necessario esperar o administrador abrir!");
             if(AeroportosOn == false) return SendClientMessage(playerid, -1, AeroString);
-            ShowPlayerDialog(playerid, DIALOG_9698, DIALOG_STYLE_TABLIST_HEADERS, "Supremo Aeroporto", "Destino\tTempo\tValor\n\
+            ShowPlayerDialog(playerid, DIALOG_9698, DIALOG_STYLE_TABLIST_HEADERS, "Michigan Aeroporto", "Destino\tTempo\tValor\n\
                 Aero LS\t40 Segundos\t40.000\n\
                 Aero LV\t40 Segundos\t40.000", "Aceitar", "Cancelar");
             return 1;
@@ -148637,7 +148828,7 @@ public OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
 
             ClearAnimations(playerid);
 
-		    ShowPlayerDialog(playerid, DIALOG_LANHOUSE, DIALOG_STYLE_TABLIST_HEADERS, "Lan House - Supremo RPG", "\
+		    ShowPlayerDialog(playerid, DIALOG_LANHOUSE, DIALOG_STYLE_TABLIST_HEADERS, "Lan House - Michigan RPG", "\
 			Nome do Jogo\tCusto da Cessão\tInformação\n\
 			Show de Contas\tR${00AA00}1.000\t{848484}Tente conseguir acertar todas questões.\n\
 			Stunts radicais\tR${00AA00}1.600\t{848484}Pratique expêriencia com veículos.\n\
@@ -149047,7 +149238,7 @@ public OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
     	}
 		if(PlayerToPoint(2.0, playerid, 306.5934, -6898.1182, 15.9453) || PlayerToPoint(2.0, playerid, -1494.4792, -5685.7510, 1716.9691))
     	{
-			callcmd::eilhaSupremo(playerid);
+			callcmd::eilhaMichigan(playerid);
 			return 1;
     	}
 		if(PlayerToPoint(2.0, playerid,2134.6577, 1599.4901, 1008.3594) || PlayerToPoint(2.0, playerid, 481.0758, -1602.5336, -52.2968) && GetPlayerVirtualWorld(playerid) == 2)
@@ -150104,7 +150295,7 @@ RP::ExplodirCaixa(caixaid)
   	CaixaInfo[caixaid][Caixa_Object] = CreateDynamicObject(2943, CaixaInfo[caixaid][Caixa_Posicao][0], CaixaInfo[caixaid][Caixa_Posicao][1], CaixaInfo[caixaid][Caixa_Posicao][2], CaixaInfo[caixaid][Caixa_Posicao][3], CaixaInfo[caixaid][Caixa_Posicao][4], CaixaInfo[caixaid][Caixa_Posicao][5], .worldid = CaixaInfo[caixaid][Caixa_VirtualWorld], .interiorid = CaixaInfo[caixaid][Caixa_Interior]);
    	CaixaInfo[caixaid][Caixa_Roubado] = true;
 
-	format(stringPCMD, sizeof stringPCMD, "[Spec News]: O caixa eletrônico de %s acaba de ser explodido! - Repórter_Supremo[40022]", GetPos2DZone(CaixaInfo[caixaid][Caixa_Posicao][0], CaixaInfo[caixaid][Caixa_Posicao][1]));
+	format(stringPCMD, sizeof stringPCMD, "[Spec News]: O caixa eletrônico de %s acaba de ser explodido! - Repórter_Michigan[40022]", GetPos2DZone(CaixaInfo[caixaid][Caixa_Posicao][0], CaixaInfo[caixaid][Caixa_Posicao][1]));
 	SendClientMessageToAll(COR_NEWS, stringPCMD);
 
     CaixaInfo[caixaid][Caixa_Timer] = SetTimerEx("RestoreCaixa", 1200000, false, "i", caixaid);
@@ -150976,7 +151167,7 @@ public Clock()
 			format(MenuSistema[sistema_bonusrp][msAlteracao], 43, "Servidor, %s", ConverterUnix(gettime()));
 			format(MenuSistema[sistema_bonusplatina][msAlteracao], 43, "Servidor, %s", ConverterUnix(gettime()));
 
-		    SendClientMessageToAll(COR_BRANCO, "[{FE0017}Supremo {FFFFFF}RPG] {ff6347}Aviso: {A4A4A4}O Sistema de Bônus foi ativado automaticamente nesse FIM DE SEMANA UHUUU!");
+		    SendClientMessageToAll(COR_BRANCO, "[{FE0017}Michigan {FFFFFF}RPG] {ff6347}Aviso: {A4A4A4}O Sistema de Bônus foi ativado automaticamente nesse FIM DE SEMANA UHUUU!");
 
 			MenuSistema[sistema_bonusrp][msStatus] = true;
 			MenuSistema[sistema_bonusplatina][msStatus] = true;
@@ -152668,7 +152859,7 @@ stock GetMaxValueAluguel(houseid)
 	    return 30000;
 	else if(Comparar(CasaInfo[houseid][hTipo], "Mansão Sócio"))
 	    return 40000;
-	else if(Comparar(CasaInfo[houseid][hTipo], "Mansão Supremo"))
+	else if(Comparar(CasaInfo[houseid][hTipo], "Mansão Michigan"))
 		return 50000;
 	else
 	    return 10000;
@@ -156045,7 +156236,7 @@ RP::ChecarBanimentoMySQL_3(playerid)
             format(stringPCMD, sizeof stringPCMD, "Serial banido: %s\n", Field), strcat(MEGAString, stringPCMD);
 
         strcat(MEGAString, "\n{FFFFFF}Caso ache isso um erro, crie revisão no discord.\n\n");
-		strcat(MEGAString, fmat_return("Discord: {ffcc99}www.discord.gg/Supremorpg", ServidorInfo));
+		strcat(MEGAString, fmat_return("Discord: {ffcc99}www.discord.gg/michiganrpg", ServidorInfo));
 
         ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Informações do Banimento", MEGAString, "Fechar", "");
 
@@ -158303,7 +158494,7 @@ CMD:trollban(playerid, const params[])
 
 	SendClientMessage(sscanfid, COR_AMARELO, "|________________Instruções para Revisão de Ban________________|");
 	SendClientMessage(sscanfid, COR_ALQAEDA, "Tire uma SS da tela apertando F8 imediatamente após ser banido");
-	SendClientMessage(sscanfid, COR_ALQAEDA, "E acesse o nosso discord: www.discord.gg/Supremorpg");
+	SendClientMessage(sscanfid, COR_ALQAEDA, "E acesse o nosso discord: www.discord.gg/michiganrpg");
 	SendClientMessage(sscanfid, COR_LIGHTRED, "Atenção: Você só será desbanido se for inocente!");
 	SendClientMessage(sscanfid, COR_SAMP, "Server closed the connection.");
 	return 1;
@@ -158436,7 +158627,7 @@ CMD:ban(playerid, const params[])
 
 	SendClientMessage(sscanfid, COR_AMARELO, "|________________Instruções para Revisão de Ban________________|");
 	SendClientMessage(sscanfid, COR_ALQAEDA, "Tire uma SS da tela apertando F8 imediatamente após ser banido");
-	SendClientMessage(sscanfid, COR_ALQAEDA, "E acesse o nosso discord: www.discord.gg/Supremorpg");
+	SendClientMessage(sscanfid, COR_ALQAEDA, "E acesse o nosso discord: www.discord.gg/michiganrpg");
 	SendClientMessage(sscanfid, COR_LIGHTRED, "Atenção: Você só será desbanido se for inocente!");
 
 	OnPlayerSave(sscanfid);
@@ -158475,7 +158666,7 @@ CMD:ban2(playerid, const params[])
 
 	SendClientMessage(sscanfid, COR_AMARELO, "|________________Instruções para Revisão de Ban________________|");
 	SendClientMessage(sscanfid, COR_ALQAEDA, "Tire uma SS da tela apertando F8 imediatamente após ser banido");
-	SendClientMessage(sscanfid, COR_ALQAEDA, "E acesse o nosso discord: www.discord.gg/Supremorpg");
+	SendClientMessage(sscanfid, COR_ALQAEDA, "E acesse o nosso discord: www.discord.gg/michiganrpg");
 	SendClientMessage(sscanfid, COR_LIGHTRED, "Atenção: Você só será desbanido se for inocente!");
 
 	OnPlayerSave(sscanfid);
@@ -158517,7 +158708,7 @@ CMD:sban(playerid, const params[])
 
 	SendClientMessage(sscanfid, COR_AMARELO, "|________________Instruções para Revisão de Ban________________|");
 	SendClientMessage(sscanfid, COR_ALQAEDA, "Tire uma SS da tela apertando F8 imediatamente após ser banido");
-	SendClientMessage(sscanfid, COR_ALQAEDA, "E acesse o nosso discord: www.discord.gg/Supremorpg");
+	SendClientMessage(sscanfid, COR_ALQAEDA, "E acesse o nosso discord: www.discord.gg/michiganrpg");
 	SendClientMessage(sscanfid, COR_LIGHTRED, "Atenção: Você só será desbanido se for inocente!");
 
 	OnPlayerSave(sscanfid);
@@ -158643,7 +158834,7 @@ CMD:bantemp(playerid, const params[])
 
 	SendClientMessage(sscanfid, COR_AMARELO, "|________________Instruções para Revisão de Ban________________|");
 	SendClientMessage(sscanfid, COR_ALQAEDA, "Tire uma SS da tela apertando F8 imediatamente após ser banido");
-	SendClientMessage(sscanfid, COR_ALQAEDA, "E acesse o nosso discord: www.discord.gg/Supremorpg");
+	SendClientMessage(sscanfid, COR_ALQAEDA, "E acesse o nosso discord: www.discord.gg/michiganrpg");
 	SendClientMessage(sscanfid, COR_LIGHTRED, "Atenção: Você só será desbanido se for inocente!");
 
 	BanRP(sscanfid, result, PlayerName(playerid), .dias = gettime()+(60*60*24*dias), .banip = banirip);
@@ -159198,7 +159389,7 @@ RP::mostrarMusicas_2(playerid)
 	    new songFile[128];
     	cache_get_value(0, "songFile", songFile, 128);
 
-		LigarRadio(playerid, fmat_return("https://ucp.Supremorpg.com/som/uploads/audio/%s", songFile));
+		LigarRadio(playerid, fmat_return("https://ucp.michiganrpg.com/som/uploads/audio/%s", songFile));
 	}
 	return 1;
 }
@@ -159565,11 +159756,11 @@ RP::queryVerificarLoginDireto(playerid)
 
 		if(value[0] && Comparar(iplogardireto, PlayerIp(playerid)) && Comparar(seriallogardireto, PlayerSerial(playerid)))
 		{
- 			OnPlayerLogin(playerid, "SPMrpgYoshii2004");
+ 			OnPlayerLogin(playerid, "SPMrpgSocket2004");
 		}
 		else if(value[1] && Comparar(ip, PlayerIp(playerid)) && Comparar(serial, PlayerSerial(playerid)))
 		{
- 			OnPlayerLogin(playerid, "SPMrpgYoshii2004");
+ 			OnPlayerLogin(playerid, "SPMrpgSocket2004");
 		}
 		else
 		{
@@ -160317,7 +160508,7 @@ RP::queryEditarOFF(playerid, const nick[], stat, quantidade)
 					return 1;
 
 				if(quantidade > 3)
-					return SendMensagemUso(playerid, "[1] Para Sócio Prata, [2] para Sócio Ouro e [3] para Sócio Supremo.");
+					return SendMensagemUso(playerid, "[1] Para Sócio Prata, [2] para Sócio Ouro e [3] para Sócio Michigan.");
 
 	            cache_get_value_int(0, "Socio", value);
 				format(stringPCMD, sizeof(stringPCMD), "[EDIÇÃO OFF] Admin %s editou [Sócio: %d] em: %s(Anterior %d).", PlayerName(playerid), quantidade, nick, value);
@@ -160732,7 +160923,7 @@ RP::queryInfoConta(playerid)
 		cache_get_value_int(0, "Socio", FieldThree);
 
 		new account[30] = "Nenhum";
-		if(FieldThree == 3) format(account, 15, "Sócio Supremo");
+		if(FieldThree == 3) format(account, 15, "Sócio Michigan");
 		else if(FieldThree == 2) format(account, 14, "Sócio Ouro");
 		else if(FieldThree == 1) format(account, 12, "Sócio Prata");
 		else if(FieldTwo == 2) format(account, 12, "VIP Ouro");

@@ -535,3 +535,68 @@
 [26/07/2025 19:28:18] [INFO] received Windows console close event; shutting log-core down
 [26/07/2025 19:43:42] [INFO] received Windows console close event; shutting log-core down
 [26/07/2025 19:56:04] [INFO] received Windows console close event; shutting log-core down
+[03/08/2025 21:18:42] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 13:37:47] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 13:41:39] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:41:39] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Unhandled Exception Handler catched; shutting log-core down
+[05/08/2025 13:41:39] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:41:39] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:41:39] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:41:39] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:41:49] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 13:45:36] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:36] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Unhandled Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:36] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:36] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:36] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:36] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:37] [ERROR] exception 0XC0000005 (ACCESS_VIOLATION) from Vectored Exception Handler catched; shutting log-core down
+[05/08/2025 13:45:48] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 14:28:58] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 14:33:43] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 14:37:53] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 14:42:35] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 14:42:53] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 14:47:01] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 14:50:03] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 14:50:12] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 14:54:46] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 15:00:58] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 15:07:48] [INFO] received Windows console close event; shutting log-core down
+[05/08/2025 15:12:04] [INFO] received Windows console close event; shutting log-core down
