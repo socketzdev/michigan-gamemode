@@ -1347,14 +1347,14 @@ new bool:playerEnteredArea[MAX_PLAYERS];
 
 //---------------------------- TextDraws ----------------------------------------
 new Text:textGravarTela[4];
-new Text:Rodape[33];
+new Text:Rodape[47];
 new Text:TextDrawCQ;
 new Text:TextDrawBLUE;
 new Text:TextDrawRED;
 new Text:TextDrawGREEN;
 new Text:invBox[13];
 new Text:textTelaLogin[21];
-new Text:loadTela[12];
+new Text:loadTela[25];
 new Text:TextRound[3];
 new Text:TextGuerra[2];
 new Text:TextBalaoHospital[3];
@@ -1376,7 +1376,7 @@ new Text:TextTV[3];
 new Text:textBalaoInv[2];
 new Text:TextBarraquinha[9];
 new Text:textMapa[15];
-new Text:TextSalario[22];
+new Text:TextSalario[10];
 new Text:textMichigan;
 new Text:textAdmON[3];
 new Text:textAdmOFF[3];
@@ -1385,7 +1385,7 @@ new Text:textCorridaGlobal[5];
 new Text:textPrisao;
 new Text:textFomeSede3[6];
 new Text:textEntrada[3];
-new Text:textSafeZone[3];
+new Text:textSafeZone[5];
 
 //---------------------------- Player TextDraws --------------------------------
 new PlayerText:TextTerritorio[MAX_PLAYERS];
@@ -1409,7 +1409,7 @@ new PlayerText:TextBalaoPlayer[MAX_PLAYERS][2];
 new PlayerText:TextRadar[MAX_PLAYERS];
 new PlayerText:TextSniper[MAX_PLAYERS];
 new PlayerText:TextTVPlayer[MAX_PLAYERS];
-new PlayerText:TextPayDay[MAX_PLAYERS];
+new PlayerText:TextPayDay[MAX_PLAYERS][7];
 new PlayerText:TextLoginNome[MAX_PLAYERS];
 new PlayerText:PTD_EditAttach[MAX_PLAYERS][2];
 new PlayerText:loadTelaPlayer[MAX_PLAYERS];
@@ -1423,7 +1423,7 @@ new PlayerText:IconeFS[MAX_PLAYERS][3];
 new PlayerText:TextConcessionariaPlayer[MAX_PLAYERS][5];                        // Convertido para destroyer
 new PlayerText:TextJobPlayer[MAX_PLAYERS][2];
 new PlayerText:textBalaoInvPlayer[MAX_PLAYERS];
-new PlayerText:TextSalarioPlayer[MAX_PLAYERS][8];
+new PlayerText:TextSalarioPlayer[MAX_PLAYERS][10];
 new PlayerText:textCorridaPlayer[MAX_PLAYERS][1];
 new PlayerText:textPrisaoPlayer[MAX_PLAYERS][2];
 new PlayerText:textFomeSedePlayer3[MAX_PLAYERS][4];
@@ -20756,11 +20756,11 @@ RP::OnPlayerAtualizador(playerid)
 				}
 				if(!ConfigInfo[playerid][cCronometro])
 				{
-	   				PlayerTextDrawSetString(playerid, TextPayDay[playerid], fmat_return("%d:%d", PlayerInfo[playerid][pMinutosPayDay], PlayerInfo[playerid][pSegundosPayDay]));
+	   				PlayerTextDrawSetString(playerid, TextPayDay[playerid][5], fmat_return("00:%d:%d", PlayerInfo[playerid][pMinutosPayDay], PlayerInfo[playerid][pSegundosPayDay]));
 				}
 			}
 			else if(!ConfigInfo[playerid][cCronometro])
-				PlayerTextDrawSetString(playerid, TextPayDay[playerid], "PayDay OFF");
+				PlayerTextDrawSetString(playerid, TextPayDay[playerid][6], "");
 		}
 
 		// ESC
@@ -60601,6 +60601,8 @@ public OnPlayerEnterDynamicArea(playerid, areaid)
 		TextDrawShowForPlayer(playerid, textSafeZone[0]);
 		TextDrawShowForPlayer(playerid, textSafeZone[1]);
 		TextDrawShowForPlayer(playerid, textSafeZone[2]);
+		TextDrawShowForPlayer(playerid, textSafeZone[3]);
+		TextDrawShowForPlayer(playerid, textSafeZone[4]);
 		return 1;
     }
     else if(data[0] == STREAMER_ARRAY_EMBOSCADA)
@@ -60771,6 +60773,8 @@ public OnPlayerLeaveDynamicArea(playerid, areaid)
 		TextDrawHideForPlayer(playerid, textSafeZone[0]);
 		TextDrawHideForPlayer(playerid, textSafeZone[1]);
 		TextDrawHideForPlayer(playerid, textSafeZone[2]);
+		TextDrawHideForPlayer(playerid, textSafeZone[3]);
+		TextDrawHideForPlayer(playerid, textSafeZone[4]);
 		return 1;
     }
     else if(data[0] == STREAMER_ARRAY_EMBOSCADA)
@@ -61810,8 +61814,10 @@ public OnPlayerConnect(playerid)
 
 	// Criar textdraws:
 
-	Loop:i(0, 12)
+	for (new i = 0; i < 24; i++)
+	{
 		TextDrawShowForPlayer(playerid, loadTela[i]);
+	}
 
 	loadTelaPlayer[playerid] = CreatePlayerTextDraw(playerid, 317.299987, 282.000000, "0%");
 	PlayerTextDrawLetterSize(playerid, loadTelaPlayer[playerid], 0.241666, 1.100000);
@@ -61930,18 +61936,69 @@ public OnPlayerConnect(playerid)
 	PlayerTextDrawSetShadow(playerid, PorcentoSede[playerid], false);
 	PlayerTextDrawSetSelectable(playerid, PorcentoSede[playerid], false);
 
-	TextPayDay[playerid] = CreatePlayerTextDraw(playerid, 478.000000, 437.000000, "0:0");
-	PlayerTextDrawLetterSize(playerid, TextPayDay[playerid], 0.195832, 0.849996);
-	PlayerTextDrawAlignment(playerid, TextPayDay[playerid], TEXT_DRAW_ALIGN_LEFT);
-	PlayerTextDrawColour(playerid, TextPayDay[playerid], -1);
-	PlayerTextDrawSetShadow(playerid, TextPayDay[playerid], false);
-	PlayerTextDrawBackgroundColour(playerid, TextPayDay[playerid], 255);
-	PlayerTextDrawFont(playerid, TextPayDay[playerid], TEXT_DRAW_FONT_2);
-	PlayerTextDrawSetProportional(playerid, TextPayDay[playerid], true);
-	PlayerTextDrawTextSize(playerid, TextPayDay[playerid], 400.000000, 17.000000);
-	PlayerTextDrawSetOutline(playerid, TextPayDay[playerid], false);
-	PlayerTextDrawBoxColour(playerid, TextPayDay[playerid], 50);
-	PlayerTextDrawUseBox(playerid, TextPayDay[playerid], false);
+	TextPayDay[playerid][0] = CreatePlayerTextDraw(playerid, 540.000, 4.000, "LD_SPAC:white");
+	PlayerTextDrawTextSize(playerid, TextPayDay[playerid][0], 26.000, 9.000);
+	PlayerTextDrawAlignment(playerid, TextPayDay[playerid][0], TEXT_DRAW_ALIGN_LEFT);
+	PlayerTextDrawColour(playerid, TextPayDay[playerid][0], 1687547391);
+	PlayerTextDrawSetShadow(playerid, TextPayDay[playerid][0], 0);
+	PlayerTextDrawSetOutline(playerid, TextPayDay[playerid][0], 0);
+	PlayerTextDrawBackgroundColour(playerid, TextPayDay[playerid][0], 255);
+	PlayerTextDrawFont(playerid, TextPayDay[playerid][0], TEXT_DRAW_FONT_SPRITE_DRAW);
+	PlayerTextDrawSetProportional(playerid, TextPayDay[playerid][0], true);
+
+	TextPayDay[playerid][1] = CreatePlayerTextDraw(playerid, 535.000, 2.000, "LD_BEAT:chit");
+	PlayerTextDrawTextSize(playerid, TextPayDay[playerid][1], 13.000, 14.000);
+	PlayerTextDrawAlignment(playerid, TextPayDay[playerid][1], TEXT_DRAW_ALIGN_LEFT);
+	PlayerTextDrawColour(playerid, TextPayDay[playerid][1], 666224639);
+	PlayerTextDrawSetShadow(playerid, TextPayDay[playerid][1], 0);
+	PlayerTextDrawSetOutline(playerid, TextPayDay[playerid][1], 0);
+	PlayerTextDrawBackgroundColour(playerid, TextPayDay[playerid][1], 255);
+	PlayerTextDrawFont(playerid, TextPayDay[playerid][1], TEXT_DRAW_FONT_SPRITE_DRAW);
+	PlayerTextDrawSetProportional(playerid, TextPayDay[playerid][1], true);
+
+	TextPayDay[playerid][2] = CreatePlayerTextDraw(playerid, 539.000, 6.000, "UP");
+	PlayerTextDrawLetterSize(playerid, TextPayDay[playerid][2], 0.109, 0.600);
+	PlayerTextDrawTextSize(playerid, TextPayDay[playerid][2], 2.000, -2.000);
+	PlayerTextDrawAlignment(playerid, TextPayDay[playerid][2], TEXT_DRAW_ALIGN_LEFT);
+	PlayerTextDrawColour(playerid, TextPayDay[playerid][2], -1);
+	PlayerTextDrawSetShadow(playerid, TextPayDay[playerid][2], 0);
+	PlayerTextDrawSetOutline(playerid, TextPayDay[playerid][2], 0);
+	PlayerTextDrawBackgroundColour(playerid, TextPayDay[playerid][2], 150);
+	PlayerTextDrawFont(playerid, TextPayDay[playerid][2], TEXT_DRAW_FONT_1);
+	PlayerTextDrawSetProportional(playerid, TextPayDay[playerid][2], true);
+
+	TextPayDay[playerid][3] = CreatePlayerTextDraw(playerid, 559.000, 2.000, "LD_BEAT:chit");
+	PlayerTextDrawTextSize(playerid, TextPayDay[playerid][3], 13.000, 13.000);
+	PlayerTextDrawAlignment(playerid, TextPayDay[playerid][3], TEXT_DRAW_ALIGN_LEFT);
+	PlayerTextDrawColour(playerid, TextPayDay[playerid][3], 1687547391);
+	PlayerTextDrawSetShadow(playerid, TextPayDay[playerid][3], 0);
+	PlayerTextDrawSetOutline(playerid, TextPayDay[playerid][3], 0);
+	PlayerTextDrawBackgroundColour(playerid, TextPayDay[playerid][3], 255);
+	PlayerTextDrawFont(playerid, TextPayDay[playerid][3], TEXT_DRAW_FONT_SPRITE_DRAW);
+	PlayerTextDrawSetProportional(playerid, TextPayDay[playerid][3], true);
+
+	TextPayDay[playerid][4] = CreatePlayerTextDraw(playerid, 539.000, 5.000, "PARTICLE:lamp_shad_64");
+	PlayerTextDrawTextSize(playerid, TextPayDay[playerid][4], 31.000, 8.000);
+	PlayerTextDrawAlignment(playerid, TextPayDay[playerid][4], TEXT_DRAW_ALIGN_LEFT);
+	PlayerTextDrawColour(playerid, TextPayDay[playerid][4], -671089608);
+	PlayerTextDrawSetShadow(playerid, TextPayDay[playerid][4], 0);
+	PlayerTextDrawSetOutline(playerid, TextPayDay[playerid][4], 0);
+	PlayerTextDrawBackgroundColour(playerid, TextPayDay[playerid][4], 255);
+	PlayerTextDrawFont(playerid, TextPayDay[playerid][4], TEXT_DRAW_FONT_SPRITE_DRAW);
+	PlayerTextDrawSetProportional(playerid, TextPayDay[playerid][4], true);
+
+	TextPayDay[playerid][5] = CreatePlayerTextDraw(playerid, 548.000, 6.000, "00:49:99");
+	PlayerTextDrawLetterSize(playerid, TextPayDay[playerid][5], 0.119, 0.598);
+	PlayerTextDrawTextSize(playerid, TextPayDay[playerid][5], -11.000, -10.000);
+	PlayerTextDrawAlignment(playerid, TextPayDay[playerid][5], TEXT_DRAW_ALIGN_LEFT);
+	PlayerTextDrawColour(playerid, TextPayDay[playerid][5], -1);
+	PlayerTextDrawSetShadow(playerid, TextPayDay[playerid][5], 0);
+	PlayerTextDrawSetOutline(playerid, TextPayDay[playerid][5], 0);
+	PlayerTextDrawBackgroundColour(playerid, TextPayDay[playerid][5], 150);
+	PlayerTextDrawFont(playerid, TextPayDay[playerid][5], TEXT_DRAW_FONT_1);
+	PlayerTextDrawSetProportional(playerid, TextPayDay[playerid][5], true);
+
+
 
 	TextLoginNome[playerid] = CreatePlayerTextDraw(playerid, 283.000000, 232.000000, "JOGADOR");
 	PlayerTextDrawLetterSize(playerid, TextLoginNome[playerid], 0.204162, 0.899999);
@@ -96777,640 +96834,816 @@ public OnGameModeInit()
 	TextDrawSetProportional(AviaoTextDraw[9], true);
 	TextDrawSetSelectable(AviaoTextDraw[9], false);
 
-
-
 	// rodapé
-	Rodape[0] = TextDrawCreate(320.000000, 435.000000, "_");
-	TextDrawFont(Rodape[0], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(Rodape[0], 0.600000, 1.300003);
-	TextDrawTextSize(Rodape[0], 298.500000, 638.500000);
-	TextDrawSetOutline(Rodape[0], 1);
+	Rodape[0] = TextDrawCreate(-1.000, 433.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[0], 708.000, 15.000);
+	TextDrawAlignment(Rodape[0], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[0], 168430335);
 	TextDrawSetShadow(Rodape[0], 0);
-	TextDrawAlignment(Rodape[0], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(Rodape[0], 255);
+	TextDrawSetOutline(Rodape[0], 0);
 	TextDrawBackgroundColour(Rodape[0], 255);
-	TextDrawBoxColour(Rodape[0], 150);
-	TextDrawUseBox(Rodape[0], true);
+	TextDrawFont(Rodape[0], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[0], true);
-	TextDrawSetSelectable(Rodape[0], false);
 
-	Rodape[1] = TextDrawCreate(7.000000, 436.000000, "L");
-	TextDrawFont(Rodape[1], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(Rodape[1], 0.129163, 0.749997);
-	TextDrawTextSize(Rodape[1], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[1], 0);
+	Rodape[1] = TextDrawCreate(10.000, 436.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[1], 9.000, 10.000);
+	TextDrawAlignment(Rodape[1], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[1], -12254977);
 	TextDrawSetShadow(Rodape[1], 0);
-	TextDrawAlignment(Rodape[1], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[1], -1);
+	TextDrawSetOutline(Rodape[1], 0);
 	TextDrawBackgroundColour(Rodape[1], 255);
-	TextDrawBoxColour(Rodape[1], 50);
-	TextDrawUseBox(Rodape[1], false);
+	TextDrawFont(Rodape[1], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[1], true);
-	TextDrawSetSelectable(Rodape[1], false);
 
-	Rodape[2] = TextDrawCreate(4.000000, 434.000000, "O");
-	TextDrawFont(Rodape[2], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(Rodape[2], 0.262497, 1.399996);
-	TextDrawTextSize(Rodape[2], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[2], 0);
+	Rodape[2] = TextDrawCreate(18.000, 432.000, "\\");
+	TextDrawLetterSize(Rodape[2], 0.309, 1.699);
+	TextDrawTextSize(Rodape[2], -5.000, -4.000);
+	TextDrawAlignment(Rodape[2], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[2], -12254977);
 	TextDrawSetShadow(Rodape[2], 0);
-	TextDrawAlignment(Rodape[2], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[2], -16776961);
-	TextDrawBackgroundColour(Rodape[2], 255);
-	TextDrawBoxColour(Rodape[2], 50);
-	TextDrawUseBox(Rodape[2], false);
+	TextDrawSetOutline(Rodape[2], 0);
+	TextDrawBackgroundColour(Rodape[2], 150);
+	TextDrawFont(Rodape[2], TEXT_DRAW_FONT:2);
 	TextDrawSetProportional(Rodape[2], true);
-	TextDrawSetSelectable(Rodape[2], false);
 
-	Rodape[3] = TextDrawCreate(80.000000, 437.000000, "_");
-	TextDrawFont(Rodape[3], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(Rodape[3], 0.600000, 0.900003);
-	TextDrawTextSize(Rodape[3], 298.500000, 155.000000);
-	TextDrawSetOutline(Rodape[3], 1);
+	Rodape[3] = TextDrawCreate(16.000, 440.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[3], 4.000, 4.000);
+	TextDrawAlignment(Rodape[3], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[3], -12254977);
 	TextDrawSetShadow(Rodape[3], 0);
-	TextDrawAlignment(Rodape[3], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(Rodape[3], 255);
+	TextDrawSetOutline(Rodape[3], 0);
 	TextDrawBackgroundColour(Rodape[3], 255);
-	TextDrawBoxColour(Rodape[3], 50);
-	TextDrawUseBox(Rodape[3], true);
+	TextDrawFont(Rodape[3], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[3], true);
-	TextDrawSetSelectable(Rodape[3], false);
 
-	Rodape[4] = TextDrawCreate(15.000000, 437.000000, "00:00");
-	TextDrawFont(Rodape[4], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(Rodape[4], 0.195832, 0.849996);
-	TextDrawTextSize(Rodape[4], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[4], 0);
+	Rodape[4] = TextDrawCreate(19.000, 443.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[4], 2.000, 3.000);
+	TextDrawAlignment(Rodape[4], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[4], -12254977);
 	TextDrawSetShadow(Rodape[4], 0);
-	TextDrawAlignment(Rodape[4], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[4], -1);
+	TextDrawSetOutline(Rodape[4], 0);
 	TextDrawBackgroundColour(Rodape[4], 255);
-	TextDrawBoxColour(Rodape[4], 50);
-	TextDrawUseBox(Rodape[4], false);
+	TextDrawFont(Rodape[4], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[4], true);
-	TextDrawSetSelectable(Rodape[4], false);	
 
-	Rodape[5] = TextDrawCreate(62.000000, 437.000000, "00/00");
-	TextDrawFont(Rodape[5], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(Rodape[5], 0.195832, 0.849996);
-	TextDrawTextSize(Rodape[5], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[5], 0);
+	Rodape[5] = TextDrawCreate(6.000, 434.000, "\\");
+	TextDrawLetterSize(Rodape[5], 0.368, 1.199);
+	TextDrawTextSize(Rodape[5], -21.000, -2.000);
+	TextDrawAlignment(Rodape[5], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[5], -12254977);
 	TextDrawSetShadow(Rodape[5], 0);
-	TextDrawAlignment(Rodape[5], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[5], -1);
-	TextDrawBackgroundColour(Rodape[5], 255);
-	TextDrawBoxColour(Rodape[5], 50);
-	TextDrawUseBox(Rodape[5], false);
+	TextDrawSetOutline(Rodape[5], 0);
+	TextDrawBackgroundColour(Rodape[5], 150);
+	TextDrawFont(Rodape[5], TEXT_DRAW_FONT:1);
 	TextDrawSetProportional(Rodape[5], true);
-	TextDrawSetSelectable(Rodape[5], false);
 
-	Rodape[6] = TextDrawCreate(118.000000, 437.000000, "SEGUNDA");
-	TextDrawFont(Rodape[6], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(Rodape[6], 0.195832, 0.849996);
-	TextDrawTextSize(Rodape[6], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[6], 0);
+	Rodape[6] = TextDrawCreate(7.000, 436.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[6], 5.000, 2.000);
+	TextDrawAlignment(Rodape[6], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[6], -12254977);
 	TextDrawSetShadow(Rodape[6], 0);
-	TextDrawAlignment(Rodape[6], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[6], -1);
+	TextDrawSetOutline(Rodape[6], 0);
 	TextDrawBackgroundColour(Rodape[6], 255);
-	TextDrawBoxColour(Rodape[6], 50);
-	TextDrawUseBox(Rodape[6], false);
+	TextDrawFont(Rodape[6], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[6], true);
-	TextDrawSetSelectable(Rodape[6], false);
 
-	Rodape[7] = TextDrawCreate(160.000000, 434.000000, "I");
-	TextDrawFont(Rodape[7], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(Rodape[7], 0.262497, 1.399996);
-	TextDrawTextSize(Rodape[7], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[7], 0);
+	Rodape[7] = TextDrawCreate(8.000, 438.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[7], 5.000, 3.000);
+	TextDrawAlignment(Rodape[7], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[7], -12254977);
 	TextDrawSetShadow(Rodape[7], 0);
-	TextDrawAlignment(Rodape[7], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[7], 1296911871);
+	TextDrawSetOutline(Rodape[7], 0);
 	TextDrawBackgroundColour(Rodape[7], 255);
-	TextDrawBoxColour(Rodape[7], 50);
-	TextDrawUseBox(Rodape[7], false);
+	TextDrawFont(Rodape[7], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[7], true);
-	TextDrawSetSelectable(Rodape[7], false);
 
-	Rodape[8] = TextDrawCreate(231.000000, 437.000000, "_");
-	TextDrawFont(Rodape[8], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(Rodape[8], 0.600000, 0.900003);
-	TextDrawTextSize(Rodape[8], 298.500000, 131.500000);
-	TextDrawSetOutline(Rodape[8], 1);
+	Rodape[8] = TextDrawCreate(13.000, 436.000, "L");
+	TextDrawLetterSize(Rodape[8], 0.189, 0.898);
+	TextDrawAlignment(Rodape[8], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[8], -1);
 	TextDrawSetShadow(Rodape[8], 0);
-	TextDrawAlignment(Rodape[8], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(Rodape[8], 255);
-	TextDrawBackgroundColour(Rodape[8], 255);
-	TextDrawBoxColour(Rodape[8], 50);
-	TextDrawUseBox(Rodape[8], true);
+	TextDrawSetOutline(Rodape[8], 0);
+	TextDrawBackgroundColour(Rodape[8], 150);
+	TextDrawFont(Rodape[8], TEXT_DRAW_FONT:2);
 	TextDrawSetProportional(Rodape[8], true);
-	TextDrawSetSelectable(Rodape[8], false);
 
-	Rodape[9] = TextDrawCreate(164.000000, 435.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[9], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[9], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[9], 11.000000, 12.500000);
-	TextDrawSetOutline(Rodape[9], 1);
+	Rodape[9] = TextDrawCreate(141.000, 436.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[9], 50.000, 10.000);
+	TextDrawAlignment(Rodape[9], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[9], -12254977);
 	TextDrawSetShadow(Rodape[9], 0);
-	TextDrawAlignment(Rodape[9], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[9], -1962934017);
+	TextDrawSetOutline(Rodape[9], 0);
 	TextDrawBackgroundColour(Rodape[9], 255);
-	TextDrawBoxColour(Rodape[9], 50);
-	TextDrawUseBox(Rodape[9], true);
+	TextDrawFont(Rodape[9], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[9], true);
-	TextDrawSetSelectable(Rodape[9], false);
 
-	Rodape[10] = TextDrawCreate(167.000000, 437.000000, "$");
-	TextDrawFont(Rodape[10], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(Rodape[10], 0.229166, 0.799996);
-	TextDrawTextSize(Rodape[10], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[10], 0);
+	Rodape[10] = TextDrawCreate(138.000, 434.000, "\\");
+	TextDrawLetterSize(Rodape[10], 0.319, 1.199);
+	TextDrawTextSize(Rodape[10], 3.000, -4.000);
+	TextDrawAlignment(Rodape[10], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[10], -12254977);
 	TextDrawSetShadow(Rodape[10], 0);
-	TextDrawAlignment(Rodape[10], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[10], -1061109505);
-	TextDrawBackgroundColour(Rodape[10], 255);
-	TextDrawBoxColour(Rodape[10], 50);
-	TextDrawUseBox(Rodape[10], false);
+	TextDrawSetOutline(Rodape[10], 0);
+	TextDrawBackgroundColour(Rodape[10], 150);
+	TextDrawFont(Rodape[10], TEXT_DRAW_FONT:1);
 	TextDrawSetProportional(Rodape[10], true);
-	TextDrawSetSelectable(Rodape[10], false);
 
-	Rodape[11] = TextDrawCreate(176.000000, 437.000000, "Oculto");
-	TextDrawFont(Rodape[11], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(Rodape[11], 0.195832, 0.849996);
-	TextDrawTextSize(Rodape[11], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[11], 0);
+	Rodape[11] = TextDrawCreate(140.000, 438.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[11], 4.000, 4.000);
+	TextDrawAlignment(Rodape[11], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[11], -12254977);
 	TextDrawSetShadow(Rodape[11], 0);
-	TextDrawAlignment(Rodape[11], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[11], -16776961);
+	TextDrawSetOutline(Rodape[11], 0);
 	TextDrawBackgroundColour(Rodape[11], 255);
-	TextDrawBoxColour(Rodape[11], 50);
-	TextDrawUseBox(Rodape[11], false);
+	TextDrawFont(Rodape[11], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[11], true);
-	TextDrawSetSelectable(Rodape[11], false);
 
-	Rodape[12] = TextDrawCreate(228.000000, 435.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[12], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[12], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[12], 11.000000, 12.500000);
-	TextDrawSetOutline(Rodape[12], 1);
+	Rodape[12] = TextDrawCreate(139.000, 436.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[12], 2.000, 3.000);
+	TextDrawAlignment(Rodape[12], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[12], -12254977);
 	TextDrawSetShadow(Rodape[12], 0);
-	TextDrawAlignment(Rodape[12], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[12], -764862721);
+	TextDrawSetOutline(Rodape[12], 0);
 	TextDrawBackgroundColour(Rodape[12], 255);
-	TextDrawBoxColour(Rodape[12], 50);
-	TextDrawUseBox(Rodape[12], true);
+	TextDrawFont(Rodape[12], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[12], true);
-	TextDrawSetSelectable(Rodape[12], false);
 
-	Rodape[13] = TextDrawCreate(231.000000, 437.000000, "G");
-	TextDrawFont(Rodape[13], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(Rodape[13], 0.191666, 0.799996);
-	TextDrawTextSize(Rodape[13], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[13], 0);
+	Rodape[13] = TextDrawCreate(190.000, 434.000, "\\");
+	TextDrawLetterSize(Rodape[13], 0.280, 1.199);
+	TextDrawTextSize(Rodape[13], 3.000, -4.000);
+	TextDrawAlignment(Rodape[13], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[13], -12254977);
 	TextDrawSetShadow(Rodape[13], 0);
-	TextDrawAlignment(Rodape[13], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[13], -1);
-	TextDrawBackgroundColour(Rodape[13], 255);
-	TextDrawBoxColour(Rodape[13], 50);
-	TextDrawUseBox(Rodape[13], false);
+	TextDrawSetOutline(Rodape[13], 0);
+	TextDrawBackgroundColour(Rodape[13], 150);
+	TextDrawFont(Rodape[13], TEXT_DRAW_FONT:1);
 	TextDrawSetProportional(Rodape[13], true);
-	TextDrawSetSelectable(Rodape[13], false);
 
-	Rodape[14] = TextDrawCreate(301.000000, 437.000000, "R$");
-	TextDrawFont(Rodape[14], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(Rodape[14], 0.195832, 0.849996);
-	TextDrawTextSize(Rodape[14], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[14], 0);
+	Rodape[14] = TextDrawCreate(189.000, 440.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[14], 3.000, 5.000);
+	TextDrawAlignment(Rodape[14], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[14], -12254977);
 	TextDrawSetShadow(Rodape[14], 0);
-	TextDrawAlignment(Rodape[14], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[14], -1962934017);
+	TextDrawSetOutline(Rodape[14], 0);
 	TextDrawBackgroundColour(Rodape[14], 255);
-	TextDrawBoxColour(Rodape[14], 50);
-	TextDrawUseBox(Rodape[14], false);
+	TextDrawFont(Rodape[14], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[14], true);
-	TextDrawSetSelectable(Rodape[14], false);
 
-	Rodape[15] = TextDrawCreate(440.000000, 437.000000, "PAYDAY:");
-	TextDrawFont(Rodape[15], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(Rodape[15], 0.195832, 0.849996);
-	TextDrawTextSize(Rodape[15], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[15], 0);
+	Rodape[15] = TextDrawCreate(190.000, 444.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[15], 3.000, 2.000);
+	TextDrawAlignment(Rodape[15], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[15], -12254977);
 	TextDrawSetShadow(Rodape[15], 0);
-	TextDrawAlignment(Rodape[15], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[15], -1);
+	TextDrawSetOutline(Rodape[15], 0);
 	TextDrawBackgroundColour(Rodape[15], 255);
-	TextDrawBoxColour(Rodape[15], 50);
-	TextDrawUseBox(Rodape[15], false);
+	TextDrawFont(Rodape[15], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[15], true);
-	TextDrawSetSelectable(Rodape[15], false);
 
-	Rodape[16] = TextDrawCreate(507.000000, 434.000000, "I");
-	TextDrawFont(Rodape[16], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(Rodape[16], 0.262497, 1.399996);
-	TextDrawTextSize(Rodape[16], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[16], 0);
+	Rodape[16] = TextDrawCreate(150.000, 437.000, "MICHIGAN");
+	TextDrawLetterSize(Rodape[16], 0.159, 0.699);
+	TextDrawTextSize(Rodape[16], -42.000, 66.000);
+	TextDrawAlignment(Rodape[16], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[16], -1);
 	TextDrawSetShadow(Rodape[16], 0);
-	TextDrawAlignment(Rodape[16], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[16], 1296911871);
-	TextDrawBackgroundColour(Rodape[16], 255);
-	TextDrawBoxColour(Rodape[16], 50);
-	TextDrawUseBox(Rodape[16], false);
+	TextDrawSetOutline(Rodape[16], 0);
+	TextDrawBackgroundColour(Rodape[16], 150);
+	TextDrawFont(Rodape[16], TEXT_DRAW_FONT:2);
 	TextDrawSetProportional(Rodape[16], true);
-	TextDrawSetSelectable(Rodape[16], false);
 
-	Rodape[17] = TextDrawCreate(513.000000, 437.000000, "discord.gg/michiganrpg");
-	TextDrawFont(Rodape[17], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(Rodape[17], 0.158333, 0.799996);
-	TextDrawTextSize(Rodape[17], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[17], 0);
+	Rodape[17] = TextDrawCreate(505.000, 446.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[17], 10.000, -11.000);
+	TextDrawAlignment(Rodape[17], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[17], -12254977);
 	TextDrawSetShadow(Rodape[17], 0);
-	TextDrawAlignment(Rodape[17], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[17], -421070081);
+	TextDrawSetOutline(Rodape[17], 0);
 	TextDrawBackgroundColour(Rodape[17], 255);
-	TextDrawBoxColour(Rodape[17], 50);
-	TextDrawUseBox(Rodape[17], false);
+	TextDrawFont(Rodape[17], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[17], true);
-	TextDrawSetSelectable(Rodape[17], false);
 
-	Rodape[18] = TextDrawCreate(601.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[18], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[18], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[18], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[18], 1);
+	Rodape[18] = TextDrawCreate(513.000, 433.000, "\\");
+	TextDrawLetterSize(Rodape[18], 0.409, 1.299);
+	TextDrawTextSize(Rodape[18], 3.000, -4.000);
+	TextDrawAlignment(Rodape[18], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[18], -12254977);
 	TextDrawSetShadow(Rodape[18], 0);
-	TextDrawAlignment(Rodape[18], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[18], -1962934017);
-	TextDrawBackgroundColour(Rodape[18], 255);
-	TextDrawBoxColour(Rodape[18], 50);
-	TextDrawUseBox(Rodape[18], false);
+	TextDrawSetOutline(Rodape[18], 0);
+	TextDrawBackgroundColour(Rodape[18], 150);
+	TextDrawFont(Rodape[18], TEXT_DRAW_FONT:1);
 	TextDrawSetProportional(Rodape[18], true);
-	TextDrawSetSelectable(Rodape[18], false);
 
-	Rodape[19] = TextDrawCreate(603.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[19], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[19], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[19], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[19], 1);
+	Rodape[19] = TextDrawCreate(515.000, 441.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[19], 2.000, 5.000);
+	TextDrawAlignment(Rodape[19], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[19], -12254977);
 	TextDrawSetShadow(Rodape[19], 0);
-	TextDrawAlignment(Rodape[19], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[19], -1962934017);
+	TextDrawSetOutline(Rodape[19], 0);
 	TextDrawBackgroundColour(Rodape[19], 255);
-	TextDrawBoxColour(Rodape[19], 50);
-	TextDrawUseBox(Rodape[19], true);
+	TextDrawFont(Rodape[19], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[19], true);
-	TextDrawSetSelectable(Rodape[19], false);
 
-	Rodape[20] = TextDrawCreate(606.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[20], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[20], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[20], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[20], 1);
+	Rodape[20] = TextDrawCreate(516.000, 444.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[20], 2.000, 2.000);
+	TextDrawAlignment(Rodape[20], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[20], -12254977);
 	TextDrawSetShadow(Rodape[20], 0);
-	TextDrawAlignment(Rodape[20], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[20], -1962934017);
+	TextDrawSetOutline(Rodape[20], 0);
 	TextDrawBackgroundColour(Rodape[20], 255);
-	TextDrawBoxColour(Rodape[20], 50);
-	TextDrawUseBox(Rodape[20], true);
+	TextDrawFont(Rodape[20], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[20], true);
-	TextDrawSetSelectable(Rodape[20], false);
 
-	Rodape[21] = TextDrawCreate(609.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[21], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[21], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[21], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[21], 1);
+	Rodape[21] = TextDrawCreate(500.000, 433.000, "\\");
+	TextDrawLetterSize(Rodape[21], 0.378, 1.299);
+	TextDrawTextSize(Rodape[21], 3.000, -11.000);
+	TextDrawAlignment(Rodape[21], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[21], -12254977);
 	TextDrawSetShadow(Rodape[21], 0);
-	TextDrawAlignment(Rodape[21], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[21], -1962934017);
-	TextDrawBackgroundColour(Rodape[21], 255);
-	TextDrawBoxColour(Rodape[21], 50);
-	TextDrawUseBox(Rodape[21], true);
+	TextDrawSetOutline(Rodape[21], 0);
+	TextDrawBackgroundColour(Rodape[21], 150);
+	TextDrawFont(Rodape[21], TEXT_DRAW_FONT:1);
 	TextDrawSetProportional(Rodape[21], true);
-	TextDrawSetSelectable(Rodape[21], false);
 
-	Rodape[22] = TextDrawCreate(612.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[22], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[22], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[22], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[22], 1);
+	Rodape[22] = TextDrawCreate(504.000, 435.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[22], 4.000, 9.000);
+	TextDrawAlignment(Rodape[22], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[22], -12254977);
 	TextDrawSetShadow(Rodape[22], 0);
-	TextDrawAlignment(Rodape[22], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[22], -1962934017);
+	TextDrawSetOutline(Rodape[22], 0);
 	TextDrawBackgroundColour(Rodape[22], 255);
-	TextDrawBoxColour(Rodape[22], 50);
-	TextDrawUseBox(Rodape[22], true);
+	TextDrawFont(Rodape[22], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[22], true);
-	TextDrawSetSelectable(Rodape[22], false);
 
-	Rodape[23] = TextDrawCreate(615.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[23], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[23], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[23], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[23], 1);
+	Rodape[23] = TextDrawCreate(501.000, 435.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[23], 6.000, 3.000);
+	TextDrawAlignment(Rodape[23], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[23], -12254977);
 	TextDrawSetShadow(Rodape[23], 0);
-	TextDrawAlignment(Rodape[23], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[23], -1962934017);
+	TextDrawSetOutline(Rodape[23], 0);
 	TextDrawBackgroundColour(Rodape[23], 255);
-	TextDrawBoxColour(Rodape[23], 50);
-	TextDrawUseBox(Rodape[23], true);
+	TextDrawFont(Rodape[23], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[23], true);
-	TextDrawSetSelectable(Rodape[23], false);
 
-	Rodape[24] = TextDrawCreate(618.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[24], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[24], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[24], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[24], 1);
+	Rodape[24] = TextDrawCreate(502.000, 435.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[24], 12.000, 6.000);
+	TextDrawAlignment(Rodape[24], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[24], -12254977);
 	TextDrawSetShadow(Rodape[24], 0);
-	TextDrawAlignment(Rodape[24], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[24], -1962934017);
+	TextDrawSetOutline(Rodape[24], 0);
 	TextDrawBackgroundColour(Rodape[24], 255);
-	TextDrawBoxColour(Rodape[24], 50);
-	TextDrawUseBox(Rodape[24], true);
+	TextDrawFont(Rodape[24], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[24], true);
-	TextDrawSetSelectable(Rodape[24], false);
 
-	Rodape[25] = TextDrawCreate(621.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[25], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[25], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[25], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[25], 1);
+	Rodape[25] = TextDrawCreate(504.000, 441.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[25], 3.000, 5.000);
+	TextDrawAlignment(Rodape[25], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[25], -12254977);
 	TextDrawSetShadow(Rodape[25], 0);
-	TextDrawAlignment(Rodape[25], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[25], -1962934017);
+	TextDrawSetOutline(Rodape[25], 0);
 	TextDrawBackgroundColour(Rodape[25], 255);
-	TextDrawBoxColour(Rodape[25], 50);
-	TextDrawUseBox(Rodape[25], true);
+	TextDrawFont(Rodape[25], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[25], true);
-	TextDrawSetSelectable(Rodape[25], false);
 
-	Rodape[26] = TextDrawCreate(624.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[26], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[26], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[26], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[26], 1);
+	Rodape[26] = TextDrawCreate(503.000, 439.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[26], 3.000, 5.000);
+	TextDrawAlignment(Rodape[26], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[26], -12254977);
 	TextDrawSetShadow(Rodape[26], 0);
-	TextDrawAlignment(Rodape[26], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[26], -1962934017);
+	TextDrawSetOutline(Rodape[26], 0);
 	TextDrawBackgroundColour(Rodape[26], 255);
-	TextDrawBoxColour(Rodape[26], 50);
-	TextDrawUseBox(Rodape[26], true);
+	TextDrawFont(Rodape[26], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[26], true);
-	TextDrawSetSelectable(Rodape[26], false);
 
-	Rodape[27] = TextDrawCreate(627.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[27], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[27], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[27], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[27], 1);
+	Rodape[27] = TextDrawCreate(508.000, 436.000, "$");
+	TextDrawLetterSize(Rodape[27], 0.159, 0.799);
+	TextDrawAlignment(Rodape[27], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[27], -1);
 	TextDrawSetShadow(Rodape[27], 0);
-	TextDrawAlignment(Rodape[27], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[27], -1962934017);
-	TextDrawBackgroundColour(Rodape[27], 255);
-	TextDrawBoxColour(Rodape[27], 50);
-	TextDrawUseBox(Rodape[27], true);
+	TextDrawSetOutline(Rodape[27], 0);
+	TextDrawBackgroundColour(Rodape[27], 150);
+	TextDrawFont(Rodape[27], TEXT_DRAW_FONT:1);
 	TextDrawSetProportional(Rodape[27], true);
-	TextDrawSetSelectable(Rodape[27], false);
 
-	Rodape[28] = TextDrawCreate(630.000000, 429.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[28], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[28], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[28], 19.000000, 24.000000);
-	TextDrawSetOutline(Rodape[28], 1);
+	Rodape[28] = TextDrawCreate(521.000, 437.000, "0");
+	TextDrawLetterSize(Rodape[28], 0.108, 0.799);
+	TextDrawAlignment(Rodape[28], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[28], -1);
 	TextDrawSetShadow(Rodape[28], 0);
-	TextDrawAlignment(Rodape[28], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[28], -1962934017);
-	TextDrawBackgroundColour(Rodape[28], 255);
-	TextDrawBoxColour(Rodape[28], 50);
-	TextDrawUseBox(Rodape[28], true);
+	TextDrawSetOutline(Rodape[28], 0);
+	TextDrawBackgroundColour(Rodape[28], 150);
+	TextDrawFont(Rodape[28], TEXT_DRAW_FONT:1);
 	TextDrawSetProportional(Rodape[28], true);
-	TextDrawSetSelectable(Rodape[28], false);
 
-	Rodape[29] = TextDrawCreate(622.000000, 435.000000, "Michigan");
-	TextDrawFont(Rodape[29], TEXT_DRAW_FONT_0);
-	TextDrawLetterSize(Rodape[29], 0.299997, 1.049998);
-	TextDrawTextSize(Rodape[29], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[29], 0);
+	Rodape[29] = TextDrawCreate(546.000, 446.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[29], 10.000, -11.000);
+	TextDrawAlignment(Rodape[29], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[29], -12254977);
 	TextDrawSetShadow(Rodape[29], 0);
-	TextDrawAlignment(Rodape[29], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(Rodape[29], -1);
+	TextDrawSetOutline(Rodape[29], 0);
 	TextDrawBackgroundColour(Rodape[29], 255);
-	TextDrawBoxColour(Rodape[29], 50);
-	TextDrawUseBox(Rodape[29], false);
+	TextDrawFont(Rodape[29], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[29], true);
-	TextDrawSetSelectable(Rodape[29], false);
 
-	Rodape[30] = TextDrawCreate(428.000000, 435.000000, "ld_beat:chit");
-	TextDrawFont(Rodape[30], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(Rodape[30], 0.600000, 2.000000);
-	TextDrawTextSize(Rodape[30], 11.000000, 12.500000);
-	TextDrawSetOutline(Rodape[30], 1);
+	Rodape[30] = TextDrawCreate(555.000, 431.000, "\\");
+	TextDrawLetterSize(Rodape[30], 0.458, 1.799);
+	TextDrawTextSize(Rodape[30], 26.000, -7.000);
+	TextDrawAlignment(Rodape[30], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[30], -12254977);
 	TextDrawSetShadow(Rodape[30], 0);
-	TextDrawAlignment(Rodape[30], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[30], 255);
-	TextDrawBackgroundColour(Rodape[30], 255);
-	TextDrawBoxColour(Rodape[30], 50);
-	TextDrawUseBox(Rodape[30], true);
+	TextDrawSetOutline(Rodape[30], 0);
+	TextDrawBackgroundColour(Rodape[30], 150);
+	TextDrawFont(Rodape[30], TEXT_DRAW_FONT:2);
 	TextDrawSetProportional(Rodape[30], true);
-	TextDrawSetSelectable(Rodape[30], false);
 
-	Rodape[31] = TextDrawCreate(432.000000, 437.000000, "P");
-	TextDrawFont(Rodape[31], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(Rodape[31], 0.191666, 0.799996);
-	TextDrawTextSize(Rodape[31], 400.000000, 17.000000);
-	TextDrawSetOutline(Rodape[31], 0);
+	Rodape[31] = TextDrawCreate(555.000, 446.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[31], 2.000, -11.000);
+	TextDrawAlignment(Rodape[31], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[31], -12254977);
 	TextDrawSetShadow(Rodape[31], 0);
-	TextDrawAlignment(Rodape[31], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(Rodape[31], -1);
+	TextDrawSetOutline(Rodape[31], 0);
 	TextDrawBackgroundColour(Rodape[31], 255);
-	TextDrawBoxColour(Rodape[31], 50);
-	TextDrawUseBox(Rodape[31], false);
+	TextDrawFont(Rodape[31], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(Rodape[31], true);
-	TextDrawSetSelectable(Rodape[31], false);
+
+	Rodape[32] = TextDrawCreate(558.000, 446.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[32], -1.000, -8.000);
+	TextDrawAlignment(Rodape[32], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[32], -12254977);
+	TextDrawSetShadow(Rodape[32], 0);
+	TextDrawSetOutline(Rodape[32], 0);
+	TextDrawBackgroundColour(Rodape[32], 255);
+	TextDrawFont(Rodape[32], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[32], true);
+
+	Rodape[33] = TextDrawCreate(558.000, 439.000, "LD_BEAT:chit");
+	TextDrawTextSize(Rodape[33], -4.000, -5.000);
+	TextDrawAlignment(Rodape[33], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[33], -12254977);
+	TextDrawSetShadow(Rodape[33], 0);
+	TextDrawSetOutline(Rodape[33], 0);
+	TextDrawBackgroundColour(Rodape[33], 255);
+	TextDrawFont(Rodape[33], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[33], true);
+
+	Rodape[34] = TextDrawCreate(543.000, 433.000, "\\");
+	TextDrawLetterSize(Rodape[34], 0.299, 1.299);
+	TextDrawTextSize(Rodape[34], 26.000, -7.000);
+	TextDrawAlignment(Rodape[34], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[34], -12254977);
+	TextDrawSetShadow(Rodape[34], 0);
+	TextDrawSetOutline(Rodape[34], 0);
+	TextDrawBackgroundColour(Rodape[34], 150);
+	TextDrawFont(Rodape[34], TEXT_DRAW_FONT:1);
+	TextDrawSetProportional(Rodape[34], true);
+
+	Rodape[35] = TextDrawCreate(546.000, 439.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[35], -2.000, -4.000);
+	TextDrawAlignment(Rodape[35], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[35], -12254977);
+	TextDrawSetShadow(Rodape[35], 0);
+	TextDrawSetOutline(Rodape[35], 0);
+	TextDrawBackgroundColour(Rodape[35], 255);
+	TextDrawFont(Rodape[35], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[35], true);
+
+	Rodape[36] = TextDrawCreate(556.000, 443.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[36], 3.000, -4.000);
+	TextDrawAlignment(Rodape[36], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[36], -12254977);
+	TextDrawSetShadow(Rodape[36], 0);
+	TextDrawSetOutline(Rodape[36], 0);
+	TextDrawBackgroundColour(Rodape[36], 255);
+	TextDrawFont(Rodape[36], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[36], true);
+
+	Rodape[37] = TextDrawCreate(556.000, 442.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[37], 4.000, 4.000);
+	TextDrawAlignment(Rodape[37], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[37], -12254977);
+	TextDrawSetShadow(Rodape[37], 0);
+	TextDrawSetOutline(Rodape[37], 0);
+	TextDrawBackgroundColour(Rodape[37], 255);
+	TextDrawFont(Rodape[37], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[37], true);
+
+	Rodape[38] = TextDrawCreate(564.000, 437.000, "0");
+	TextDrawLetterSize(Rodape[38], 0.108, 0.799);
+	TextDrawAlignment(Rodape[38], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[38], -1);
+	TextDrawSetShadow(Rodape[38], 0);
+	TextDrawSetOutline(Rodape[38], 0);
+	TextDrawBackgroundColour(Rodape[38], 150);
+	TextDrawFont(Rodape[38], TEXT_DRAW_FONT:1);
+	TextDrawSetProportional(Rodape[38], true);
+
+	Rodape[39] = TextDrawCreate(548.000, 437.000, "MV");
+	TextDrawLetterSize(Rodape[39], 0.140, 0.699);
+	TextDrawAlignment(Rodape[39], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[39], -1);
+	TextDrawSetShadow(Rodape[39], 0);
+	TextDrawSetOutline(Rodape[39], 0);
+	TextDrawBackgroundColour(Rodape[39], 150);
+	TextDrawFont(Rodape[39], TEXT_DRAW_FONT:1);
+	TextDrawSetProportional(Rodape[39], true);
+
+	Rodape[40] = TextDrawCreate(24.000, 437.000, "05/08/2025");
+	TextDrawLetterSize(Rodape[40], 0.128, 0.699);
+	TextDrawAlignment(Rodape[40], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[40], -1);
+	TextDrawSetShadow(Rodape[40], 0);
+	TextDrawSetOutline(Rodape[40], 0);
+	TextDrawBackgroundColour(Rodape[40], 150);
+	TextDrawFont(Rodape[40], TEXT_DRAW_FONT:1);
+	TextDrawSetProportional(Rodape[40], true);
+
+	Rodape[41] = TextDrawCreate(-30.000, 431.000, "PARTICLE:lamp_shad_64");
+	TextDrawTextSize(Rodape[41], 742.000, 40.000);
+	TextDrawAlignment(Rodape[41], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[41], -1306385913);
+	TextDrawSetShadow(Rodape[41], 0);
+	TextDrawSetOutline(Rodape[41], 0);
+	TextDrawBackgroundColour(Rodape[41], 255);
+	TextDrawFont(Rodape[41], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[41], true);
+
+	Rodape[42] = TextDrawCreate(16.000, 437.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[42], 4.000, 4.000);
+	TextDrawAlignment(Rodape[42], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[42], -12254977);
+	TextDrawSetShadow(Rodape[42], 0);
+	TextDrawSetOutline(Rodape[42], 0);
+	TextDrawBackgroundColour(Rodape[42], 255);
+	TextDrawFont(Rodape[42], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[42], true);
+
+	Rodape[43] = TextDrawCreate(17.000, 440.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[43], 4.000, 4.000);
+	TextDrawAlignment(Rodape[43], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[43], -12254977);
+	TextDrawSetShadow(Rodape[43], 0);
+	TextDrawSetOutline(Rodape[43], 0);
+	TextDrawBackgroundColour(Rodape[43], 255);
+	TextDrawFont(Rodape[43], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[43], true);
+
+	Rodape[44] = TextDrawCreate(21.000, 443.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[44], 1.000, 3.000);
+	TextDrawAlignment(Rodape[44], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[44], -12254977);
+	TextDrawSetShadow(Rodape[44], 0);
+	TextDrawSetOutline(Rodape[44], 0);
+	TextDrawBackgroundColour(Rodape[44], 255);
+	TextDrawFont(Rodape[44], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[44], true);
+
+	Rodape[45] = TextDrawCreate(561.000, 446.000, "LD_SPAC:white");
+	TextDrawTextSize(Rodape[45], -1.000, -2.000);
+	TextDrawAlignment(Rodape[45], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[45], -12254977);
+	TextDrawSetShadow(Rodape[45], 0);
+	TextDrawSetOutline(Rodape[45], 0);
+	TextDrawBackgroundColour(Rodape[45], 255);
+	TextDrawFont(Rodape[45], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[45], true);
+
+	Rodape[46] = TextDrawCreate(562.000, 446.000, "LD_BEAT:chit");
+	TextDrawTextSize(Rodape[46], -2.000, -2.000);
+	TextDrawAlignment(Rodape[46], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(Rodape[46], -12254977);
+	TextDrawSetShadow(Rodape[46], 0);
+	TextDrawSetOutline(Rodape[46], 0);
+	TextDrawBackgroundColour(Rodape[46], 255);
+	TextDrawFont(Rodape[46], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(Rodape[46], true);
 
 	// Tela de Carregamento
-	loadTela[0] = TextDrawCreate(320.000000, 1.000000, "_");
-	TextDrawFont(loadTela[0], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[0], 0.762498, 49.550006);
-	TextDrawTextSize(loadTela[0], 298.500000, 637.500000);
-	TextDrawSetOutline(loadTela[0], 1);
-	TextDrawSetShadow(loadTela[0], 0);
-	TextDrawAlignment(loadTela[0], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[0], -1);
-	TextDrawBackgroundColour(loadTela[0], 255);
-	TextDrawBoxColour(loadTela[0], -1962934232);
-	TextDrawUseBox(loadTela[0], true);
+	loadTela[0] = TextDrawCreate(508.000000, 34.000000, "_");
+	TextDrawFont(loadTela[0], TEXT_DRAW_FONT_2);
+	TextDrawLetterSize(loadTela[0], 0.258332, -0.250000);
+	TextDrawAlignment(loadTela[0], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[0], 0x4D4D4DFF);
 	TextDrawSetProportional(loadTela[0], true);
+	TextDrawUseBox(loadTela[0], true);
+	TextDrawBoxColour(loadTela[0], 0x53473B2A);
+	TextDrawTextSize(loadTela[0], 597.500000, 12.500000);
+	TextDrawSetShadow(loadTela[0], 0);
+	TextDrawSetOutline(loadTela[0], 1);
+	TextDrawBackgroundColour(loadTela[0], 0x000000FF);
 	TextDrawSetSelectable(loadTela[0], false);
 
-	loadTela[1] = TextDrawCreate(320.000000, 1.000000, "_");
+	loadTela[1] = TextDrawCreate(584.500000, 23.000000, "l_l");
 	TextDrawFont(loadTela[1], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[1], 0.762498, 49.550006);
-	TextDrawTextSize(loadTela[1], 298.500000, 637.500000);
-	TextDrawSetOutline(loadTela[1], 1);
-	TextDrawSetShadow(loadTela[1], 0);
+	TextDrawLetterSize(loadTela[1], 0.120833, 0.649999);
 	TextDrawAlignment(loadTela[1], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[1], -1);
-	TextDrawBackgroundColour(loadTela[1], 255);
-	TextDrawBoxColour(loadTela[1], 100);
-	TextDrawUseBox(loadTela[1], true);
+	TextDrawColour(loadTela[1], 0xFFFFFFA1);
 	TextDrawSetProportional(loadTela[1], true);
+	TextDrawTextSize(loadTela[1], 400.000000, 17.000000);
+	TextDrawSetShadow(loadTela[1], 0);
+	TextDrawSetOutline(loadTela[1], 0);
+	TextDrawBackgroundColour(loadTela[1], 0x000000FF);
 	TextDrawSetSelectable(loadTela[1], false);
 
-	loadTela[2] = TextDrawCreate(320.000000, 1.000000, "_");
+	loadTela[2] = TextDrawCreate(324.000000, 215.000000, "RPG/RP");
 	TextDrawFont(loadTela[2], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[2], 0.762498, 49.550006);
-	TextDrawTextSize(loadTela[2], 298.500000, 637.500000);
-	TextDrawSetOutline(loadTela[2], 1);
-	TextDrawSetShadow(loadTela[2], 0);
+	TextDrawLetterSize(loadTela[2], 0.100000, 0.649999);
 	TextDrawAlignment(loadTela[2], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[2], -1);
-	TextDrawBackgroundColour(loadTela[2], 255);
-	TextDrawBoxColour(loadTela[2], 50);
-	TextDrawUseBox(loadTela[2], true);
+	TextDrawColour(loadTela[2], 0xFFFFFFFF);
 	TextDrawSetProportional(loadTela[2], true);
+	TextDrawTextSize(loadTela[2], 400.000000, 17.000000);
+	TextDrawSetShadow(loadTela[2], 0);
+	TextDrawSetOutline(loadTela[2], 4);
+	TextDrawBackgroundColour(loadTela[2], 0x00000000);
 	TextDrawSetSelectable(loadTela[2], false);
 
-	loadTela[3] = TextDrawCreate(321.000000, 188.000000, "Michigan");
-	TextDrawFont(loadTela[3], TEXT_DRAW_FONT_3);
-	TextDrawLetterSize(loadTela[3], 0.816666, 2.949995);
-	TextDrawTextSize(loadTela[3], 400.000000, 17.000000);
-	TextDrawSetOutline(loadTela[3], 0);
-	TextDrawSetShadow(loadTela[3], 0);
-	TextDrawAlignment(loadTela[3], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[3], -1962934017);
-	TextDrawBackgroundColour(loadTela[3], 255);
-	TextDrawBoxColour(loadTela[3], 50);
-	TextDrawUseBox(loadTela[3], false);
+	loadTela[3] = TextDrawCreate(497.500000, 28.000000, "_");
+	TextDrawFont(loadTela[3], TEXT_DRAW_FONT_2);
+	TextDrawLetterSize(loadTela[3], 0.195832, -0.249998);
+	TextDrawAlignment(loadTela[3], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[3], 0x4D4D4DFF);
 	TextDrawSetProportional(loadTela[3], true);
+	TextDrawUseBox(loadTela[3], true);
+	TextDrawBoxColour(loadTela[3], 0x000000FF);
+	TextDrawTextSize(loadTela[3], 499.500000, 12.500000);
+	TextDrawSetShadow(loadTela[3], 0);
+	TextDrawSetOutline(loadTela[3], 1);
+	TextDrawBackgroundColour(loadTela[3], 0x000000FF);
 	TextDrawSetSelectable(loadTela[3], false);
 
-	loadTela[4] = TextDrawCreate(321.000000, 187.000000, "Michigan");
-	TextDrawFont(loadTela[4], TEXT_DRAW_FONT_3);
-	TextDrawLetterSize(loadTela[4], 0.816666, 2.899996);
-	TextDrawTextSize(loadTela[4], 400.000000, 17.000000);
-	TextDrawSetOutline(loadTela[4], 0);
-	TextDrawSetShadow(loadTela[4], 0);
-	TextDrawAlignment(loadTela[4], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[4], -1);
-	TextDrawBackgroundColour(loadTela[4], 255);
-	TextDrawBoxColour(loadTela[4], 50);
-	TextDrawUseBox(loadTela[4], false);
+	loadTela[4] = TextDrawCreate(506.500000, 22.000000, "AVENTURA_NOTURNA");
+	TextDrawFont(loadTela[4], TEXT_DRAW_FONT_1);
+	TextDrawLetterSize(loadTela[4], 0.087499, 0.449999);
+	TextDrawAlignment(loadTela[4], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[4], 0xFFFFFFFF);
 	TextDrawSetProportional(loadTela[4], true);
+	TextDrawTextSize(loadTela[4], 400.000000, 17.000000);
+	TextDrawSetShadow(loadTela[4], 0);
+	TextDrawSetOutline(loadTela[4], 0);
+	TextDrawBackgroundColour(loadTela[4], 0x00000000);
 	TextDrawSetSelectable(loadTela[4], false);
 
-	loadTela[5] = TextDrawCreate(319.000000, 211.000000, "RPG");
-	TextDrawFont(loadTela[5], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(loadTela[5], 0.433331, 1.699998);
-	TextDrawTextSize(loadTela[5], 400.000000, 17.000000);
-	TextDrawSetOutline(loadTela[5], 0);
-	TextDrawSetShadow(loadTela[5], 0);
-	TextDrawAlignment(loadTela[5], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[5], -1962934017);
-	TextDrawBackgroundColour(loadTela[5], 255);
-	TextDrawBoxColour(loadTela[5], 50);
-	TextDrawUseBox(loadTela[5], false);
+	loadTela[5] = TextDrawCreate(592.000000, 22.000000, "LD_SPAC:white");
+	TextDrawFont(loadTela[5], TEXT_DRAW_FONT_SPRITE_DRAW);
+	TextDrawLetterSize(loadTela[5], 0.600000, 2.000000);
+	TextDrawAlignment(loadTela[5], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[5], 0xFFFFFF0D);
 	TextDrawSetProportional(loadTela[5], true);
-	TextDrawSetSelectable(loadTela[5], false);
+	TextDrawUseBox(loadTela[5], true);
+	TextDrawBoxColour(loadTela[5], 0x00000032);
+	TextDrawTextSize(loadTela[5], 7.000000, 8.000000);
+	TextDrawSetShadow(loadTela[5], 0);
+	TextDrawSetOutline(loadTela[5], 1);
+	TextDrawBackgroundColour(loadTela[5], 0x000000FF);
+	TextDrawSetSelectable(loadTela[5], true);
 
-	loadTela[6] = TextDrawCreate(314.000000, 177.000000, "Preview_Model");
-	TextDrawFont(loadTela[6], TEXT_DRAW_FONT_MODEL_PREVIEW);
-	TextDrawLetterSize(loadTela[6], 0.600000, 2.000000);
-	TextDrawTextSize(loadTela[6], 9.500000, 11.500000);
-	TextDrawSetOutline(loadTela[6], 0);
-	TextDrawSetShadow(loadTela[6], 0);
+	loadTela[6] = TextDrawCreate(493.000000, 21.000000, "_");
+	TextDrawFont(loadTela[6], TEXT_DRAW_FONT_2);
+	TextDrawLetterSize(loadTela[6], 0.229166, 1.250000);
 	TextDrawAlignment(loadTela[6], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[6], -1962934017);
-	TextDrawBackgroundColour(loadTela[6], 0);
-	TextDrawBoxColour(loadTela[6], 255);
-	TextDrawUseBox(loadTela[6], false);
+	TextDrawColour(loadTela[6], 0x4D4D4DFF);
 	TextDrawSetProportional(loadTela[6], true);
+	TextDrawUseBox(loadTela[6], true);
+	TextDrawBoxColour(loadTela[6], 0x796D68FF);
+	TextDrawTextSize(loadTela[6], 504.000000, 12.500000);
+	TextDrawSetShadow(loadTela[6], 0);
+	TextDrawSetOutline(loadTela[6], 1);
+	TextDrawBackgroundColour(loadTela[6], 0x000000FF);
 	TextDrawSetSelectable(loadTela[6], false);
-	TextDrawSetPreviewModel(loadTela[6], 902);
-	TextDrawSetPreviewRot(loadTela[6], -90.000000, 0.000000, -18.000000, 1.000000);
-	TextDrawSetPreviewVehicleColours(loadTela[6], 1, 1);
 
-	loadTela[7] = TextDrawCreate(304.000000, 177.000000, "Preview_Model");
-	TextDrawFont(loadTela[7], TEXT_DRAW_FONT_MODEL_PREVIEW);
+	loadTela[7] = TextDrawCreate(-171.000000, -22.000000, "particle:lamp_shad_64");
+	TextDrawFont(loadTela[7], TEXT_DRAW_FONT_SPRITE_DRAW);
 	TextDrawLetterSize(loadTela[7], 0.600000, 2.000000);
-	TextDrawTextSize(loadTela[7], 9.500000, 11.500000);
-	TextDrawSetOutline(loadTela[7], 0);
-	TextDrawSetShadow(loadTela[7], 0);
 	TextDrawAlignment(loadTela[7], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[7], -1962934017);
-	TextDrawBackgroundColour(loadTela[7], 0);
-	TextDrawBoxColour(loadTela[7], 255);
-	TextDrawUseBox(loadTela[7], false);
+	TextDrawColour(loadTela[7], 0xFFFFFF0F);
 	TextDrawSetProportional(loadTela[7], true);
+	TextDrawUseBox(loadTela[7], true);
+	TextDrawBoxColour(loadTela[7], 0x00000032);
+	TextDrawTextSize(loadTela[7], 996.000000, 493.500000);
+	TextDrawSetShadow(loadTela[7], 0);
+	TextDrawSetOutline(loadTela[7], 1);
+	TextDrawBackgroundColour(loadTela[7], 0x000000FF);
 	TextDrawSetSelectable(loadTela[7], false);
-	TextDrawSetPreviewModel(loadTela[7], 902);
-	TextDrawSetPreviewRot(loadTela[7], -90.000000, 0.000000, -18.000000, 1.000000);
-	TextDrawSetPreviewVehicleColours(loadTela[7], 1, 1);
 
-	loadTela[8] = TextDrawCreate(319.000000, 435.000000, "carregando");
-	TextDrawFont(loadTela[8], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(loadTela[8], 0.212494, 1.100000);
-	TextDrawTextSize(loadTela[8], 400.000000, 17.000000);
-	TextDrawSetOutline(loadTela[8], 0);
-	TextDrawSetShadow(loadTela[8], 0);
-	TextDrawAlignment(loadTela[8], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[8], -1094795521);
-	TextDrawBackgroundColour(loadTela[8], 255);
-	TextDrawBoxColour(loadTela[8], 50);
-	TextDrawUseBox(loadTela[8], false);
+	loadTela[8] = TextDrawCreate(506.500000, 27.000000, "PEREIRA_DJ");
+	TextDrawFont(loadTela[8], TEXT_DRAW_FONT_1);
+	TextDrawLetterSize(loadTela[8], 0.095833, 0.400000);
+	TextDrawAlignment(loadTela[8], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[8], 0x4D4D4DFF);
 	TextDrawSetProportional(loadTela[8], true);
+	TextDrawTextSize(loadTela[8], 400.000000, 17.000000);
+	TextDrawSetShadow(loadTela[8], 0);
+	TextDrawSetOutline(loadTela[8], 0);
+	TextDrawBackgroundColour(loadTela[8], 0x00000000);
 	TextDrawSetSelectable(loadTela[8], false);
 
-	loadTela[9] = TextDrawCreate(324.000000, 177.000000, "Preview_Model");
-	TextDrawFont(loadTela[9], TEXT_DRAW_FONT_MODEL_PREVIEW);
-	TextDrawLetterSize(loadTela[9], 0.600000, 2.000000);
-	TextDrawTextSize(loadTela[9], 9.500000, 11.500000);
-	TextDrawSetOutline(loadTela[9], 0);
-	TextDrawSetShadow(loadTela[9], 0);
+	loadTela[9] = TextDrawCreate(491.000000, 19.000000, "_");
+	TextDrawFont(loadTela[9], TEXT_DRAW_FONT_2);
+	TextDrawLetterSize(loadTela[9], 0.533333, 1.700000);
 	TextDrawAlignment(loadTela[9], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[9], -1962934017);
-	TextDrawBackgroundColour(loadTela[9], 0);
-	TextDrawBoxColour(loadTela[9], 255);
-	TextDrawUseBox(loadTela[9], false);
+	TextDrawColour(loadTela[9], 0x4D4D4DFF);
 	TextDrawSetProportional(loadTela[9], true);
+	TextDrawUseBox(loadTela[9], true);
+	TextDrawBoxColour(loadTela[9], 0x53473B2A);
+	TextDrawTextSize(loadTela[9], 600.000000, 12.500000);
+	TextDrawSetShadow(loadTela[9], 0);
+	TextDrawSetOutline(loadTela[9], 1);
+	TextDrawBackgroundColour(loadTela[9], 0x000000FF);
 	TextDrawSetSelectable(loadTela[9], false);
-	TextDrawSetPreviewModel(loadTela[9], 902);
-	TextDrawSetPreviewRot(loadTela[9], -90.000000, 0.000000, -18.000000, 1.000000);
-	TextDrawSetPreviewVehicleColours(loadTela[9], 1, 1);
 
-	loadTela[10] = TextDrawCreate(294.000000, 177.000000, "Preview_Model");
-	TextDrawFont(loadTela[10], TEXT_DRAW_FONT_MODEL_PREVIEW);
-	TextDrawLetterSize(loadTela[10], 0.600000, 2.000000);
-	TextDrawTextSize(loadTela[10], 9.500000, 11.500000);
-	TextDrawSetOutline(loadTela[10], 0);
-	TextDrawSetShadow(loadTela[10], 0);
+	loadTela[10] = TextDrawCreate(285.000000, 219.000000, "_");
+	TextDrawFont(loadTela[10], TEXT_DRAW_FONT_1);
+	TextDrawLetterSize(loadTela[10], 0.258332, -0.199999);
 	TextDrawAlignment(loadTela[10], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[10], -1962934017);
-	TextDrawBackgroundColour(loadTela[10], 0);
-	TextDrawBoxColour(loadTela[10], 255);
-	TextDrawUseBox(loadTela[10], false);
+	TextDrawColour(loadTela[10], 0xFFFFFFFF);
 	TextDrawSetProportional(loadTela[10], true);
+	TextDrawUseBox(loadTela[10], true);
+	TextDrawBoxColour(loadTela[10], 0x796D68FF);
+	TextDrawTextSize(loadTela[10], 313.000000, 12.500000);
+	TextDrawSetShadow(loadTela[10], 0);
+	TextDrawSetOutline(loadTela[10], 1);
+	TextDrawBackgroundColour(loadTela[10], 0x000000FF);
 	TextDrawSetSelectable(loadTela[10], false);
-	TextDrawSetPreviewModel(loadTela[10], 902);
-	TextDrawSetPreviewRot(loadTela[10], -90.000000, 0.000000, -18.000000, 1.000000);
-	TextDrawSetPreviewVehicleColours(loadTela[10], 1, 1);
 
-	loadTela[11] = TextDrawCreate(334.000000, 177.000000, "Preview_Model");
-	TextDrawFont(loadTela[11], TEXT_DRAW_FONT_MODEL_PREVIEW);
-	TextDrawLetterSize(loadTela[11], 0.600000, 2.000000);
-	TextDrawTextSize(loadTela[11], 9.500000, 11.500000);
-	TextDrawSetOutline(loadTela[11], 0);
-	TextDrawSetShadow(loadTela[11], 0);
+	loadTela[11] = TextDrawCreate(572.000000, 22.000000, "<<");
+	TextDrawFont(loadTela[11], TEXT_DRAW_FONT_1);
+	TextDrawLetterSize(loadTela[11], 0.091665, 0.850000);
 	TextDrawAlignment(loadTela[11], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[11], -1962934017);
-	TextDrawBackgroundColour(loadTela[11], 0);
-	TextDrawBoxColour(loadTela[11], 255);
-	TextDrawUseBox(loadTela[11], false);
+	TextDrawColour(loadTela[11], 0xFFFFFFA1);
 	TextDrawSetProportional(loadTela[11], true);
+	TextDrawTextSize(loadTela[11], 400.000000, 17.000000);
+	TextDrawSetShadow(loadTela[11], 0);
+	TextDrawSetOutline(loadTela[11], 0);
+	TextDrawBackgroundColour(loadTela[11], 0x000000FF);
 	TextDrawSetSelectable(loadTela[11], false);
-	TextDrawSetPreviewModel(loadTela[11], 902);
-	TextDrawSetPreviewRot(loadTela[11], -90.000000, 0.000000, -18.000000, 1.000000);
-	TextDrawSetPreviewVehicleColours(loadTela[11], 1, 1);
+
+	loadTela[12] = TextDrawCreate(496.500000, 25.000000, "_");
+	TextDrawFont(loadTela[12], TEXT_DRAW_FONT_2);
+	TextDrawLetterSize(loadTela[12], 0.179166, -0.199998);
+	TextDrawAlignment(loadTela[12], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[12], 0x4D4D4DFF);
+	TextDrawSetProportional(loadTela[12], true);
+	TextDrawUseBox(loadTela[12], true);
+	TextDrawBoxColour(loadTela[12], 0x000000FF);
+	TextDrawTextSize(loadTela[12], 500.500000, 12.500000);
+	TextDrawSetShadow(loadTela[12], 0);
+	TextDrawSetOutline(loadTela[12], 1);
+	TextDrawBackgroundColour(loadTela[12], 0x000000FF);
+	TextDrawSetSelectable(loadTela[12], false);
+
+	loadTela[13] = TextDrawCreate(323.500000, 206.000000, "M_I_C_H_I_G_A_N");
+	TextDrawFont(loadTela[13], TEXT_DRAW_FONT_1);
+	TextDrawLetterSize(loadTela[13], 0.204165, 0.899999);
+	TextDrawAlignment(loadTela[13], TEXT_DRAW_ALIGN_CENTER);
+	TextDrawColour(loadTela[13], 0xFFFFFFFF);
+	TextDrawSetProportional(loadTela[13], true);
+	TextDrawTextSize(loadTela[13], 400.000000, 17.000000);
+	TextDrawSetShadow(loadTela[13], 0);
+	TextDrawSetOutline(loadTela[13], 4);
+	TextDrawBackgroundColour(loadTela[13], 0x00000000);
+	TextDrawSetSelectable(loadTela[13], false);
+
+	loadTela[14] = TextDrawCreate(581.000000, 22.000000, "LD_SPAC:white");
+	TextDrawFont(loadTela[14], TEXT_DRAW_FONT_SPRITE_DRAW);
+	TextDrawLetterSize(loadTela[14], 0.600000, 2.000000);
+	TextDrawAlignment(loadTela[14], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[14], 0xFFFFFF0D);
+	TextDrawSetProportional(loadTela[14], true);
+	TextDrawUseBox(loadTela[14], true);
+	TextDrawBoxColour(loadTela[14], 0x00000032);
+	TextDrawTextSize(loadTela[14], 7.500000, 8.000000);
+	TextDrawSetShadow(loadTela[14], 0);
+	TextDrawSetOutline(loadTela[14], 1);
+	TextDrawBackgroundColour(loadTela[14], 0x000000FF);
+	TextDrawSetSelectable(loadTela[14], true);
+
+	loadTela[15] = TextDrawCreate(41.000000, 423.000000, "_");
+	TextDrawFont(loadTela[15], TEXT_DRAW_FONT_2);
+	TextDrawLetterSize(loadTela[15], 0.258332, 0.600000);
+	TextDrawAlignment(loadTela[15], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[15], 0x4D4D4DFF);
+	TextDrawSetProportional(loadTela[15], true);
+	TextDrawUseBox(loadTela[15], true);
+	TextDrawBoxColour(loadTela[15], 0x53473B2A);
+	TextDrawTextSize(loadTela[15], 600.000000, 12.500000);
+	TextDrawSetShadow(loadTela[15], 0);
+	TextDrawSetOutline(loadTela[15], 1);
+	TextDrawBackgroundColour(loadTela[15], 0x000000FF);
+	TextDrawSetSelectable(loadTela[15], false);
+
+	loadTela[16] = TextDrawCreate(594.000000, 22.000000, ">>");
+	TextDrawFont(loadTela[16], TEXT_DRAW_FONT_1);
+	TextDrawLetterSize(loadTela[16], 0.075000, 0.850000);
+	TextDrawAlignment(loadTela[16], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[16], 0xFFFFFFA1);
+	TextDrawSetProportional(loadTela[16], true);
+	TextDrawTextSize(loadTela[16], 400.000000, 17.000000);
+	TextDrawSetShadow(loadTela[16], 0);
+	TextDrawSetOutline(loadTela[16], 0);
+	TextDrawBackgroundColour(loadTela[16], 0x000000FF);
+	TextDrawSetSelectable(loadTela[16], false);
+
+	loadTela[17] = TextDrawCreate(571.000000, 22.000000, "LD_SPAC:white");
+	TextDrawFont(loadTela[17], TEXT_DRAW_FONT_SPRITE_DRAW);
+	TextDrawLetterSize(loadTela[17], 0.600000, 2.000000);
+	TextDrawAlignment(loadTela[17], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[17], 0xFFFFFF0D);
+	TextDrawSetProportional(loadTela[17], true);
+	TextDrawUseBox(loadTela[17], true);
+	TextDrawBoxColour(loadTela[17], 0x00000032);
+	TextDrawTextSize(loadTela[17], 7.000000, 8.000000);
+	TextDrawSetShadow(loadTela[17], 0);
+	TextDrawSetOutline(loadTela[17], 1);
+	TextDrawBackgroundColour(loadTela[17], 0x000000FF);
+	TextDrawSetSelectable(loadTela[17], true);
+
+	loadTela[18] = TextDrawCreate(498.500000, 31.000000, "_");
+	TextDrawFont(loadTela[18], TEXT_DRAW_FONT_2);
+	TextDrawLetterSize(loadTela[18], 0.200000, -0.249998);
+	TextDrawAlignment(loadTela[18], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[18], 0x4D4D4DFF);
+	TextDrawSetProportional(loadTela[18], true);
+	TextDrawUseBox(loadTela[18], true);
+	TextDrawBoxColour(loadTela[18], 0x000000FF);
+	TextDrawTextSize(loadTela[18], 498.500000, 12.500000);
+	TextDrawSetShadow(loadTela[18], 0);
+	TextDrawSetOutline(loadTela[18], 1);
+	TextDrawBackgroundColour(loadTela[18], 0x000000FF);
+	TextDrawSetSelectable(loadTela[18], false);
+
+	loadTela[19] = TextDrawCreate(335.000000, 219.000000, "_");
+	TextDrawFont(loadTela[19], TEXT_DRAW_FONT_1);
+	TextDrawLetterSize(loadTela[19], 0.258332, -0.199999);
+	TextDrawAlignment(loadTela[19], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[19], 0xFFFFFFFF);
+	TextDrawSetProportional(loadTela[19], true);
+	TextDrawUseBox(loadTela[19], true);
+	TextDrawBoxColour(loadTela[19], 0x796D68FF);
+	TextDrawTextSize(loadTela[19], 361.500000, 12.500000);
+	TextDrawSetShadow(loadTela[19], 0);
+	TextDrawSetOutline(loadTela[19], 1);
+	TextDrawBackgroundColour(loadTela[19], 0x000000FF);
+	TextDrawSetSelectable(loadTela[19], false);
+
+	loadTela[20] = TextDrawCreate(250.500000, 434.000000, "DICA:");
+	TextDrawFont(loadTela[20], TEXT_DRAW_FONT_1);
+	TextDrawLetterSize(loadTela[20], 0.108332, 0.800000);
+	TextDrawAlignment(loadTela[20], TEXT_DRAW_ALIGN_CENTER);
+	TextDrawColour(loadTela[20], 0x4D4D4DFF);
+	TextDrawSetProportional(loadTela[20], true);
+	TextDrawTextSize(loadTela[20], 400.000000, 17.000000);
+	TextDrawSetShadow(loadTela[20], 0);
+	TextDrawSetOutline(loadTela[20], 4);
+	TextDrawBackgroundColour(loadTela[20], 0x00000000);
+	TextDrawSetSelectable(loadTela[20], false);
+
+	loadTela[21] = TextDrawCreate(323.500000, 434.000000, "ENTRE_EM_NOSSO_DISCORD_PARA_ACOMPANHAR_ATUALIZACOES");
+	TextDrawFont(loadTela[21], TEXT_DRAW_FONT_1);
+	TextDrawLetterSize(loadTela[21], 0.108332, 0.800000);
+	TextDrawAlignment(loadTela[21], TEXT_DRAW_ALIGN_CENTER);
+	TextDrawColour(loadTela[21], 0xFFFFFFFF);
+	TextDrawSetProportional(loadTela[21], true);
+	TextDrawTextSize(loadTela[21], 400.000000, 17.000000);
+	TextDrawSetShadow(loadTela[21], 0);
+	TextDrawSetOutline(loadTela[21], 4);
+	TextDrawBackgroundColour(loadTela[21], 0x00000000);
+	TextDrawSetSelectable(loadTela[21], false);
+
+	loadTela[22] = TextDrawCreate(323.500000, 412.000000, "CARREGANDO,_AGUARDE...");
+	TextDrawFont(loadTela[22], TEXT_DRAW_FONT_1);
+	TextDrawLetterSize(loadTela[22], 0.108332, 0.649999);
+	TextDrawAlignment(loadTela[22], TEXT_DRAW_ALIGN_CENTER);
+	TextDrawColour(loadTela[22], 0x4D4D4DFF);
+	TextDrawSetProportional(loadTela[22], true);
+	TextDrawTextSize(loadTela[22], 400.000000, 17.000000);
+	TextDrawSetShadow(loadTela[22], 0);
+	TextDrawSetOutline(loadTela[22], 4);
+	TextDrawBackgroundColour(loadTela[22], 0x00000000);
+	TextDrawSetSelectable(loadTela[22], false);
+
+	loadTela[23] = TextDrawCreate(490.000000, 18.000000, "ld_beat:chit");
+	TextDrawFont(loadTela[23], TEXT_DRAW_FONT_SPRITE_DRAW);
+	TextDrawLetterSize(loadTela[23], 0.229166, 1.250000);
+	TextDrawAlignment(loadTela[23], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[23], 0x34CD34FF);
+	TextDrawSetProportional(loadTela[23], true);
+	TextDrawUseBox(loadTela[23], true);
+	TextDrawBoxColour(loadTela[23], 0x0000006D);
+	TextDrawTextSize(loadTela[23], 17.000000, 17.500000);
+	TextDrawSetShadow(loadTela[23], 0);
+	TextDrawSetOutline(loadTela[23], 1);
+	TextDrawBackgroundColour(loadTela[23], 0x000000FF);
+	TextDrawSetSelectable(loadTela[23], false);
+
+	loadTela[24] = TextDrawCreate(-25.000000, -1.000000, "_");
+	TextDrawFont(loadTela[24], TEXT_DRAW_FONT_2);
+	TextDrawLetterSize(loadTela[24], 0.574999, 57.549999);
+	TextDrawAlignment(loadTela[24], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawColour(loadTela[24], 0xFFFFFFFF);
+	TextDrawSetProportional(loadTela[24], true);
+	TextDrawUseBox(loadTela[24], true);
+	TextDrawBoxColour(loadTela[24], 0x0F0406FF);
+	TextDrawTextSize(loadTela[24], 701.000000, 87.500000);
+	TextDrawSetShadow(loadTela[24], 0);
+	TextDrawSetOutline(loadTela[24], 1);
+	TextDrawBackgroundColour(loadTela[24], 0x000000FF);
+	TextDrawSetSelectable(loadTela[24], false);
 
 	// Tela de Login
 	textTelaLogin[0] = TextDrawCreate(319.000000, 178.000000, "_");
@@ -100243,313 +100476,124 @@ public OnGameModeInit()
     TextDrawFont(TextBarraquinha[8], TEXT_DRAW_FONT_2);
     TextDrawSetSelectable(TextBarraquinha[8], false);
 
-	TextSalario[0] = TextDrawCreate(54.000000, 193.000000, "_");
-	TextDrawFont(TextSalario[0], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[0], 0.620832, 0.649998);
-	TextDrawTextSize(TextSalario[0], 304.500000, 85.500000);
-	TextDrawSetOutline(TextSalario[0], 1);
-	TextDrawSetShadow(TextSalario[0], 0);
-	TextDrawAlignment(TextSalario[0], TEXT_DRAW_ALIGN:2);
-	TextDrawColour(TextSalario[0], -1);
-	TextDrawBackgroundColour(TextSalario[0], 1296911871);
-	TextDrawBoxColour(TextSalario[0], 16843263);
-	TextDrawUseBox(TextSalario[0], true);
-	TextDrawSetProportional(TextSalario[0], true);
-	TextDrawSetSelectable(TextSalario[0], false);
+	TextSalario[0] = TextDrawCreate(111, 185, "~n~");
+	TextDrawAlignment(TextSalario[0], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawLetterSize(TextSalario[0], 0.095833003520966, 20.249980926514);
+	TextDrawColour(TextSalario[0], 0xFFFFFFFF);
+    TextDrawTextSize(TextSalario[0], 253.5, 14.5);
+    TextDrawBoxColour(TextSalario[0], 0x000000A0);
+    TextDrawUseBox(TextSalario[0], true);
+    TextDrawSetShadow(TextSalario[0], false);
+    TextDrawSetOutline(TextSalario[0], 1);
+    TextDrawBackgroundColour(TextSalario[0], 0x000000FF);
+    TextDrawFont(TextSalario[0], TEXT_DRAW_FONT_1);
 
-	TextSalario[1] = TextDrawCreate(54.000000, 203.000000, "_");
-	TextDrawFont(TextSalario[1], TEXT_DRAW_FONT:3);
-	TextDrawLetterSize(TextSalario[1], 0.600000, 8.699995);
-	TextDrawTextSize(TextSalario[1], 298.500000, 85.500000);
-	TextDrawSetOutline(TextSalario[1], 1);
-	TextDrawSetShadow(TextSalario[1], 0);
-	TextDrawAlignment(TextSalario[1], TEXT_DRAW_ALIGN:2);
-	TextDrawColour(TextSalario[1], -1);
-	TextDrawBackgroundColour(TextSalario[1], 255);
-	TextDrawBoxColour(TextSalario[1], 168430335);
-	TextDrawUseBox(TextSalario[1], true);
-	TextDrawSetProportional(TextSalario[1], true);
-	TextDrawSetSelectable(TextSalario[1], false);
+	TextSalario[1] = TextDrawCreate(112, 186, "~n~");
+	TextDrawAlignment(TextSalario[1], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawLetterSize(TextSalario[1], 0.095833003520966, 1.749981045723);
+	TextDrawColour(TextSalario[1], 0x000000FF);
+    TextDrawTextSize(TextSalario[1], 252.5, 15.5);
+    TextDrawBoxColour(TextSalario[1], 0xCC0000FF);
+    TextDrawUseBox(TextSalario[1], true);
+    TextDrawSetShadow(TextSalario[1], false);
+    TextDrawSetOutline(TextSalario[1], 1);
+    TextDrawBackgroundColour(TextSalario[1], 0x000000FF);
+    TextDrawFont(TextSalario[1], TEXT_DRAW_FONT_1);
 
-	TextSalario[2] = TextDrawCreate(54.000000, 186.100006, "_");
-	TextDrawFont(TextSalario[2], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[2], 0.620832, 0.349999);
-	TextDrawTextSize(TextSalario[2], 304.500000, 74.000000);
-	TextDrawSetOutline(TextSalario[2], 1);
-	TextDrawSetShadow(TextSalario[2], 0);
-	TextDrawAlignment(TextSalario[2], TEXT_DRAW_ALIGN:2);
-	TextDrawColour(TextSalario[2], -1);
-	TextDrawBackgroundColour(TextSalario[2], 1296911871);
-	TextDrawBoxColour(TextSalario[2], 16843263);
-	TextDrawUseBox(TextSalario[2], true);
-	TextDrawSetProportional(TextSalario[2], true);
-	TextDrawSetSelectable(TextSalario[2], false);
+	TextSalario[2] = TextDrawCreate(182, 186, "Seu Salario");
+	TextDrawAlignment(TextSalario[2], TEXT_DRAW_ALIGN_CENTRE);
+	TextDrawLetterSize(TextSalario[2], 0.2333330065012, 1.4500000476837);
+	TextDrawColour(TextSalario[2], 0xFFFFFF7D);
+    TextDrawTextSize(TextSalario[2], 400, 142.5);
+    TextDrawBoxColour(TextSalario[2], 0x00000032);
+    TextDrawSetShadow(TextSalario[2], false);
+    TextDrawSetOutline(TextSalario[2], 0);
+    TextDrawBackgroundColour(TextSalario[2], 0x000000FF);
+    TextDrawFont(TextSalario[2], TEXT_DRAW_FONT_2);
 
-	TextSalario[3] = TextDrawCreate(39.000000, 188.000000, "PAYDAY");
-	TextDrawFont(TextSalario[3], TEXT_DRAW_FONT:2);
-	TextDrawLetterSize(TextSalario[3], 0.170833, 0.949998);
-	TextDrawTextSize(TextSalario[3], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[3], 0);
-	TextDrawSetShadow(TextSalario[3], 0);
-	TextDrawAlignment(TextSalario[3], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[3], 852001535);
-	TextDrawBackgroundColour(TextSalario[3], 255);
-	TextDrawBoxColour(TextSalario[3], 50);
-	TextDrawUseBox(TextSalario[3], false);
-	TextDrawSetProportional(TextSalario[3], true);
-	TextDrawSetSelectable(TextSalario[3], false);
+	TextSalario[3] = TextDrawCreate(250, 220, "~n~"); // Barra de progresso
+	TextDrawAlignment(TextSalario[3], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawLetterSize(TextSalario[3], 0.4375, 0.3499990105629);
+	TextDrawColour(TextSalario[3], 0xFFFFFFFF);
+    TextDrawTextSize(TextSalario[3], 113.5, -0.5);
+    TextDrawBoxColour(TextSalario[3], 0xFFFFFF1A);
+    TextDrawUseBox(TextSalario[3], true);
+    TextDrawSetShadow(TextSalario[3], false);
+    TextDrawSetOutline(TextSalario[3], 1);
+    TextDrawBackgroundColour(TextSalario[3], 0x000000FF);
+    TextDrawFont(TextSalario[3], TEXT_DRAW_FONT_1);
 
-	TextSalario[4] = TextDrawCreate(85.000000, 201.000000, "LD_BEAT:chit");
-	TextDrawFont(TextSalario[4], TEXT_DRAW_FONT:4);
-	TextDrawLetterSize(TextSalario[4], 0.600000, 2.000000);
-	TextDrawTextSize(TextSalario[4], 16.000000, -20.500000);
-	TextDrawSetOutline(TextSalario[4], 1);
-	TextDrawSetShadow(TextSalario[4], 0);
-	TextDrawAlignment(TextSalario[4], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[4], 16843263);
-	TextDrawBackgroundColour(TextSalario[4], 255);
-	TextDrawBoxColour(TextSalario[4], 50);
-	TextDrawUseBox(TextSalario[4], true);
-	TextDrawSetProportional(TextSalario[4], true);
-	TextDrawSetSelectable(TextSalario[4], false);
+	TextSalario[4] = TextDrawCreate(114, 238, "Seu Salario:~n~Respeitos:~n~~n~Impostos:~n~~n~Renda Bancaria:~n~Saldo Anterior:~n~Saldo Atual:~n~~n~Caixa SPM:");
+	TextDrawAlignment(TextSalario[4], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawLetterSize(TextSalario[4], 0.18332900106907, 1);
+	TextDrawColour(TextSalario[4], 0xFFFFFFAF);
+    TextDrawTextSize(TextSalario[4], 400, 17);
+    TextDrawBoxColour(TextSalario[4], 0x00000032);
+    TextDrawSetShadow(TextSalario[4], false);
+    TextDrawSetOutline(TextSalario[4], 0);
+    TextDrawBackgroundColour(TextSalario[4], 0x000000FF);
+    TextDrawFont(TextSalario[4], TEXT_DRAW_FONT_1);
 
-	TextSalario[5] = TextDrawCreate(7.000000, 201.000000, "LD_BEAT:chit");
-	TextDrawFont(TextSalario[5], TEXT_DRAW_FONT:4);
-	TextDrawLetterSize(TextSalario[5], 0.600000, 2.000000);
-	TextDrawTextSize(TextSalario[5], 16.000000, -20.500000);
-	TextDrawSetOutline(TextSalario[5], 1);
-	TextDrawSetShadow(TextSalario[5], 0);
-	TextDrawAlignment(TextSalario[5], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[5], 16843263);
-	TextDrawBackgroundColour(TextSalario[5], 255);
-	TextDrawBoxColour(TextSalario[5], 50);
-	TextDrawUseBox(TextSalario[5], true);
-	TextDrawSetProportional(TextSalario[5], true);
-	TextDrawSetSelectable(TextSalario[5], false);
+	TextSalario[5] = TextDrawCreate(114, 327, "(Caixa com item raro e Moedas gratis)");
+	TextDrawAlignment(TextSalario[5], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawLetterSize(TextSalario[5], 0.17499800026417, 0.89999902248383);
+	TextDrawColour(TextSalario[5], 0xFFDBDBAF);
+    TextDrawTextSize(TextSalario[5], 400, 17);
+    TextDrawBoxColour(TextSalario[5], 0x00000032);
+    TextDrawSetShadow(TextSalario[5], false);
+    TextDrawSetOutline(TextSalario[5], 0);
+    TextDrawBackgroundColour(TextSalario[5], 0x000000FF);
+    TextDrawFont(TextSalario[5], TEXT_DRAW_FONT_1);
 
-	TextSalario[6] = TextDrawCreate(14.000000, 208.000000, "Salario:");
-	TextDrawFont(TextSalario[6], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[6], 0.129166, 0.649999);
-	TextDrawTextSize(TextSalario[6], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[6], 0);
-	TextDrawSetShadow(TextSalario[6], 0);
-	TextDrawAlignment(TextSalario[6], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[6], -1);
-	TextDrawBackgroundColour(TextSalario[6], 255);
-	TextDrawBoxColour(TextSalario[6], 50);
-	TextDrawUseBox(TextSalario[6], false);
-	TextDrawSetProportional(TextSalario[6], true);
-	TextDrawSetSelectable(TextSalario[6], false);
+	TextSalario[6] = TextDrawCreate(90, 375, "~n~");
+	TextDrawAlignment(TextSalario[6], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawLetterSize(TextSalario[6], 0.39166501164436, 3.1999969482422);
+	TextDrawColour(TextSalario[6], 0xFFFFFFFF);
+    TextDrawTextSize(TextSalario[6], 275.5, 17);
+    TextDrawBoxColour(TextSalario[6], 0x363639FF);
+    TextDrawUseBox(TextSalario[6], true);
+    TextDrawSetShadow(TextSalario[6], false);
+    TextDrawSetOutline(TextSalario[6], 1);
+    TextDrawBackgroundColour(TextSalario[6], 0x000000FF);
+    TextDrawFont(TextSalario[6], TEXT_DRAW_FONT_1);
 
-	TextSalario[7] = TextDrawCreate(14.000000, 214.000000, "Renda Bancaria:");
-	TextDrawFont(TextSalario[7], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[7], 0.129166, 0.649999);
-	TextDrawTextSize(TextSalario[7], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[7], 0);
-	TextDrawSetShadow(TextSalario[7], 0);
-	TextDrawAlignment(TextSalario[7], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[7], -1);
-	TextDrawBackgroundColour(TextSalario[7], 255);
-	TextDrawBoxColour(TextSalario[7], 50);
-	TextDrawUseBox(TextSalario[7], false);
-	TextDrawSetProportional(TextSalario[7], true);
-	TextDrawSetSelectable(TextSalario[7], false);
+	TextSalario[7] = TextDrawCreate(115, 372, "Preview_Model");
+	TextDrawAlignment(TextSalario[7], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawLetterSize(TextSalario[7], 0.60000002384186, 2);
+	TextDrawColour(TextSalario[7], 0xFF6A6AC4);
+    TextDrawTextSize(TextSalario[7], -34, 26);
+    TextDrawBoxColour(TextSalario[7], 0x000000FF);
+    TextDrawSetShadow(TextSalario[7], false);
+    TextDrawSetOutline(TextSalario[7], 0);
+    TextDrawBackgroundColour(TextSalario[7], 0x00000000);
+    TextDrawFont(TextSalario[7], TEXT_DRAW_FONT_MODEL_PREVIEW);
+	TextDrawSetPreviewModel(TextSalario[7], 1239);
+	TextDrawSetPreviewRot(TextSalario[7], -10, 0, -20, 1);
 
-	TextSalario[8] = TextDrawCreate(14.000000, 220.000000, "Respeitos:");
-	TextDrawFont(TextSalario[8], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[8], 0.129166, 0.649999);
-	TextDrawTextSize(TextSalario[8], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[8], 0);
-	TextDrawSetShadow(TextSalario[8], 0);
-	TextDrawAlignment(TextSalario[8], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[8], -1);
-	TextDrawBackgroundColour(TextSalario[8], 255);
-	TextDrawBoxColour(TextSalario[8], 50);
-	TextDrawUseBox(TextSalario[8], false);
-	TextDrawSetProportional(TextSalario[8], true);
-	TextDrawSetSelectable(TextSalario[8], false);
+	TextSalario[8] = TextDrawCreate(109, 376, "O Seu salario e adicionado em sua conta bancaria, use: /rg para ver seu saldo.~n~Dica: de modo /dormir você recebe 1 de respeito extra!");
+	TextDrawAlignment(TextSalario[8], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawLetterSize(TextSalario[8], 0.17499800026417, 0.89999902248383);
+	TextDrawColour(TextSalario[8], 0x000000FF);
+    TextDrawTextSize(TextSalario[8], 275.5, 22.5);
+    TextDrawBoxColour(TextSalario[8], 0x00000032);
+    TextDrawSetShadow(TextSalario[8], false);
+    TextDrawSetOutline(TextSalario[8], 0);
+    TextDrawBackgroundColour(TextSalario[8], 0x000000FF);
+    TextDrawFont(TextSalario[8], TEXT_DRAW_FONT_1);
 
-	TextSalario[9] = TextDrawCreate(54.000000, 231.000000, "_");
-	TextDrawFont(TextSalario[9], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[9], 0.600000, 0.200000);
-	TextDrawTextSize(TextSalario[9], 298.500000, 69.000000);
-	TextDrawSetOutline(TextSalario[9], 1);
-	TextDrawSetShadow(TextSalario[9], 0);
-	TextDrawAlignment(TextSalario[9], TEXT_DRAW_ALIGN:2);
-	TextDrawColour(TextSalario[9], -1);
-	TextDrawBackgroundColour(TextSalario[9], 255);
-	TextDrawBoxColour(TextSalario[9], 421075455);
-	TextDrawUseBox(TextSalario[9], true);
-	TextDrawSetProportional(TextSalario[9], true);
-	TextDrawSetSelectable(TextSalario[9], false);
+	TextSalario[9] = TextDrawCreate(111, 343, "Preview_Model");
+	TextDrawAlignment(TextSalario[9], TEXT_DRAW_ALIGN_LEFT);
+	TextDrawLetterSize(TextSalario[9], 0.60000002384186, 2);
+	TextDrawColour(TextSalario[9], 0x32CD32FF);
+    TextDrawTextSize(TextSalario[9], 19, 16.5);
+    TextDrawBoxColour(TextSalario[9], 0x000000FF);
+    TextDrawSetShadow(TextSalario[9], false);
+    TextDrawSetOutline(TextSalario[9], 0);
+    TextDrawBackgroundColour(TextSalario[9], 0x00000000);
+    TextDrawFont(TextSalario[9], TEXT_DRAW_FONT_MODEL_PREVIEW);
+	TextDrawSetPreviewModel(TextSalario[9], 1272);
+	TextDrawSetPreviewRot(TextSalario[9], -10, 0, -180, 1);
 
-	TextSalario[10] = TextDrawCreate(26.000000, 231.000000, "_");
-	TextDrawFont(TextSalario[10], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[10], 0.600000, 0.200000);
-	TextDrawTextSize(TextSalario[10], 298.500000, 17.000000);
-	TextDrawSetOutline(TextSalario[10], 1);
-	TextDrawSetShadow(TextSalario[10], 0);
-	TextDrawAlignment(TextSalario[10], TEXT_DRAW_ALIGN:2);
-	TextDrawColour(TextSalario[10], -1);
-	TextDrawBackgroundColour(TextSalario[10], 255);
-	TextDrawBoxColour(TextSalario[10], -1);
-	TextDrawUseBox(TextSalario[10], true);
-	TextDrawSetProportional(TextSalario[10], true);
-	TextDrawSetSelectable(TextSalario[10], false);
-
-	TextSalario[11] = TextDrawCreate(28.000000, 236.000000, "RESPEITOS");
-	TextDrawFont(TextSalario[11], TEXT_DRAW_FONT:2);
-	TextDrawLetterSize(TextSalario[11], 0.116663, 0.649999);
-	TextDrawTextSize(TextSalario[11], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[11], 0);
-	TextDrawSetShadow(TextSalario[11], 0);
-	TextDrawAlignment(TextSalario[11], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[11], -73);
-	TextDrawBackgroundColour(TextSalario[11], 255);
-	TextDrawBoxColour(TextSalario[11], 50);
-	TextDrawUseBox(TextSalario[11], false);
-	TextDrawSetProportional(TextSalario[11], true);
-	TextDrawSetSelectable(TextSalario[11], false);
-
-	TextSalario[12] = TextDrawCreate(14.000000, 245.000000, "Impostos Gov:");
-	TextDrawFont(TextSalario[12], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[12], 0.129166, 0.649999);
-	TextDrawTextSize(TextSalario[12], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[12], 0);
-	TextDrawSetShadow(TextSalario[12], 0);
-	TextDrawAlignment(TextSalario[12], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[12], -1);
-	TextDrawBackgroundColour(TextSalario[12], 255);
-	TextDrawBoxColour(TextSalario[12], 50);
-	TextDrawUseBox(TextSalario[12], false);
-	TextDrawSetProportional(TextSalario[12], true);
-	TextDrawSetSelectable(TextSalario[12], false);
-
-	TextSalario[13] = TextDrawCreate(14.000000, 251.000000, "Saldo Anterior:");
-	TextDrawFont(TextSalario[13], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[13], 0.129166, 0.649999);
-	TextDrawTextSize(TextSalario[13], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[13], 0);
-	TextDrawSetShadow(TextSalario[13], 0);
-	TextDrawAlignment(TextSalario[13], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[13], -1);
-	TextDrawBackgroundColour(TextSalario[13], 255);
-	TextDrawBoxColour(TextSalario[13], 50);
-	TextDrawUseBox(TextSalario[13], false);
-	TextDrawSetProportional(TextSalario[13], true);
-	TextDrawSetSelectable(TextSalario[13], false);
-
-	TextSalario[14] = TextDrawCreate(14.000000, 257.000000, "Saldo Atual:");
-	TextDrawFont(TextSalario[14], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[14], 0.129166, 0.649999);
-	TextDrawTextSize(TextSalario[14], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[14], 0);
-	TextDrawSetShadow(TextSalario[14], 0);
-	TextDrawAlignment(TextSalario[14], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[14], -1);
-	TextDrawBackgroundColour(TextSalario[14], 255);
-	TextDrawBoxColour(TextSalario[14], 50);
-	TextDrawUseBox(TextSalario[14], false);
-	TextDrawSetProportional(TextSalario[14], true);
-	TextDrawSetSelectable(TextSalario[14], false);
-
-	TextSalario[15] = TextDrawCreate(14.000000, 263.000000, "Caixa RP:");
-	TextDrawFont(TextSalario[15], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[15], 0.129166, 0.649999);
-	TextDrawTextSize(TextSalario[15], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[15], 0);
-	TextDrawSetShadow(TextSalario[15], 0);
-	TextDrawAlignment(TextSalario[15], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[15], -1435566081);
-	TextDrawBackgroundColour(TextSalario[15], 255);
-	TextDrawBoxColour(TextSalario[15], 50);
-	TextDrawUseBox(TextSalario[15], false);
-	TextDrawSetProportional(TextSalario[15], true);
-	TextDrawSetSelectable(TextSalario[15], false);
-
-	TextSalario[16] = TextDrawCreate(54.000000, 287.000000, "_");
-	TextDrawFont(TextSalario[16], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[16], 0.620832, 1.499997);
-	TextDrawTextSize(TextSalario[16], 304.500000, 85.500000);
-	TextDrawSetOutline(TextSalario[16], 2);
-	TextDrawSetShadow(TextSalario[16], 0);
-	TextDrawAlignment(TextSalario[16], TEXT_DRAW_ALIGN:2);
-	TextDrawColour(TextSalario[16], -1);
-	TextDrawBackgroundColour(TextSalario[16], 255);
-	TextDrawBoxColour(TextSalario[16], 255);
-	TextDrawUseBox(TextSalario[16], true);
-	TextDrawSetProportional(TextSalario[16], true);
-	TextDrawSetSelectable(TextSalario[16], false);
-
-	TextSalario[17] = TextDrawCreate(12.000000, 287.000000, "LD_BEAT:chit");
-	TextDrawFont(TextSalario[17], TEXT_DRAW_FONT:4);
-	TextDrawLetterSize(TextSalario[17], 0.600000, 2.000000);
-	TextDrawTextSize(TextSalario[17], 12.500000, 13.000000);
-	TextDrawSetOutline(TextSalario[17], 1);
-	TextDrawSetShadow(TextSalario[17], 0);
-	TextDrawAlignment(TextSalario[17], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[17], -1);
-	TextDrawBackgroundColour(TextSalario[17], 255);
-	TextDrawBoxColour(TextSalario[17], 50);
-	TextDrawUseBox(TextSalario[17], true);
-	TextDrawSetProportional(TextSalario[17], true);
-	TextDrawSetSelectable(TextSalario[17], false);
-
-	TextSalario[18] = TextDrawCreate(17.000000, 298.000000, "i");
-	TextDrawFont(TextSalario[18], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[18], 0.274998, -0.899998);
-	TextDrawTextSize(TextSalario[18], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[18], 0);
-	TextDrawSetShadow(TextSalario[18], 0);
-	TextDrawAlignment(TextSalario[18], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[18], 255);
-	TextDrawBackgroundColour(TextSalario[18], 255);
-	TextDrawBoxColour(TextSalario[18], 50);
-	TextDrawUseBox(TextSalario[18], false);
-	TextDrawSetProportional(TextSalario[18], true);
-	TextDrawSetSelectable(TextSalario[18], false);
-
-	TextSalario[19] = TextDrawCreate(28.000000, 286.000000, "O salario vai direto para a sua");
-	TextDrawFont(TextSalario[19], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[19], 0.116663, 0.749997);
-	TextDrawTextSize(TextSalario[19], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[19], 0);
-	TextDrawSetShadow(TextSalario[19], 0);
-	TextDrawAlignment(TextSalario[19], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[19], -1);
-	TextDrawBackgroundColour(TextSalario[19], 255);
-	TextDrawBoxColour(TextSalario[19], 50);
-	TextDrawUseBox(TextSalario[19], false);
-	TextDrawSetProportional(TextSalario[19], true);
-	TextDrawSetSelectable(TextSalario[19], false);
-
-	TextSalario[20] = TextDrawCreate(28.000000, 293.000000, "conta bancaria. Utilize o /RG");
-	TextDrawFont(TextSalario[20], TEXT_DRAW_FONT:1);
-	TextDrawLetterSize(TextSalario[20], 0.116663, 0.699998);
-	TextDrawTextSize(TextSalario[20], 400.000000, 17.000000);
-	TextDrawSetOutline(TextSalario[20], 0);
-	TextDrawSetShadow(TextSalario[20], 0);
-	TextDrawAlignment(TextSalario[20], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[20], -1);
-	TextDrawBackgroundColour(TextSalario[20], 255);
-	TextDrawBoxColour(TextSalario[20], 50);
-	TextDrawUseBox(TextSalario[20], false);
-	TextDrawSetProportional(TextSalario[20], true);
-	TextDrawSetSelectable(TextSalario[20], false);
-
-	TextSalario[21] = TextDrawCreate(2.000000, 175.000000, "PARTICLE:lamp_shad_64");
-	TextDrawFont(TextSalario[21], TEXT_DRAW_FONT:4);
-	TextDrawLetterSize(TextSalario[21], 0.600000, 2.000000);
-	TextDrawTextSize(TextSalario[21], 103.500000, 127.000000);
-	TextDrawSetOutline(TextSalario[21], 1);
-	TextDrawSetShadow(TextSalario[21], 0);
-	TextDrawAlignment(TextSalario[21], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(TextSalario[21], -219);
-	TextDrawBackgroundColour(TextSalario[21], 255);
-	TextDrawBoxColour(TextSalario[21], 50);
-	TextDrawUseBox(TextSalario[21], true);
-	TextDrawSetProportional(TextSalario[21], true);
-	TextDrawSetSelectable(TextSalario[21], false);
 
 	// Tela Registro Spawn
 	textMapa[0] = TextDrawCreate(246, 118, "bg"); // Los santos
@@ -101037,47 +101081,56 @@ public OnGameModeInit()
     TextDrawBackgroundColour(textEntrada[2], 255);
     TextDrawFont(textEntrada[2], TEXT_DRAW_FONT_2);
 
-	textSafeZone[0] = TextDrawCreate(84.000000, 323.000000, "Area_Neutra");
-	TextDrawFont(textSafeZone[0], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(textSafeZone[0], 0.191666, 0.799996);
-	TextDrawTextSize(textSafeZone[0], 400.000000, -13.000000);
-	TextDrawSetOutline(textSafeZone[0], 0);
+	textSafeZone[0] = TextDrawCreate(15.000, 278.000, "LD_SPAC:white");
+	TextDrawTextSize(textSafeZone[0], 26.000, 9.000);
+	TextDrawAlignment(textSafeZone[0], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(textSafeZone[0], 252645375);
 	TextDrawSetShadow(textSafeZone[0], 0);
-	TextDrawAlignment(textSafeZone[0], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(textSafeZone[0], -1061109505);
+	TextDrawSetOutline(textSafeZone[0], 0);
 	TextDrawBackgroundColour(textSafeZone[0], 255);
-	TextDrawBoxColour(textSafeZone[0], 50);
-	TextDrawUseBox(textSafeZone[0], false);
+	TextDrawFont(textSafeZone[0], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(textSafeZone[0], true);
-	TextDrawSetSelectable(textSafeZone[0], false);
 
-	textSafeZone[1] = TextDrawCreate(84.000000, 323.000000, "_");
-	TextDrawFont(textSafeZone[1], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(textSafeZone[1], 0.600000, 0.850003);
-	TextDrawTextSize(textSafeZone[1], 298.500000, 51.000000);
-	TextDrawSetOutline(textSafeZone[1], 0);
+	textSafeZone[1] = TextDrawCreate(8.000, 276.000, "LD_BEAT:chit");
+	TextDrawTextSize(textSafeZone[1], 13.000, 13.000);
+	TextDrawAlignment(textSafeZone[1], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(textSafeZone[1], 252645375);
 	TextDrawSetShadow(textSafeZone[1], 0);
-	TextDrawAlignment(textSafeZone[1], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(textSafeZone[1], -1);
+	TextDrawSetOutline(textSafeZone[1], 0);
 	TextDrawBackgroundColour(textSafeZone[1], 255);
-	TextDrawBoxColour(textSafeZone[1], 120);
-	TextDrawUseBox(textSafeZone[1], true);
+	TextDrawFont(textSafeZone[1], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(textSafeZone[1], true);
-	TextDrawSetSelectable(textSafeZone[1], false);
 
-	textSafeZone[2] = TextDrawCreate(57.000000, 323.000000, "_");
-	TextDrawFont(textSafeZone[2], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(textSafeZone[2], 0.591665, 0.850003);
-	TextDrawTextSize(textSafeZone[2], 298.500000, -4.000000);
-	TextDrawSetOutline(textSafeZone[2], 0);
+	textSafeZone[2] = TextDrawCreate(34.000, 276.000, "LD_BEAT:chit");
+	TextDrawTextSize(textSafeZone[2], 13.000, 13.000);
+	TextDrawAlignment(textSafeZone[2], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(textSafeZone[2], 252645375);
 	TextDrawSetShadow(textSafeZone[2], 0);
-	TextDrawAlignment(textSafeZone[2], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(textSafeZone[2], -1);
+	TextDrawSetOutline(textSafeZone[2], 0);
 	TextDrawBackgroundColour(textSafeZone[2], 255);
-	TextDrawBoxColour(textSafeZone[2], -1962934017);
-	TextDrawUseBox(textSafeZone[2], true);
+	TextDrawFont(textSafeZone[2], TEXT_DRAW_FONT:4);
 	TextDrawSetProportional(textSafeZone[2], true);
-	TextDrawSetSelectable(textSafeZone[2], false);
+
+	textSafeZone[3] = TextDrawCreate(9.000, 278.000, "PARTICLE:lamp_shad_64");
+	TextDrawTextSize(textSafeZone[3], 35.000, 9.000);
+	TextDrawAlignment(textSafeZone[3], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(textSafeZone[3], 1804477235);
+	TextDrawSetShadow(textSafeZone[3], 0);
+	TextDrawSetOutline(textSafeZone[3], 0);
+	TextDrawBackgroundColour(textSafeZone[3], 255);
+	TextDrawFont(textSafeZone[3], TEXT_DRAW_FONT:4);
+	TextDrawSetProportional(textSafeZone[3], true);
+
+	textSafeZone[4] = TextDrawCreate(15.000, 280.000, "AREA_NEUTRA");
+	TextDrawLetterSize(textSafeZone[4], 0.109, 0.597);
+	TextDrawTextSize(textSafeZone[4], -11.000, -10.000);
+	TextDrawAlignment(textSafeZone[4], TEXT_DRAW_ALIGN:1);
+	TextDrawColour(textSafeZone[4], -64);
+	TextDrawSetShadow(textSafeZone[4], 0);
+	TextDrawSetOutline(textSafeZone[4], 0);
+	TextDrawBackgroundColour(textSafeZone[4], 150);
+	TextDrawFont(textSafeZone[4], TEXT_DRAW_FONT:1);
+	TextDrawSetProportional(textSafeZone[4], true);
 
     criarCelularTextdraw();
 
@@ -101086,14 +101139,9 @@ public OnGameModeInit()
 	new dia, mes, ano;
 	getdate(ano, mes, dia);
 
-    format(ClockTime[dDayf], 20, GetWeekDay());
 	format(stringPCMD, 20, "%02d/%02d/%02d", dia, mes, ano);
 
-	TextDrawSetString(Rodape[5], stringPCMD);
-
-	TextDrawSetString(Rodape[6], ClockTime[dDayf]);
-
-    gettime(ClockTime[tHour], ClockTime[tMinute], ClockTime[tSecond]);
+	TextDrawSetString(Rodape[40], stringPCMD);
 
 	// Outros
 
@@ -101482,141 +101530,103 @@ RP::PayDay(playerid)
 			new Float:result = ((117 - 3.0) + (((((117 - 2.0) + 136) - 117) / expquantidade) * new_value));
 
 			// Verificar se já tem textdraw
+
 			if(TimerSalario[playerid] != -1)
 			{
-				// Para o timer antes de fazer a limpeza
-				KillTimer(TimerSalario[playerid]);
-				TimerSalario[playerid] = -1; // Reseta a variável do timer
-
-				// ESCONDER as TextDraws GLOBAIS (estava usando Show, agora Hide)
-				Loop:i(0, 23)
-					TextDrawHideForPlayer(playerid, TextSalario[i]);
-					
-				// DESTRUIR as PlayerTextDraws
-				Loop:i(0, 7) // Só vai até 7 porque você só cria de 0 a 7
-				{
-					if(TextSalarioPlayer[playerid][i] != PlayerText:INVALID_TEXT_DRAW)
-					{
-						PlayerTextDrawHide(playerid, TextSalarioPlayer[playerid][i]);
-						PlayerTextDrawDestroy(playerid, TextSalarioPlayer[playerid][i]);
-						TextSalarioPlayer[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-					}
-				}
+				Loop:i(0, 10)
+			 		PlayerTextDrawDestroy(playerid, TextSalarioPlayer[playerid][i]);
 			}
 
 			// Criar textdraw do Salário
 
-			TextSalarioPlayer[playerid][0] = CreatePlayerTextDraw(playerid, 56.000000, 236.000000, fmat_return("(%d/%d)", PlayerInfo[playerid][pRespeito], expquantidade));
-			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][0], TEXT_DRAW_FONT:2);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][0], 0.116663, 0.649999);
-			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][0], 400.000000, 17.000000);
-			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][0], 0);
-			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][0], 0);
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][0], TEXT_DRAW_ALIGN:1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][0], -2686793);
-			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][0], 255);
-			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][0], 50);
-			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][0], false);
-			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][0], true);
-			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][0], false);
+			TextSalarioPlayer[playerid][0] = CreatePlayerTextDraw(playerid, 115.250, 220, "~n~"); // Barra de progresso
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][0], TEXT_DRAW_ALIGN_LEFT);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][0], 0.44166600704193, 0.3499990105629);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][0], 0xFFFFFFFF);
+		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][0], result, -0.5);
+		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][0], 0xFFFFFF83);
+		    PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][0], true);
+		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][0], false);
+		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][0], 1);
+		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][0], 0x000000FF);
+		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][0], TEXT_DRAW_FONT_1);
 
-			TextSalarioPlayer[playerid][1] = CreatePlayerTextDraw(playerid, 73.000000, 207.000000, fmat_return("+ %s", ConvertMoney(checks)));
-			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][1], TEXT_DRAW_FONT:2);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][1], 0.108332, 0.649999);
-			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][1], 400.000000, 17.000000);
-			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][1], 0);
-			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][1], 0);
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][1], TEXT_DRAW_ALIGN:1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][1], 852001484);
-			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][1], 255);
-			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][1], 50);
-			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][1], false);
-			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][1], true);
-			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][1], false);
+			TextSalarioPlayer[playerid][1] = CreatePlayerTextDraw(playerid, 180, 205, fmat_return("PROGRESSAO DE SEU LEVEL (%.0f%%)", (float(new_value) / float(expquantidade)) * float(100)));
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][1], TEXT_DRAW_ALIGN_CENTRE);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][1], 0.18332900106907, 1.1000000238419);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][1], 0xFFFFFF7D);
+		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][1], 400, 266.5);
+		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][1], 0x00000032);
+		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][1], false);
+		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][1], 0);
+		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][1], 0x000000FF);
+		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][1], TEXT_DRAW_FONT_1);
 
-			TextSalarioPlayer[playerid][2] = CreatePlayerTextDraw(playerid, 81.000000, 214.000000, fmat_return("+ %s", ConvertMoney(tmpintrate)));
-			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][2], TEXT_DRAW_FONT:2);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][2], 0.108332, 0.649999);
-			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][2], 400.000000, 17.000000);
-			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][2], 0);
-			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][2], 0);
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][2], TEXT_DRAW_ALIGN:1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][2], 852001484);
-			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][2], 255);
-			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][2], 50);
-			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][2], false);
-			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][2], true);
-			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][2], false);
+			TextSalarioPlayer[playerid][2] = CreatePlayerTextDraw(playerid, 178, 225,fmat_return("Respeitos (%d/%d)", PlayerInfo[playerid][pRespeito], expquantidade));
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][2], TEXT_DRAW_ALIGN_CENTRE);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][2], 0.1416629999876, 0.85000002384186);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][2], 0xFFFFFFAF);
+		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][2], 475, 183);
+		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][2], 0x00000032);
+		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][2], false);
+		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][2], 0);
+		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][2], 0x000000FF);
+		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][2], TEXT_DRAW_FONT_2);
 
-			TextSalarioPlayer[playerid][3] = CreatePlayerTextDraw(playerid, 87.000000, 221.000000, fmat_return("+ %d", QuantidadeRespeitos));
-			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][3], TEXT_DRAW_FONT:2);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][3], 0.108332, 0.649999);
-			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][3], 400.000000, 17.000000);
-			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][3], 0);
-			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][3], 0);
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][3], TEXT_DRAW_ALIGN:1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][3], -2686772);
-			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][3], 255);
-			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][3], 50);
-			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][3], false);
-			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][3], true);
-			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][3], false);
+			TextSalarioPlayer[playerid][3] = CreatePlayerTextDraw(playerid, 252, 238, fmat_return("R$%s", ConvertMoney(checks)));
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][3], TEXT_DRAW_ALIGN_RIGHT);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][3], 0.18332900106907, 1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][3], 0x00FF00AF);
+		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][3], 400, 17);
+		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][3], 0x00000032);
+		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][3], false);
+		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][3], 0);
+		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][3], 0x000000FF);
+		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][3], TEXT_DRAW_FONT_1);
 
-			TextSalarioPlayer[playerid][4] = CreatePlayerTextDraw(playerid, 79.000000, 244.000000, fmat_return("- %s", ConvertMoney(impostoRenda)));
-			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][4], TEXT_DRAW_FONT:2);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][4], 0.108332, 0.649999);
-			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][4], 400.000000, 17.000000);
-			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][4], 0);
-			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][4], 0);
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][4], TEXT_DRAW_ALIGN:1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][4], -16777012);
-			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][4], 255);
-			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][4], 50);
-			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][4], false);
-			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][4], true);
-			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][4], false);
+			TextSalarioPlayer[playerid][4] = CreatePlayerTextDraw(playerid, 252, 247, fmat_return("%d", QuantidadeRespeitos));
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][4], TEXT_DRAW_ALIGN_RIGHT);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][4], 0.1958310008049, 1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][4], 0xB0E2FFFF);
+		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][4], 400, 17);
+		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][4], 0x00000032);
+		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][4], false);
+		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][4], 0);
+		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][4], 0x000000FF);
+		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][4], TEXT_DRAW_FONT_1);
 
-			TextSalarioPlayer[playerid][5] = CreatePlayerTextDraw(playerid, 75.000000, 251.000000, fmat_return("R$%s", ConvertMoney(Conta)));
-			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][5], TEXT_DRAW_FONT:2);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][5], 0.095830, 0.649999);
-			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][5], 400.000000, 17.000000);
-			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][5], 0);
-			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][5], 0);
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][5], TEXT_DRAW_ALIGN:1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][5], -1);
-			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][5], 255);
-			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][5], 50);
-			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][5], false);
-			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][5], true);
-			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][5], false);
+			TextSalarioPlayer[playerid][5] = CreatePlayerTextDraw(playerid, 252, 265, fmat_return("-R$%s", ConvertMoney(impostoRenda)));
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][5], TEXT_DRAW_ALIGN_RIGHT);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][5], 0.18332900106907, 1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][5], 0xFF6A6ACF);
+		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][5], 400, 17);
+		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][5], 0x00000032);
+		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][5], false);
+		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][5], 0);
+		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][5], 0x000000FF);
+		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][5], TEXT_DRAW_FONT_1);
 
-			TextSalarioPlayer[playerid][6] = CreatePlayerTextDraw(playerid, 75.000000, 258.000000, fmat_return("R$%s", ConvertMoney(PlayerInfo[playerid][pConta])));
-			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][6], TEXT_DRAW_FONT:2);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][6], 0.095830, 0.649999);
-			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][6], 400.000000, 17.000000);
-			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][6], 0);
-			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][6], 0);
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][6], TEXT_DRAW_ALIGN:1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][6], -1);
-			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][6], 255);
-			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][6], 50);
-			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][6], false);
-			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][6], true);
-			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][6], false);
+		 	TextSalarioPlayer[playerid][6] = CreatePlayerTextDraw(playerid, 249, 284, fmat_return("R$%s~n~R$%s~n~R$%s~n~", ConvertMoney(tmpintrate), ConvertMoney(Conta), ConvertMoney(PlayerInfo[playerid][pConta])));
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][6], TEXT_DRAW_ALIGN_RIGHT);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][6], 0.18332900106907, 1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][6], 0xFFFFFFFF);
+		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][6], 400, 17);
+		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][6], 0x00000032);
+		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][6], false);
+		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][6], 0);
+		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][6], 0x000000FF);
+		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][6], TEXT_DRAW_FONT_1);
 
-			TextSalarioPlayer[playerid][7] = CreatePlayerTextDraw(playerid, 76.000000, 264.000000, fmat_return("%d/350", PlayerInfo[playerid][pPontosCaixa]));
-			PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][7], TEXT_DRAW_FONT:2);
-			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][7], 0.091664, 0.649999);
-			PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][7], 400.000000, 17.000000);
-			PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][7], 0);
-			PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][7], 0);
-			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][7], TEXT_DRAW_ALIGN:1);
-			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][7], -2686793);
-			PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][7], 255);
-			PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][7], 50);
-			PlayerTextDrawUseBox(playerid, TextSalarioPlayer[playerid][7], false);
-			PlayerTextDrawSetProportional(playerid, TextSalarioPlayer[playerid][7], true);
-			PlayerTextDrawSetSelectable(playerid, TextSalarioPlayer[playerid][7], false);
+		 	TextSalarioPlayer[playerid][7] = CreatePlayerTextDraw(playerid, 252, 319, fmat_return("%d/350", PlayerInfo[playerid][pPontosCaixa]));
+			PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][7], TEXT_DRAW_ALIGN_RIGHT);
+			PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][7], 0.17499700188637, 1);
+			PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][7], 0xFF0000FF);
+		    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][7], 400, 17);
+		    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][7], 0x00000032);
+		    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][7], false);
+		    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][7], 0);
+		    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][7], 0x000000FF);
+		    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][7], TEXT_DRAW_FONT_2);
 
             //------------------------------------------------------------------
 
@@ -101629,8 +101639,45 @@ RP::PayDay(playerid)
 			PlayerTextDrawShow(playerid, TextSalarioPlayer[playerid][6]);
 			PlayerTextDrawShow(playerid, TextSalarioPlayer[playerid][7]);
 
-			Loop:i(0, 23)
+			Loop:i(0, 9)
 			    TextDrawShowForPlayer(playerid, TextSalario[i]);
+
+			// Caso seja alugada
+
+            if(PlayerInfo[playerid][pAluguelkey] != 999)
+            {
+			 	TextSalarioPlayer[playerid][8] = CreatePlayerTextDraw(playerid, 129, 347, fmat_return("Aluguel casa (id: %d)", PlayerInfo[playerid][pAluguelkey]));
+				PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][8], TEXT_DRAW_ALIGN_LEFT);
+				PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][8], 0.15416200459003, 0.89999902248383);
+				PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][8], 0xFFFFFFAF);
+			    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][8], 400, 17);
+			    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][8], 0x00000032);
+			    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][8], false);
+			    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][8], 0);
+			    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][8], 0x000000FF);
+			    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][8], TEXT_DRAW_FONT_2);
+
+			 	TextSalarioPlayer[playerid][9] = CreatePlayerTextDraw(playerid, 252, 346, fmat_return("-R$%s", ConvertMoney(CasaInfo[PlayerInfo[playerid][pAluguelkey]][hValorAluguel])));
+				PlayerTextDrawAlignment(playerid, TextSalarioPlayer[playerid][9], TEXT_DRAW_ALIGN_RIGHT);
+				PlayerTextDrawLetterSize(playerid, TextSalarioPlayer[playerid][9], 0.18332900106907, 1);
+				PlayerTextDrawColour(playerid, TextSalarioPlayer[playerid][9], 0xFF6A6ACF);
+			    PlayerTextDrawTextSize(playerid, TextSalarioPlayer[playerid][9], 400, 17);
+			    PlayerTextDrawBoxColour(playerid, TextSalarioPlayer[playerid][9], 0x00000032);
+			    PlayerTextDrawSetShadow(playerid, TextSalarioPlayer[playerid][9], false);
+			    PlayerTextDrawSetOutline(playerid, TextSalarioPlayer[playerid][9], 0);
+			    PlayerTextDrawBackgroundColour(playerid, TextSalarioPlayer[playerid][9], 0x000000FF);
+			    PlayerTextDrawFont(playerid, TextSalarioPlayer[playerid][9], TEXT_DRAW_FONT_1);
+
+			    PlayerTextDrawShow(playerid, TextSalarioPlayer[playerid][8]);
+			    PlayerTextDrawShow(playerid, TextSalarioPlayer[playerid][9]);
+
+			    TextDrawShowForPlayer(playerid, TextSalario[9]);
+			}
+			else
+			{
+			 	TextSalarioPlayer[playerid][8] = CreatePlayerTextDraw(playerid, 129, 347, "_");
+			 	TextSalarioPlayer[playerid][9] = CreatePlayerTextDraw(playerid, 252, 346, "_");
+			}
 
 			// Esconder velocimetro
 
@@ -101739,24 +101786,32 @@ RP::CloseSalario(playerid)
 
 	// Esconder o texto de salário
 
-	// DESTRUIR PlayerTextDraws (0 a 7)
-	Loop:i(0, 8)
+	Loop:i(0, 10)
 	{
-		if(TextSalarioPlayer[playerid][i] != PlayerText:INVALID_TEXT_DRAW)
-		{
-			PlayerTextDrawHide(playerid, TextSalarioPlayer[playerid][i]);
-			PlayerTextDrawDestroy(playerid, TextSalarioPlayer[playerid][i]);
-			TextSalarioPlayer[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-		}
-	}
-
-	// ESCONDER TextDraws Globais (0 a 22)
-	Loop:i(0, 23)
-	{
-		TextDrawHideForPlayer(playerid, TextSalario[i]);
+ 		PlayerTextDrawDestroy(playerid, TextSalarioPlayer[playerid][i]);
+	    TextDrawHideForPlayer(playerid, TextSalario[i]);
 	}
 	return 1;
 }
+
+stock strtok(const string[], &index)
+{
+	new length = strlen(string);
+	while ((index < length) && (string[index] <= ' '))
+	{
+		index++;
+	}
+	new offset = index;
+	new result[20];
+	while ((index < length) && (string[index] > ' ') && ((index - offset) < (sizeof(result) - 1)))
+	{
+		result[index - offset] = string[index];
+		index++;
+	}
+	result[index - offset] = EOS;
+	return result;
+}
+
 stock strtok(const string[], &index)
 {
 	new length = strlen(string);
@@ -105190,8 +105245,28 @@ stock ShowTextDraws(playerid)
 	TextDrawShowForPlayer(playerid, Rodape[29]);
 	TextDrawShowForPlayer(playerid, Rodape[30]);
 	TextDrawShowForPlayer(playerid, Rodape[31]);
+	TextDrawShowForPlayer(playerid, Rodape[32]);
+	TextDrawShowForPlayer(playerid, Rodape[33]);
+	TextDrawShowForPlayer(playerid, Rodape[34]);
+	TextDrawShowForPlayer(playerid, Rodape[35]);
+	TextDrawShowForPlayer(playerid, Rodape[36]);
+	TextDrawShowForPlayer(playerid, Rodape[37]);
+	TextDrawShowForPlayer(playerid, Rodape[38]);
+	TextDrawShowForPlayer(playerid, Rodape[39]);
+	TextDrawShowForPlayer(playerid, Rodape[40]);
+	TextDrawShowForPlayer(playerid, Rodape[41])
+	TextDrawShowForPlayer(playerid, Rodape[42]);
+	TextDrawShowForPlayer(playerid, Rodape[43]);
+	TextDrawShowForPlayer(playerid, Rodape[44]);
+	TextDrawShowForPlayer(playerid, Rodape[45]);
+	TextDrawShowForPlayer(playerid, Rodape[46]);
 
-	PlayerTextDrawShow(playerid, TextPayDay[playerid]);
+	PlayerTextDrawShow(playerid, TextPayDay[playerid][0]);
+	PlayerTextDrawShow(playerid, TextPayDay[playerid][1]);
+	PlayerTextDrawShow(playerid, TextPayDay[playerid][2]);
+	PlayerTextDrawShow(playerid, TextPayDay[playerid][3]);
+	PlayerTextDrawShow(playerid, TextPayDay[playerid][4]);
+	PlayerTextDrawShow(playerid, TextPayDay[playerid][5]);
 
 	new stringGold[19];
 
@@ -105199,12 +105274,12 @@ stock ShowTextDraws(playerid)
 	PlayerTextDrawShow(playerid, TextOuros[playerid]);
 	PlayerTextDrawSetString(playerid, TextOuros[playerid], stringGold);
 
-	if(!ConfigInfo[playerid][cMoedas])
+	/*if(!ConfigInfo[playerid][cMoedas])
 	{
 		PlayerTextDrawShow(playerid, TextMoedas[playerid]);
 	} else {
 		TextDrawShowForPlayer(playerid, Rodape[11]);
-	}
+	}*/
 	if(!ConfigInfo[playerid][cFomeSede])
 	{
 	    GivePlayerFome(playerid, 0);
@@ -151154,18 +151229,12 @@ public Clock()
 	// Setar a string na textdraw do contador
 
 	new string[20];
-	format(string, 9, "%02d:%02d:%02d", ClockTime[tHour], ClockTime[tMinute], ClockTime[tSecond]);
-
-	TextDrawSetString(Rodape[4], string);
-	// Verificar para alterar o dia
 
 	if(ClockTime[tHour] == 0 && ClockTime[tMinute] == 0 && (ClockTime[tSecond] >= 0 || ClockTime[tSecond] <= 10))
 	{
-		format(ClockTime[dDayf], 20, GetWeekDay());
 		format(string, 20, "%02d/%02d/%02d", ClockTime[dDay], ClockTime[dMonth], ClockTime[dYear]);
 
-		TextDrawSetString(Rodape[5], string);
-		TextDrawSetString(Rodape[6], ClockTime[dDayf]);
+		TextDrawSetString(Rodape[40], string);
 
 		// Verificar os bônus
 
@@ -157064,7 +157133,7 @@ RP::mostrarTelaLogin(playerid)
 
 	if(playerIsBanned[playerid])
 	{
-		Loop:i(0, 12)
+		Loop:i(0, 25)
  			TextDrawHideForPlayer(playerid, loadTela[i]);
         PlayerTextDrawDestroy(playerid, loadTelaPlayer[playerid]);
 
@@ -157094,7 +157163,7 @@ RP::mostrarTelaLogin(playerid)
 	{
 	    CarregandoTelaLogin[playerid] = 0;
 
-		Loop:i(0, 12)
+		Loop:i(0, 24)
  			TextDrawHideForPlayer(playerid, loadTela[i]);
         PlayerTextDrawDestroy(playerid, loadTelaPlayer[playerid]);
 
@@ -157678,6 +157747,8 @@ stock AbrirInventario(playerid, user = true)
 			TextDrawHideForPlayer(playerid, textSafeZone[0]);
 			TextDrawHideForPlayer(playerid, textSafeZone[1]);
 			TextDrawHideForPlayer(playerid, textSafeZone[2]);
+			TextDrawShowForPlayer(playerid, textSafeZone[3]);
+			TextDrawShowForPlayer(playerid, textSafeZone[4]);
 		}
 
 		// Criar as textdraws para o inventário
@@ -157835,6 +157906,8 @@ stock FecharInventario(playerid, cancel = true)
 			TextDrawShowForPlayer(playerid, textSafeZone[0]);
 			TextDrawShowForPlayer(playerid, textSafeZone[1]);
 			TextDrawShowForPlayer(playerid, textSafeZone[2]);
+			TextDrawShowForPlayer(playerid, textSafeZone[3]);
+			TextDrawShowForPlayer(playerid, textSafeZone[4]);
 
 		}
 
