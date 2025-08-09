@@ -87,7 +87,7 @@ stock SalvarRifa(id)
 	return 1;
 }
 
-RP::SalvarRifa_(id)
+MC::SalvarRifa_(id)
 {
     if(cache_num_rows())
     {

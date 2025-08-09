@@ -209,7 +209,7 @@ stock CreateRoulettePage(playerid)
 
 new RollUpdatePage[MAX_PLAYERS];
 
-RP::RollUpdate(playerid)
+MC::RollUpdate(playerid)
 {
     ++RollTimeUpdate[playerid];
 	++RollUpdatePage[playerid];

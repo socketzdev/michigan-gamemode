@@ -762,7 +762,7 @@ CMD:verlogstrade(playerid, const params[])
 
 // Query
 
-RP::queryLogsTrade(playerid)
+MC::queryLogsTrade(playerid)
 {
     new rows, count;
     cache_get_row_count(rows);
@@ -792,7 +792,7 @@ RP::queryLogsTrade(playerid)
 	return 1;
 }
 
-RP::queryLogsTrade_2(playerid)
+MC::queryLogsTrade_2(playerid)
 {
 	if(cache_num_rows())
 	{

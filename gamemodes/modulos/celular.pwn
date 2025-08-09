@@ -1251,7 +1251,7 @@ stock criarTextCalling(playerid, fecharpadrao = true)
     return 1;
 }
 
-RP::verContato(playerid)
+MC::verContato(playerid)
 {
     if(!celularAberto[playerid] || vendoContato[playerid])
         return 0;
@@ -2262,7 +2262,7 @@ stock exibirCelularNotificacoes(playerid)
     return 1;
 }
 
-RP::queryExibirNotificacoesC(playerid)
+MC::queryExibirNotificacoesC(playerid)
 {
     if(!CheckConnect(playerid))
         return 0;
@@ -2302,7 +2302,7 @@ RP::queryExibirNotificacoesC(playerid)
     return 1;
 }
 
-RP::destruirNotificacoes(playerid)
+MC::destruirNotificacoes(playerid)
 {
     if(!CheckConnect(playerid))
         return 0;

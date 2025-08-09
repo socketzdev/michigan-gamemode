@@ -1,10 +1,12 @@
-////////////////////////////////////////////////////////////////////////////////////////
-// ____  _   _ ____  ____  _____ __  __  ___       ____  ____   ____ ///////////////////
-/// ___|| | | |  _ \|  _ \| ____|  \/  |/ _ \     |  _ \|  _ \ / ___|///////////////////
-//\___ \| | | | |_) | |_) |  _| | |\/| | | | |    | |_) | |_) | |  _ ///////////////////
-// ___) | |_| |  __/|  _ <| |___| |  | | |_| |    |  _ <|  __/| |_| |///////////////////
-//|____/ \___/|_|   |_| \_\_____|_|  |_|\___/     |_| \_\_|    \____|///////////////////
-////////////////////////////////////////////////////////////////////////////////////////
+
+
+//	????   ??????? ??????????  ?????? ???????  ?????? ????   ???    ??????? ???????  ??????? 
+//	????? ???????????????????  ?????????????? ?????????????  ???    ???????????????????????? 
+//	?????????????????     ??????????????  ?????????????????? ???    ???????????????????  ????
+//	?????????????????     ??????????????   ?????????????????????    ??????????????? ???   ???
+//	??? ??? ?????????????????  ??????????????????  ?????? ??????    ???  ??????     ?????????
+//	???     ?????? ??????????  ?????? ??????? ???  ??????  ?????    ???  ??????      ???????
+                                                                                         																				 
 
 // Configurações principais do servidor
 #define     chat_voz                0 // 0 para não compilar com o sampvoice e 1 para compilar
@@ -61,7 +63,7 @@ new ServidorInfo;
 #define RELEASED(%0) \
      (((newkeys & (%0)) != (%0)) && ((oldkeys & (%0)) == (%0)))
 
-#define   RP::%0(%1) 	  	forward %0(%1); \
+#define   MC::%0(%1) 	  	forward %0(%1); \
 							public %0(%1)
 
 #define PlayerToPoint(%1,%2,%3)     IsPlayerInRangeOfPoint(%2, %1, %3)
@@ -684,7 +686,7 @@ stock SalvarDanosArmas(danos_id)
 	return 1;
 }
 
-RP::SalvarDanosArmas_(danos_id)
+MC::SalvarDanosArmas_(danos_id)
 {
     if(cache_num_rows())
     {
@@ -1283,7 +1285,7 @@ new PediuPraEntrar[MAX_PLAYERS];
 new Fala[512];
 
 //PCMD
-new moneySPMMD;
+new moneyMCMD;
 
 // Sistema de mostrar o dano.
 new TempoMostrarLifeGive[MAX_PLAYERS],
@@ -1347,14 +1349,14 @@ new bool:playerEnteredArea[MAX_PLAYERS];
 
 //---------------------------- TextDraws ----------------------------------------
 new Text:textGravarTela[4];
-new Text:Rodape[47];
+new Text:Rodape[55];
 new Text:TextDrawCQ;
 new Text:TextDrawBLUE;
 new Text:TextDrawRED;
 new Text:TextDrawGREEN;
 new Text:invBox[13];
 new Text:textTelaLogin[21];
-new Text:loadTela[25];
+new Text:loadTela[8];
 new Text:TextRound[3];
 new Text:TextGuerra[2];
 new Text:TextBalaoHospital[3];
@@ -1401,9 +1403,8 @@ new PlayerText:PorcentoFome[MAX_PLAYERS];
 new PlayerText:PorcentoSede[MAX_PLAYERS];
 new PlayerText:PorcentoFome2[MAX_PLAYERS];
 new PlayerText:PorcentoSede2[MAX_PLAYERS];
-new PlayerText:invSPM[MAX_PLAYERS][110];
-new PlayerText:TextMoedas[MAX_PLAYERS];
-new PlayerText:TextOuros[MAX_PLAYERS];
+new PlayerText:invMC[MAX_PLAYERS][110];
+new PlayerText:RodapePlayer[MAX_PLAYERS][6];
 new PlayerText:TextGTela[MAX_PLAYERS];
 new PlayerText:TextBalaoPlayer[MAX_PLAYERS][2];
 new PlayerText:TextRadar[MAX_PLAYERS];
@@ -1412,7 +1413,7 @@ new PlayerText:TextTVPlayer[MAX_PLAYERS];
 new PlayerText:TextPayDay[MAX_PLAYERS][7];
 new PlayerText:TextLoginNome[MAX_PLAYERS];
 new PlayerText:PTD_EditAttach[MAX_PLAYERS][2];
-new PlayerText:loadTelaPlayer[MAX_PLAYERS];
+new PlayerText:loadProgressBar[MAX_PLAYERS];
 new PlayerText:TextPostoPlayer[MAX_PLAYERS];
 new PlayerText:TextGrafitePlayer[MAX_PLAYERS][8];                               // Convertido para destroyer
 new PlayerText:Estrelas2[MAX_PLAYERS];
@@ -1428,7 +1429,7 @@ new PlayerText:textCorridaPlayer[MAX_PLAYERS][1];
 new PlayerText:textPrisaoPlayer[MAX_PLAYERS][2];
 new PlayerText:textFomeSedePlayer3[MAX_PLAYERS][4];
 new PlayerText:TextConquista[MAX_PLAYERS][20];
-new PlayerText:TextDinheiroSujo[MAX_PLAYERS];
+//new PlayerText:TextDinheiroSujo[MAX_PLAYERS];
 
 // ----------- ------------------ ------------------- --------------------------
 stock GetarLocalPreso(playerid, type = 0)
@@ -2071,14 +2072,14 @@ stock DevolverItem(const nick[], adminid, item_model, id)
 	else
 	{
 	    AddItemOff(nick, item_model, 1);
-	    EnviarNotificacao(nick, "SPM Informa", fmat_return("* Admin %s removeu o seu item criado %s (ID: %d), ele está em seu inventário!", PlayerName(adminid), NomeItemID(item_model), id));
+	    EnviarNotificacao(nick, "MC Informa", fmat_return("* Admin %s removeu o seu item criado %s (ID: %d), ele está em seu inventário!", PlayerName(adminid), NomeItemID(item_model), id));
 	}
 	return 1;
 }
 
 //------------------------- Sistema de Orelhas ---------------------------------
 
-RP::ShowDialogOrelhas(playerid)
+MC::ShowDialogOrelhas(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -2159,7 +2160,7 @@ new FamiliaInfo[MAX_FAMILIAS][enum_FamiliaInfo],
     AntiFloodFamilias[MAX_FAMILIAS],
     AntiFloodFamilia;
 
-RP::CarregarFamilias()
+MC::CarregarFamilias()
 {
     new rows;
     cache_get_row_count(rows);
@@ -2286,7 +2287,7 @@ function SalvarFamilia(id)
     mysql_tquery(MySQL, Query, "SalvarFamilia_", "d", id);
 }
 
-RP::SalvarFamilia_(id)
+MC::SalvarFamilia_(id)
 {
     if(cache_num_rows())
     {
@@ -2451,7 +2452,7 @@ stock RP_CreateFamily(playerid, const name[], const leader[], days, criado_item 
 	return id;
 }
 
-RP::RP_CreateFamilyInsertDatabase(id, playerid, criado_item)
+MC::RP_CreateFamilyInsertDatabase(id, playerid, criado_item)
 {
     FamiliaInfo[id][fID] = cache_insert_id();
 
@@ -2471,7 +2472,7 @@ RP::RP_CreateFamilyInsertDatabase(id, playerid, criado_item)
 	return 1;
 }
 
-RP::InviteFamilia(const invited[], familyid)
+MC::InviteFamilia(const invited[], familyid)
 {
 	if(!IsFamiliaValida(familyid))
 	    return 0;
@@ -2491,7 +2492,7 @@ RP::InviteFamilia(const invited[], familyid)
 	return 1;
 }
 
-RP::ClearMember(const expulsed[], familyid)
+MC::ClearMember(const expulsed[], familyid)
 {
 	if(!IsFamiliaValida(familyid))
 	    return 0;
@@ -2579,7 +2580,7 @@ stock ShowInfoFamilia(playerid, familiaid)
 	return 1;
 }
 
-RP::CheckFamiliaVIP()
+MC::CheckFamiliaVIP()
 {
 	foreach(new i: Familia)
 	{
@@ -2605,7 +2606,7 @@ RP::CheckFamiliaVIP()
 	return 1;
 }
 
-RP::verificarDesmanches()
+MC::verificarDesmanches()
 {
 	foreach(new i: Desmanches)
 	{
@@ -3177,7 +3178,7 @@ stock ShowPlayerDealershipHud(playerid)
 		Isso é usado para fazer o veículo girar
 */
 
-RP::OnDealershipBrowsingUpdate(playerid)
+MC::OnDealershipBrowsingUpdate(playerid)
 {
 	ConcessionariaInfo[playerid][cAngle] += 0.25;
 	if(ConcessionariaInfo[playerid][cAngle] > 359.0)
@@ -3743,7 +3744,7 @@ new PixacaoInfo[MAX_PIX][PixInfo] =
 	{0, "Ninguém", 2704.5264, -2144.3408, 11.0719}
 };
 
-RP::CarregarPichacoes()
+MC::CarregarPichacoes()
 {
 	new rows;
 	cache_get_row_count(rows);
@@ -3784,7 +3785,7 @@ stock SalvarPichacao(pichacao_id)
 	return 1;
 }
 
-RP::SalvarPichacao_(pichacao_id)
+MC::SalvarPichacao_(pichacao_id)
 {
     if(cache_num_rows())
     {
@@ -3926,7 +3927,7 @@ new AnuncioItens[MAX_ANUNCIOS][enum_AnuncioItens],
 	AnuncioIndex[MAX_PLAYERS][MAX_ANUNCIOS],
 	AnuncioInicio[MAX_PLAYERS] = 0;
 
-RP::CarregarAnuncios()
+MC::CarregarAnuncios()
 {
 	new rows;
     cache_get_row_count(rows);
@@ -4007,14 +4008,14 @@ stock TemAnuncioItem(playerid)
 }
 
 // Inserir acessorio na database
-RP::OnInsertAnuncioOnDatabase(index)
+MC::OnInsertAnuncioOnDatabase(index)
 {
     AnuncioItens[index][anitens_id] = cache_insert_id();
     return 1;
 }
 
 // Verificar os anuncios
-RP::ChecarAnuncios()
+MC::ChecarAnuncios()
 {
 	Loop:i(0, MAX_ANUNCIOS)
 	{
@@ -4077,7 +4078,7 @@ enum enum_AnuncioMoedas
 new AnuncioMoedas[MAX_MOEDAS][enum_AnuncioMoedas],
 	AnuncioMoedas_Moedas[MAX_PLAYERS];
 
-RP::CarregarMoedas()
+MC::CarregarMoedas()
 {
 	new rows;
     cache_get_row_count(rows);
@@ -4145,7 +4146,7 @@ UpdateWheelTarget()
 }
 
 //-------------------------------------------------
-RP::RotateWheel()
+MC::RotateWheel()
 {
     UpdateWheelTarget();
 
@@ -4241,7 +4242,7 @@ new Float:PortasCofre[][6] =
 	{2771.2795, 1393.2552, 801.5402, 0.0000, 0.0000, -90.0000}
 };
 
-RP::CarregarRoubos()
+MC::CarregarRoubos()
 {
 	new rows;
 	cache_get_row_count(rows);
@@ -4301,7 +4302,7 @@ stock SalvarRoubo(roubo_id)
 	return 1;
 }
 
-RP::SalvarRoubo_(roubo_id)
+MC::SalvarRoubo_(roubo_id)
 {
     if(cache_num_rows())
     {
@@ -5246,7 +5247,7 @@ enum portasRoubo
 	PORTA_DEPARTAMENTO
 }
 
-RP::FecharPorta(portasRoubo:gateid)
+MC::FecharPorta(portasRoubo:gateid)
 {
 	switch(gateid)
 	{
@@ -5802,7 +5803,7 @@ new bool:ComprandoVeiculo[MAX_PLAYERS];
 new MarcouMapa[MAX_PLAYERS];
 
 // Disfarces da PC -------------------------------------------------------------
-new DisfarceSPM[] =
+new DisfarceMC[] =
 {
 	1,  	7,  	14, 	16,
 	26,     27,     37,     58,
@@ -6193,7 +6194,7 @@ stock CarregarItens(playerid)
 
 // Carregar database do acessório
 
-RP::CarregarAcessorios(playerid)
+MC::CarregarAcessorios(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -6249,7 +6250,7 @@ RP::CarregarAcessorios(playerid)
 
 // Inserir acessorio na database
 
-RP::OnInsertAcessorioOnDatabase(playerid, index)
+MC::OnInsertAcessorioOnDatabase(playerid, index)
 {
     AcessorioInfo[playerid][index][accID] = cache_insert_id();
     return 1;
@@ -6341,7 +6342,7 @@ new BarrierInfo[13][enum_BarrierInfo] =
 
 new gBarrier[sizeof(BarrierInfo)];
 
-RP::BarrierClose(barrier)
+MC::BarrierClose(barrier)
 {
     BarrierInfo[barrier][brOpen] = false;
     MoveDynamicObject(gBarrier[barrier], BarrierInfo[barrier][brPos][0], BarrierInfo[barrier][brPos][1], BarrierInfo[barrier][brPos][2] + 0.75, BARRIER_SPEED, 0.0, 90.0, BarrierInfo[barrier][brPos][3] + 180);
@@ -6709,7 +6710,7 @@ new Float:edit_fScaleX[MAX_PLAYERS];
 new Float:edit_fScaleY[MAX_PLAYERS];
 new Float:edit_fScaleZ[MAX_PLAYERS];
 
-RP::VoltarAcessorio(playerid)
+MC::VoltarAcessorio(playerid)
 {
 	if(AcessorioSelecionado[playerid] != INVALID_ITEM_ID)
 	{
@@ -6764,7 +6765,7 @@ stock ys_EditAttachedObject(playerid, index, bool:custom = false)
 	return 0;
 }
 
-RP::ys_EditDynamicObject(playerid, STREAMER_TAG_OBJECT:objectid, bool:custom)
+MC::ys_EditDynamicObject(playerid, STREAMER_TAG_OBJECT:objectid, bool:custom)
 {
 	if(custom)
 	{
@@ -7877,7 +7878,7 @@ new AlinhamentosGrafite[3][enum_AlinhamentosGrafite] =
 	{2, "Direito"}
 };
 
-RP::CarregarGrafites()
+MC::CarregarGrafites()
 {
     new rows;
     cache_get_row_count(rows);
@@ -7926,7 +7927,7 @@ stock SalvarGrafite(id)
     mysql_tquery(MySQL, Query, "SalvarGrafite_", "d", id);
 }
 
-RP::SalvarGrafite_(id)
+MC::SalvarGrafite_(id)
 {
     if(cache_num_rows())
     {
@@ -8014,7 +8015,7 @@ stock RP_DestroyGrafite(id)
 	return 1;
 }
 
-RP::RP_CreateGrafite(playerid, Float:clX, Float:clY, Float:clZ, Float:clRX, Float:clRY, Float:clRZ, int, vw)
+MC::RP_CreateGrafite(playerid, Float:clX, Float:clY, Float:clZ, Float:clRX, Float:clRY, Float:clRZ, int, vw)
 {
     new id = Iter_Free(Grafites);
     if(id == -1)
@@ -8069,7 +8070,7 @@ RP::RP_CreateGrafite(playerid, Float:clX, Float:clY, Float:clZ, Float:clRX, Floa
     return id;
 }
 
-RP::RP_CreateGrafiteInsertDatabase(id)
+MC::RP_CreateGrafiteInsertDatabase(id)
 {
     GrafiteInfo[id][gID] = cache_insert_id();
 	return 1;
@@ -8142,7 +8143,7 @@ new const ObjectName[MAX_GROUPS_OBJECTS][18] =
 	"Placa de Ano Novo"
 };
 
-RP::CarregarMapas()
+MC::CarregarMapas()
 {
 	new rows;
 	cache_get_row_count(rows);
@@ -8174,7 +8175,7 @@ stock SalvarMapa(mapa_id)
 	return 1;
 }
 
-RP::SalvarMapa_(mapa_id)
+MC::SalvarMapa_(mapa_id)
 {
     if(cache_num_rows())
     {
@@ -8243,7 +8244,7 @@ stock OrgGuerraTerrorista(orgid)
 enum enum_InfoItem
 {
 	iVehicleVIP[2],
-	iItemSPM
+	iItemMC
 }
 new InfoItem[enum_InfoItem];
 new VehicleSelecionado[MAX_PLAYERS];
@@ -8253,7 +8254,7 @@ new VehicleSelecionado[MAX_PLAYERS];
 new Hostname[5][128];
 new qualnomeid[MAX_PLAYERS];
 
-RP::CarregarHostName()
+MC::CarregarHostName()
 {
 	// antes de tudo...
 
@@ -8290,7 +8291,7 @@ stock SalvarHostName(hostname_id)
 	return 1;
 }
 
-RP::SalvarHostName_(hostname_id)
+MC::SalvarHostName_(hostname_id)
 {
     if(cache_num_rows())
     {
@@ -8329,7 +8330,7 @@ enum topInfo
 }
 new TOPORG[topInfo];
 
-RP::CarregarTops()
+MC::CarregarTops()
 {
 	if(cache_num_rows())
 	{
@@ -8353,7 +8354,7 @@ RP::CarregarTops()
 
 // -----------------------------------------------------------------------------
 
-RP::CarregarMenuSistema()
+MC::CarregarMenuSistema()
 {
 	new rows;
 	cache_get_row_count(rows);
@@ -8398,7 +8399,7 @@ stock SalvarSistema(sistema_id)
 	return 1;
 }
 
-RP::SalvarSistema_(sistema_id)
+MC::SalvarSistema_(sistema_id)
 {
     if(cache_num_rows())
     {
@@ -8419,7 +8420,7 @@ RP::SalvarSistema_(sistema_id)
     }
 }
 
-RP::CarregarAnuncioServer()
+MC::CarregarAnuncioServer()
 {
 	if(cache_num_rows())
 	{
@@ -8439,7 +8440,7 @@ RP::CarregarAnuncioServer()
 	return 1;
 }
 
-RP::CarregarSistemas()
+MC::CarregarSistemas()
 {
 	if(cache_num_rows())
 	{
@@ -8462,7 +8463,7 @@ RP::CarregarSistemas()
 		cache_get_value_int(0, "veiculo_loja_vip_id", InfoItem[iVehicleVIP][0]);
 		cache_get_value_int(0, "veiculo_loja_vip_preco", InfoItem[iVehicleVIP][1]);
 
-		cache_get_value_int(0, "item_caixaSPM", InfoItem[iItemSPM]);
+		cache_get_value_int(0, "item_caixaMC", InfoItem[iItemMC]);
 		cache_get_value_int(0, "status_caixaouro", CaixaOuro_Status);
 
 		cache_get_value(0, "link_radio", LinkRadio, 128);
@@ -8702,7 +8703,7 @@ new Cores[] =
 new Mensagens[][] =
 {
 	"[DICA] Evite ser multado, a noite ande com o /farol de seu veículo sempre ligado!",
- 	"[DICA] Comandos Úteis: /menuSPM /comandos /admins /n /vip /menuvip /faq /ajuda /rg /inventario /minhaatividade!",
+ 	"[DICA] Comandos Úteis: /menuMC /comandos /admins /n /vip /menuvip /faq /ajuda /rg /inventario /minhaatividade!",
 	"[DICA] É novato(a)? Precisa de ajuda? Peça ajuda a nossa administração digitando /atendimento ou /n(Chat Dúvida)!",
 	"[DICA] Evite problemas com sua conta, tire print de seu /RG diariamente (Screenshot [F8])!",
 	"[DICA] Obtenha Caixa Surpresa automática por PayDay deixando seu personagem de modo /dormir no HOTEL dás 22h às 07h!",
@@ -9248,7 +9249,7 @@ new lojaInfo[MAX_ITENS_LOJA][enum_lojaInfo],
 	LojaAtiva,
 	LojaTempo;
 
-RP::CarregarLojaItens()
+MC::CarregarLojaItens()
 {
     new rows;
     cache_get_row_count(rows);
@@ -9326,7 +9327,7 @@ stock adicionarLojaItem(itemid, unidades, moedas, dinheiro)
 	return id;
 }
 
-RP::LojaItemInsertDatabase(id)
+MC::LojaItemInsertDatabase(id)
 {
     lojaInfo[id][lID] = cache_insert_id();
     return 1;
@@ -9695,7 +9696,7 @@ stock Elevator_MoveToFloor(floorid)
 	return 1;
 }
 
-RP::Elevator_Boost(floorid)
+MC::Elevator_Boost(floorid)
 {
 	// Aumenta a velocidade do elevador até atingir 'floorid'
 	StopDynamicObject(Obj_Elevator);
@@ -9708,7 +9709,7 @@ RP::Elevator_Boost(floorid)
 	return 1;
 }
 
-RP::Elevator_TurnToIdle()
+MC::Elevator_TurnToIdle()
 {
 	ElevatorState = ELEVATOR_STATE_IDLE;
 	ReadNextFloorInQueue();
@@ -9844,7 +9845,7 @@ new ObjetoInfo[MAX_OBJETOS][enum_ObjetoInfo],
     Iterator:Objetos<MAX_OBJETOS>,
     ConfigurandoObjeto[MAX_PLAYERS] = -1;
 
-RP::CarregarObjetos()
+MC::CarregarObjetos()
 {
     new rows;
     cache_get_row_count(rows);
@@ -9882,7 +9883,7 @@ stock SalvarObjeto(id)
     mysql_tquery(MySQL, Query, "SalvarObjeto_", "d", id);
 }
 
-RP::SalvarObjeto_(id)
+MC::SalvarObjeto_(id)
 {
     if(cache_num_rows())
     {
@@ -9937,7 +9938,7 @@ stock RP_DestroyObjeto(id)
         Iter_Remove(Objetos, id);
 }
 
-RP::RP_CreateObjeto(playerid, Modelo, Float:clX, Float:clY, Float:clZ, Float:clRX, Float:clRY, Float:clRZ, int, vw)
+MC::RP_CreateObjeto(playerid, Modelo, Float:clX, Float:clY, Float:clZ, Float:clRX, Float:clRY, Float:clRZ, int, vw)
 {
     new id = Iter_Free(Objetos);
     if(id == -1)
@@ -9981,7 +9982,7 @@ RP::RP_CreateObjeto(playerid, Modelo, Float:clX, Float:clY, Float:clZ, Float:clR
     return id;
 }
 
-RP::RP_CreateObjetoInsertDatabase(id)
+MC::RP_CreateObjetoInsertDatabase(id)
 {
     ObjetoInfo[id][oID] = cache_insert_id();
 	return 1;
@@ -10009,7 +10010,7 @@ new BauInfo[MAX_BAUS][enum_BauInfo],
     Iterator:Baus<MAX_BAUS>,
     EditandoBau[MAX_PLAYERS] = -1;
 
-RP::CarregarBaus()
+MC::CarregarBaus()
 {
     new rows;
     cache_get_row_count(rows);
@@ -10055,7 +10056,7 @@ stock SalvarBau(id)
     return 1;
 }
 
-RP::SalvarBau_(id)
+MC::SalvarBau_(id)
 {
     if(cache_num_rows())
     {
@@ -10087,7 +10088,7 @@ stock SalvarBau_Itens(id)
     return 1;
 }
 
-RP::SalvarBau_Itens_(id)
+MC::SalvarBau_Itens_(id)
 {
     if(cache_num_rows())
     {
@@ -10150,7 +10151,7 @@ stock RP_DestroyBau(id)
         Iter_Remove(Baus, id);
 }
 
-RP::RP_CreateBau(playerid, Float:clX, Float:clY, Float:clZ, Float:clRX, Float:clRY, Float:clRZ, int, vw)
+MC::RP_CreateBau(playerid, Float:clX, Float:clY, Float:clZ, Float:clRX, Float:clRY, Float:clRZ, int, vw)
 {
     new id = Iter_Free(Baus);
     if(id == -1)
@@ -10196,7 +10197,7 @@ RP::RP_CreateBau(playerid, Float:clX, Float:clY, Float:clZ, Float:clRX, Float:cl
     return id;
 }
 
-RP::RP_CreateBauInsertDatabase(id)
+MC::RP_CreateBauInsertDatabase(id)
 {
     BauInfo[id][bID] = cache_insert_id();
 	return 1;
@@ -10237,7 +10238,7 @@ enum enum_CEInfo
 new CEInfo[MAX_CAIXAEQUIP][enum_CEInfo],
     Iterator:CEss<MAX_CAIXAEQUIP>;
 
-RP::CarregarCEs()
+MC::CarregarCEs()
 {
     new rows;
     cache_get_row_count(rows);
@@ -10292,7 +10293,7 @@ stock SalvarCE(id)
     mysql_tquery(MySQL, Query, "SalvarCE_", "d", id);
 }
 
-RP::SalvarCE_(id)
+MC::SalvarCE_(id)
 {
     if(cache_num_rows())
     {
@@ -10313,7 +10314,7 @@ RP::SalvarCE_(id)
     }
 }
 
-RP::CreateCE(Float:X, Float:Y, Float:Z, VW, Int)
+MC::CreateCE(Float:X, Float:Y, Float:Z, VW, Int)
 {
     new slot = Iter_Free(CEss);
     if(slot == -1)
@@ -10347,13 +10348,13 @@ RP::CreateCE(Float:X, Float:Y, Float:Z, VW, Int)
     return slot;
 }
 
-RP::CreateCEIntertDatabase(slot)
+MC::CreateCEIntertDatabase(slot)
 {
     CEInfo[slot][ceID] = cache_insert_id();
 	return 1;
 }
 
-RP::RP_DestroyCE(slot)
+MC::RP_DestroyCE(slot)
 {
     if(slot < 0 || slot > MAX_CAIXAEQUIP)
 		return 0;
@@ -10438,7 +10439,7 @@ new PlayerText:coptObjSelectNegative[MAX_PLAYERS][4];
 
 // - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ - ~ -
 
-RP::LoopAtual(playerid)
+MC::LoopAtual(playerid)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -11136,7 +11137,7 @@ new GetOrgSigla[MAX_ORGS][7] =
 	"TD"
 };
 
-RP::CarregarOrganizacoes()
+MC::CarregarOrganizacoes()
 {
 	format(InfoOrg[0][orgLider], 8, "Ninguém");
 
@@ -11298,7 +11299,7 @@ stock SalvarORG(org_id)
     mysql_tquery(MySQL, MEGAString_2);
 }
 
-RP::CarregarBlackList()
+MC::CarregarBlackList()
 {
     new rows;
     cache_get_row_count(rows);
@@ -11438,7 +11439,7 @@ RP::CarregarBlackList()
     return printf("-> %04d : Black List das Organizações carregados.", rows);
 }
 
-RP::ConviteInfoOrg(const nome[], org_id, cargo)
+MC::ConviteInfoOrg(const nome[], org_id, cargo)
 {
 	new
 	    Query[121];
@@ -11485,7 +11486,7 @@ RP::ConviteInfoOrg(const nome[], org_id, cargo)
 	return 1;
 }
 
-RP::DemitirInfoOrg(const nick[], org_id)
+MC::DemitirInfoOrg(const nick[], org_id)
 {
 	new
 	    Query[95];
@@ -11568,7 +11569,7 @@ stock UltimoLoginOrg(playerid)
 	return 1;
 }
 
-RP::CheckInfoOrg(playerid)
+MC::CheckInfoOrg(playerid)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -11622,7 +11623,7 @@ RP::CheckInfoOrg(playerid)
 	return 0;
 }
 
-RP::CountMembers(org)
+MC::CountMembers(org)
 {
 	new count;
 	Loop:i(0, MAX_MEMBROS_ORG)
@@ -11635,7 +11636,7 @@ RP::CountMembers(org)
 	return count;
 }
 
-RP::TemVaga(orgid)
+MC::TemVaga(orgid)
 {
 	Loop:i(0, MAX_MEMBROS_ORG)
 	{
@@ -11647,7 +11648,7 @@ RP::TemVaga(orgid)
 	return 0;
 }
 
-RP::VerificarBlack(const nick[], orgid)
+MC::VerificarBlack(const nick[], orgid)
 {
 	Loop:i(0, MAX_MEMBROS_ORG)
 	{
@@ -11772,7 +11773,7 @@ new InfoTerritorio[MAX_TERRITORIOS][enum_InfoTerritorio];
 
 // ------------ | Outros | ------------
 
-RP::CarregarTerritorios()
+MC::CarregarTerritorios()
 {
 	new rows;
 	cache_get_row_count(rows);
@@ -11824,7 +11825,7 @@ stock SalvarTerritorio(territorio_id)
 	return 1;
 }
 
-RP::SalvarTerritorio_(territorio_id)
+MC::SalvarTerritorio_(territorio_id)
 {
     if(cache_num_rows())
     {
@@ -12109,7 +12110,7 @@ new const GateList[] =
 	986
 };
 
-RP::CarregarPortoes()
+MC::CarregarPortoes()
 {
     new rows, string[140], data[2];
     cache_get_row_count(rows);
@@ -12159,7 +12160,7 @@ stock SalvarPortao(id)
     mysql_tquery(MySQL, Query, "SalvarPortao_", "d", id);
 }
 
-RP::SalvarPortao_(id)
+MC::SalvarPortao_(id)
 {
     if(cache_num_rows())
     {
@@ -12226,7 +12227,7 @@ stock RP_DestroyPortao(id)
         Iter_Remove(Portoes, id);
 }
 
-RP::RP_CreatePortao(playerid, Modelo, const Senha[], Float:clX, Float:clY, Float:clZ, Float:clRX, Float:clRY, Float:clRZ, int, vw)
+MC::RP_CreatePortao(playerid, Modelo, const Senha[], Float:clX, Float:clY, Float:clZ, Float:clRX, Float:clRY, Float:clRZ, int, vw)
 {
     new id = Iter_Free(Portoes), string[140];
     if(id == -1)
@@ -12289,7 +12290,7 @@ RP::RP_CreatePortao(playerid, Modelo, const Senha[], Float:clX, Float:clY, Float
     return id;
 }
 
-RP::RP_CreatePortaoInsertDatabase(id)
+MC::RP_CreatePortaoInsertDatabase(id)
 {
     PortaoInfo[id][pID] = cache_insert_id();
 	return 1;
@@ -12328,7 +12329,7 @@ function AbrirPortao(playerid, const inputtext[], p)
 	return 1;
 }
 
-RP::FecharPortao(p)
+MC::FecharPortao(p)
 {
 	if(!Iter_Contains(Portoes, p))
 	    return 0;
@@ -12343,7 +12344,7 @@ RP::FecharPortao(p)
 	return 1;
 }
 
-RP::QuantidadePortao()
+MC::QuantidadePortao()
 {
 	new count;
 	foreach(new i: Portoes)
@@ -12356,7 +12357,7 @@ RP::QuantidadePortao()
 	return count;
 }
 
-RP::MostrarPortoes(playerid)
+MC::MostrarPortoes(playerid)
 {
 	return ShowModelSelectionMenuEx(playerid, GateList, sizeof(GateList), "Escolha o tipo do Portao", m_Portoes, -22);
 }
@@ -12401,7 +12402,7 @@ new MaconhaInfo[MAX_MACONHA][enum_MaconhaInfo],
     Iterator:Maconha<MAX_MACONHA>,
     bool:PlantandoMaconha[MAX_PLAYERS];
 
-RP::CarregarMaconhas()
+MC::CarregarMaconhas()
 {
     new rows;
     cache_get_row_count(rows);
@@ -12476,7 +12477,7 @@ stock SalvarMaconha(id)
     return 1;
 }
 
-RP::SalvarMaconha_(id)
+MC::SalvarMaconha_(id)
 {
     if(cache_num_rows())
     {
@@ -12499,7 +12500,7 @@ RP::SalvarMaconha_(id)
     }
 }
 
-RP::RP_CreateMaconha(playerid, Float:X, Float:Y, Float:Z, VW, Int)
+MC::RP_CreateMaconha(playerid, Float:X, Float:Y, Float:Z, VW, Int)
 {
     new slot = Iter_Free(Maconha);
     if(slot == -1)
@@ -12544,13 +12545,13 @@ RP::RP_CreateMaconha(playerid, Float:X, Float:Y, Float:Z, VW, Int)
     return slot;
 }
 
-RP::RP_CreateMaconhaInsertDatabase(slot)
+MC::RP_CreateMaconhaInsertDatabase(slot)
 {
     MaconhaInfo[slot][mID] = cache_insert_id();
 	return 1;
 }
 
-RP::RP_DestroyMaconha(slot)
+MC::RP_DestroyMaconha(slot)
 {
 	if(!MaconhaInfo[slot][mValida])
 	    return 0;
@@ -12644,7 +12645,7 @@ function MaconhaPronta(playerid)
 		SendClientMessage(playerid, COR_LIGHTRED, "Aviso: {FFFFFF}%d plantações de maconha sua podem ser colhidas, use: (/maconhas)!", Count);
 }
 
-RP::UpdateDrogas()
+MC::UpdateDrogas()
 {
 	if(!MenuSistema[sistema_maconha][msStatus])
 		return 0;
@@ -13846,7 +13847,7 @@ stock IsVehicleHasInsurance(vehicleid)
     return ConceInfo[playerid][slot][conce_seguro];
 }
 
-RP::P_CarregarVeiculos(playerid)
+MC::P_CarregarVeiculos(playerid)
 {
     new rows,
         materiais,
@@ -13982,7 +13983,7 @@ RP::P_CarregarVeiculos(playerid)
    	return 1;
 }
 
-RP::queryApreenderVeiculos(vehicleid)
+MC::queryApreenderVeiculos(vehicleid)
 {
     if(cache_num_rows())
     {
@@ -13992,7 +13993,7 @@ RP::queryApreenderVeiculos(vehicleid)
     return 1;
 }
 
-RP::CarregarApreendidos()
+MC::CarregarApreendidos()
 {
     new rows, count;
     cache_get_row_count(rows);
@@ -14037,7 +14038,7 @@ stock SalvarVeiculo(playerid, index)
     }
 }
 
-RP::SalvarVeiculo_(playerid, slot)
+MC::SalvarVeiculo_(playerid, slot)
 {
     if(cache_num_rows())
    	{
@@ -14296,7 +14297,7 @@ function EscreverDano(playerid, Float:X, Float:Y, Float:Z, const dano[], bodypar
     return 1;
 }
 
-RP::DestroyPlayerLabel(playerid, PlayerText3D:LabelID)
+MC::DestroyPlayerLabel(playerid, PlayerText3D:LabelID)
 {
     return DeletePlayer3DTextLabel(playerid, LabelID);
 }
@@ -14602,7 +14603,7 @@ function UnsetPlayerGPS(playerid, bool:target_reached)
 
 // ::: (100 * valor) / total
 
-RP::CaixinhaAleatoria()
+MC::CaixinhaAleatoria()
 {
 /*
 	Caixa Bronze (40%) - 2000
@@ -14648,7 +14649,7 @@ RP::CaixinhaAleatoria()
 	return CaixaSorteada;
 }
 
-RP::DestruirObj(objectid)
+MC::DestruirObj(objectid)
 {
 	if(IsValidDynamicObject(objectid) && GetDynamicObjectModel(objectid) == 1946)
     	DestroyDynamicObject(objectid);
@@ -14732,7 +14733,7 @@ new const _SalarioEmprego[21] =
     0                                                   // (20) - Uber
 };
 
-RP::GetSalario(playerid)
+MC::GetSalario(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -15014,7 +15015,7 @@ stock SetPlayerFaceToPoint(playerid, Float: X, Float: Y)
 
 // ----------------- [ Funções referente a arena ] -----------------------------
 
-RP::Start()
+MC::Start()
 {
 	foreach(new i: forArenas)
 	{
@@ -15032,7 +15033,7 @@ RP::Start()
 	return 1;
 }
 
-RP::RoundTimer()
+MC::RoundTimer()
 {
  	TimeLeft = EndTime1 - gettime()
 	TimeLeft = TimeLeft < 0 ? 0 : TimeLeft;
@@ -15042,7 +15043,7 @@ RP::RoundTimer()
 	return 1;
 }
 
-RP::ChangeArea()
+MC::ChangeArea()
 {
     EndRoundForAll();
 	new bestplayer[3];
@@ -15216,7 +15217,7 @@ stock alertaDiamante(playerid)
 	return 1;
 }
 
-RP::hideDiamante()
+MC::hideDiamante()
 {
 	if(timerDiamante != -1)
 	    KillTimer(timerDiamante);
@@ -15225,7 +15226,7 @@ RP::hideDiamante()
 	return 1;
 }
 
-RP::hideAdmON()
+MC::hideAdmON()
 {
 	if(timerAdmON != -1)
 	    KillTimer(timerAdmON);
@@ -15237,7 +15238,7 @@ RP::hideAdmON()
 	return 1;
 }
 
-RP::hideAdmOFF()
+MC::hideAdmOFF()
 {
 	if(timerAdmOFF != -1)
 	    KillTimer(timerAdmOFF);
@@ -15300,7 +15301,7 @@ stock dynamicIsland(playerid, const text[], time = 5000)
 	return 1;
 }
 
-RP::hide_dynamicIsland(playerid)
+MC::hide_dynamicIsland(playerid)
 {
 	if(tempoDynamicIsland[playerid] != -1)
 	    tempoDynamicIsland[playerid] = -1;
@@ -15348,7 +15349,7 @@ stock showBalao(playerid, const texto[], tempo = 5000, const titulo[] = "ALERTA"
 	return 1;
 }
 
-RP::hideBalao(playerid, hosp)
+MC::hideBalao(playerid, hosp)
 {
  	if(!ConfigInfo[playerid][cFomeSede] && ConfigInfo[playerid][cFormatoFS] == 2)
     {
@@ -15406,7 +15407,7 @@ function showBalaoInv(playerid, const texto[])
 	return 1;
 }
 
-RP::hideBalaoInv(playerid)
+MC::hideBalaoInv(playerid)
 {
 	if(TimerBalaoInv[playerid] != -1)
 	    TimerBalaoInv[playerid] = -1;
@@ -15947,7 +15948,7 @@ stock HidePlayerVelocimetro(playerid)
     return 1;
 }
 
-RP::UpdatePlayerVelocimetro(playerid)
+MC::UpdatePlayerVelocimetro(playerid)
 {
 	if(IsPlayerInAnyVehicle(playerid))
 	{
@@ -16149,7 +16150,7 @@ RP::UpdatePlayerVelocimetro(playerid)
 	return 1;
 }
 
-RP::UpdatePlayerVehicle(playerid)
+MC::UpdatePlayerVehicle(playerid)
 {
 	if(!IsPlayerInAnyVehicle(playerid))
 	    return 0;
@@ -16398,7 +16399,7 @@ stock IniciarAtividade(playerid)
 	return 1;
 }
 
-RP::IniciarAtividade_2(playerid, date)
+MC::IniciarAtividade_2(playerid, date)
 {
 	if(cache_num_rows())
 	{
@@ -16422,7 +16423,7 @@ RP::IniciarAtividade_2(playerid, date)
 	return 1;
 }
 
-RP::IniciarAtividade_3(playerid, date)
+MC::IniciarAtividade_3(playerid, date)
 {
 	if(cache_num_rows())
 	{
@@ -16463,7 +16464,7 @@ stock ShowActivity(playerid, const nick[], dias, accountid = -1)
 	return 1;
 }
 
-RP::ShowActivity_2(playerid, const nick[])
+MC::ShowActivity_2(playerid, const nick[])
 {
 	new rows;
 	cache_get_row_count(rows);
@@ -16609,7 +16610,7 @@ new Entradas[][enum_Entradas] = // Entradas Local
 /*049*/ {"The Casino", {1658.5953, 2250.2085, 11.0701, 1.6962}, 0, 0, {1133.3097, -15.6309, 1000.6797, 358.2854}, 1, 12, 3.0, false, 1274, INVALID_PICKUP},
 /*050*/ {"Casa da Moeda", {-1492.5382, 920.0391, 7.1875, 0.0}, 0, 0, {2488.0469, -992.4432, 1015.1470, 270.9846}, 67, 10, 3.0, false, 1274, INVALID_PICKUP},
 /*051*/ {"Ginásio de Lutas de SF", {-2270.4885, -155.8793, 35.3203, 271.0005}, 0, 0, {774.0605, -50.1033, 1000.5859, 357.5648}, 0, 6, 3.0, false, 1318, INVALID_PICKUP},
-/*052*/ {"Mina SPM", {1063.0289306641, -59.552101135254, 21.752199172974, 178.6808}, 0, 0, {-411.35369873047, 1331.3881835938, 13.145400047302, 196.820297}, 0, 0, 3.0, false, 1239, INVALID_PICKUP},
+/*052*/ {"Mina MC", {1063.0289306641, -59.552101135254, 21.752199172974, 178.6808}, 0, 0, {-411.35369873047, 1331.3881835938, 13.145400047302, 196.820297}, 0, 0, 3.0, false, 1239, INVALID_PICKUP},
 /*053*/ {"Vestiário dos Mineradores", {1047.6374511719, -59.266799926758, 22.460399627686, 175.5976}, 0, 0, {982.6851, -43.3224, 2058.6245, 269.0455}, 0, 1, 3.0, false, 1239, INVALID_PICKUP},
 /*054*/ {"Barbeária de Los Santos", {2070.9294433594, -1793.8151855469, 13.55329990387, 0.0}, 0, 0, {411.9783, -54.0358, 1001.8984, 0.0}, 0, 12, 3.0, false, 19135, INVALID_PICKUP},
 /*055*/ {"Emerald Isle", {2127.5310, 2379.3789, 10.8203, 91.5237}, 0, 0, {2233.8433, 1714.6838, 1012.3828, 0.0}, 1, 1, 3.0, false, 1274, INVALID_PICKUP},
@@ -16621,7 +16622,7 @@ new Entradas[][enum_Entradas] = // Entradas Local
 /*061*/	{"Hospital de Las Venturas", {1607.3470, 1815.4429, 10.8203, 359.1508}, 0, 0, {1182.4822, -1319.4797, -80.4974, 271.0895}, 3, 5, 3.0, true, 1240, INVALID_PICKUP},
 /*062*/	{"Banco Central de San Andreas", {2474.4712, 1024.0645, 10.8203, 177.7251}, 5, 5, {1402.4573, -36.6862, 1000.9104, 91.2189}, 15, 25, 3.0, false, 1274, INVALID_PICKUP},
 /*063*/ {"Puteiro do Rancho", {693.6206, 1967.5941, 5.5391, 177.2969}, 0, 0, {1212.0526, -26.0347, 1000.9531, 183.2503}, 1, 3, 3.0, false, 1318, INVALID_PICKUP},
-/*064*/ {"Rádio SPM", {816.1056, -1386.0894, 13.5969, 179.8463}, 0, 0, {1433.5944, 1056.6613, 1058.7816, 90.0637}, 6, 3, 3.0, true, 19610, INVALID_PICKUP},
+/*064*/ {"Rádio MC", {816.1056, -1386.0894, 13.5969, 179.8463}, 0, 0, {1433.5944, 1056.6613, 1058.7816, 90.0637}, 6, 3, 3.0, true, 19610, INVALID_PICKUP},
 /*065*/ {"Mercado Negro Terroristas", {-419.0135, -1759.2032, 6.2188, 221.5217}, 0, 0, {-584.7903, 2589.5657, 801.8965, 275.0646}, 2, 12, 3.0, true, 1254, INVALID_PICKUP},
 /*066*/	{"24/7 do Posto Easter Basin", {-1675.9994, 431.9897, 7.1797, 226.2208}, 0, 0, {671.5294, -579.0415, 1700.7394, 87.7727}, 2, 90, 3.0, true, 1318, INVALID_PICKUP},
 /*067*/	{"24/7 do Posto Las Venturas", {2117.4949, 896.8549, 11.1797, 3.0464}, 0, 0, {671.5294, -579.0415, 1700.7394, 87.7727}, 3, 90, 3.0, true, 1318, INVALID_PICKUP},
@@ -16637,7 +16638,7 @@ new Entradas[][enum_Entradas] = // Entradas Local
 /*078*/	{"Pista de Bolicha", {2427.3718, -1783.1392, 13.5542, 95.1363}, 0, 0, {2760.7793, 1379.9877, 801.9828, 266.9687}, 2, 0, 3.0, true, 3106, INVALID_PICKUP}
 };
 
-RP::VerificarEntradas(playerid)
+MC::VerificarEntradas(playerid)
 {
     if(DelayEntradas[playerid]-gettime() > 0 || InteriorAtual[playerid] == sizeof(Entradas))
         return 0;
@@ -17245,7 +17246,7 @@ stock RestartEveryThing()
 
 //------------------------------------------------------------------------------
 
-RP::TimerMove()
+MC::TimerMove()
 {
 	new rand,
 		Hay,
@@ -17358,7 +17359,7 @@ RP::TimerMove()
 	return 1;
 }
 
-RP::FinishTimer(id, xq, yq, zq)
+MC::FinishTimer(id, xq, yq, zq)
 {
 	Matrix[xq][yq][zq] = 0;
 }
@@ -18107,7 +18108,7 @@ stock DistanciaJogadores(Float:radi, playerid, giveplayerid)
 	 return 0;
 }
 
-RP::RemoveRoadPregos(prego_id)
+MC::RemoveRoadPregos(prego_id)
 {
 	if(!Iter_Contains(Pregos, prego_id))
 		return 0;
@@ -18126,13 +18127,13 @@ RP::RemoveRoadPregos(prego_id)
 }
 
 stock GivePlayerMoedas(playerid, moedas)
-{
+{	
     PlayerInfo[playerid][pMoedas] += moedas;
 
     new stringMoedas[30];
 
 	format(stringMoedas, sizeof(stringMoedas), "%s", ConvertMoney(PlayerInfo[playerid][pMoedas]));
-	PlayerTextDrawSetString(playerid, TextMoedas[playerid], stringMoedas);
+	PlayerTextDrawSetString(playerid, RodapePlayer[playerid][1], stringMoedas);
 
 	mysql_tquery(MySQL, fmat_return("UPDATE `players` SET `Moedas` = %d WHERE `ID` = %d;", PlayerInfo[playerid][pMoedas], PlayerInfo[playerid][pID]));
 	return 1;
@@ -18141,18 +18142,18 @@ stock GivePlayerMoedas(playerid, moedas)
 stock GivePlayerDirtyMoney(playerid, money)
 {
 
-	PlayerTextDrawShow(playerid, TextDinheiroSujo[playerid]);
+	//PlayerTextDrawShow(playerid, TextDinheiroSujo[playerid]);
 
-	//--------------------------------------------------------------------------
+	//--------------------------------------------------------------------------                                                                 
 
     PlayerInfo[playerid][pDinheiroSujo] += money;
 
 	//--------------------------------------------------------------------------
 
-	new stringMoney[19];
+//	new stringMoney[19];
 
-	format(stringMoney, sizeof stringMoney, "%s", ConvertMoney(PlayerInfo[playerid][pDinheiroSujo]));
-	PlayerTextDrawSetString(playerid, TextDinheiroSujo[playerid], stringMoney);
+	/*format(stringMoney, sizeof stringMoney, "%s", ConvertMoney(PlayerInfo[playerid][pDinheiroSujo]));
+	PlayerTextDrawSetString(playerid, TextDinheiroSujo[playerid], stringMoney);*/
 
 	mysql_tquery(MySQL, fmat_return("UPDATE `players` SET `DinheiroSujo` = %d WHERE `ID` = %d;", PlayerInfo[playerid][pDinheiroSujo], PlayerInfo[playerid][pID]));
 	return 1;
@@ -19131,7 +19132,7 @@ new AdminInfo[MAX_ADMINS][enum_AdminInfo],
     PlayerSel[MAX_PLAYERS],
     PlayerAdminID[MAX_PLAYERS] = -1;
 
-RP::CarregarAdmins()
+MC::CarregarAdmins()
 {
     new rows;
     cache_get_row_count(rows);
@@ -19180,7 +19181,7 @@ stock SalvarAdmin(id)
     mysql_tquery(MySQL, Query, "SalvarAdmin_", "d", id);
 }
 
-RP::SalvarAdmin_(id)
+MC::SalvarAdmin_(id)
 {
     if(cache_num_rows())
     {
@@ -19291,7 +19292,7 @@ stock CriarAdmin(playerid, level, admin, const funcao[])
     return 1;
 }
 
-RP::CriarAdmin_(playerid, level, admin)
+MC::CriarAdmin_(playerid, level, admin)
 {
     new
 		id = Iter_Free(Admins),
@@ -19315,7 +19316,7 @@ RP::CriarAdmin_(playerid, level, admin)
     return 1;
 }
 
-RP::CriarAdmin_1(playerid, level, admin, index, id)
+MC::CriarAdmin_1(playerid, level, admin, index, id)
 {
     if(cache_num_rows())
     {
@@ -19346,7 +19347,7 @@ RP::CriarAdmin_1(playerid, level, admin, index, id)
     }
 }
 
-RP::ChecarAdmin(playerid)
+MC::ChecarAdmin(playerid)
 {
 	foreach(new i: Admins)
 	{
@@ -19356,7 +19357,7 @@ RP::ChecarAdmin(playerid)
 	return -1;
 }
 
-RP::VagaAdmins()
+MC::VagaAdmins()
 {
     new
 		id = Iter_Free(Admins);
@@ -19482,7 +19483,7 @@ stock ResetarSemana()
 
 //====================[Sistema Helper]===================//
 
-RP::CarregarHelpers()
+MC::CarregarHelpers()
 {
 	// antes de tudo ...
 
@@ -19518,7 +19519,7 @@ stock SalvarHelper(helper_id)
 	return 1;
 }
 
-RP::SalvarHelper_(helper_id)
+MC::SalvarHelper_(helper_id)
 {
     if(cache_num_rows())
     {
@@ -19537,7 +19538,7 @@ RP::SalvarHelper_(helper_id)
     }
 }
 
-RP::ChecarHelper(playerid)
+MC::ChecarHelper(playerid)
 {
 	Loop:i(0, MAX_HELPERS)
 	{
@@ -19547,7 +19548,7 @@ RP::ChecarHelper(playerid)
 	return 0;
 }
 
-RP::VagaHelpers()
+MC::VagaHelpers()
 {
 	Loop:i(0, MAX_HELPERS)
 	{
@@ -19559,7 +19560,7 @@ RP::VagaHelpers()
 
 //====================[Sistema Locutor]===================//
 
-RP::CarregarLocutores()
+MC::CarregarLocutores()
 {
 	// antes de tudo ...
 
@@ -19595,7 +19596,7 @@ stock SalvarLocutor(locutor_id)
 	return 1;
 }
 
-RP::SalvarLocutor_(locutor_id)
+MC::SalvarLocutor_(locutor_id)
 {
     if(cache_num_rows())
     {
@@ -19614,7 +19615,7 @@ RP::SalvarLocutor_(locutor_id)
     }
 }
 
-RP::ChecarLocutor(playerid)
+MC::ChecarLocutor(playerid)
 {
 	Loop:i(0, MAX_LOCUTORES)
 	{
@@ -19624,7 +19625,7 @@ RP::ChecarLocutor(playerid)
 	return 0;
 }
 
-RP::VagaLocutores()
+MC::VagaLocutores()
 {
 	Loop:i(0, MAX_LOCUTORES)
 	{
@@ -19636,7 +19637,7 @@ RP::VagaLocutores()
 
 //====================[Fim - Administração Geral]===================//
 
-RP::SendMensagens()
+MC::SendMensagens()
 {
 	if(MenuSistema[sistema_thepurge][msStatus])
 		SendClientMessageToAll(Cores[random(sizeof(Cores))], MensagensTP[random(sizeof(MensagensTP))]);
@@ -19645,7 +19646,7 @@ RP::SendMensagens()
 	return 1;
 }
 
-RP::AnuncioMensagem()
+MC::AnuncioMensagem()
 {
     if(!AnuncioServer[aAtivado] || strlen(AnuncioServer[aMensagem]) < 1)
     {
@@ -19664,7 +19665,7 @@ RP::AnuncioMensagem()
  	return 1;
 }
 
-RP::CreateIncendio(playerid, Float:x, Float:y, Float:z)
+MC::CreateIncendio(playerid, Float:x, Float:y, Float:z)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -19767,7 +19768,7 @@ stock PlayerFaces(playerid, Float:x, Float:y, Float:z, Float:radius)
     return (radius >= DistanceCameraTargetToLocation(cx, cy, cz, x, y, z, fx, fy, fz));
 }
 
-RP::AtualizarIncendio()
+MC::AtualizarIncendio()
 {
     if(!MenuSistema[sistema_incendio][msStatus])
         return 0;
@@ -19837,7 +19838,7 @@ RP::AtualizarIncendio()
 	return 1;
 }
 
-RP::NormalDrunk(playerid)
+MC::NormalDrunk(playerid)
 {
 	if(GetPVarInt(playerid, "DrunkL") == 1)
 	{
@@ -19987,7 +19988,7 @@ stock CreateMapIcon(playerid)
 	return 1;
 }
 
-RP::HttpVPNInfo(playerid, response_code, data[])
+MC::HttpVPNInfo(playerid, response_code, data[])
 {
     new vpnMessage[64];
     if(response_code == 200 || response_code == 400)
@@ -20092,7 +20093,7 @@ RP::HttpVPNInfo(playerid, response_code, data[])
     return 1;
 }
 
-RP::HttpIPInfo(playerid, response_code, data[])
+MC::HttpIPInfo(playerid, response_code, data[])
 {
     if(response_code == 200)
 	{
@@ -20134,7 +20135,7 @@ RP::HttpIPInfo(playerid, response_code, data[])
     return 1;
 }
 
-RP::HttpIPInfo2(playerid, response_code, data[])
+MC::HttpIPInfo2(playerid, response_code, data[])
 {
 	new output[14][64];
 
@@ -20283,7 +20284,7 @@ stock removeAccents(const source[], dest[], len = sizeof(dest))
 
 //------------------------------------------------------------------------------
 
-RP::Float:GetDistanceBetweenPlayers(p1,p2)
+MC::Float:GetDistanceBetweenPlayers(p1,p2)
 {
 	new Float:x1,Float:y1,Float:z1,Float:x2,Float:y2,Float:z2;
 	if(!IsPlayerConnected(p1) || !IsPlayerConnected(p2))
@@ -20499,7 +20500,7 @@ stock CheckPlayerLocal(playerid)
 	return 0;
 }
 
-RP::OnPlayerAtualizador(playerid)
+MC::OnPlayerAtualizador(playerid)
 {
     if(!IsPlayerConnected(playerid))
         return 0;
@@ -22246,7 +22247,7 @@ RP::OnPlayerAtualizador(playerid)
 	return 1;
 }
 
-RP::DriftEarn(playerid, score)
+MC::DriftEarn(playerid, score)
 {
     if(IsPlayerFalling(playerid))
         return 0;
@@ -22282,7 +22283,7 @@ RP::DriftEarn(playerid, score)
     return 1;
 }
 
-RP::DriftCheck(playerid, score)
+MC::DriftCheck(playerid, score)
 {
     if(playerDrift[playerid] == score)
 	{
@@ -22400,7 +22401,7 @@ stock GivePlayerSede(playerid, sede, setou = false)
 	return 1;
 }
 
-RP::AtualizarFomeSede(playerid)
+MC::AtualizarFomeSede(playerid)
 {
     if(!MenuSistema[sistema_fomesede][msStatus] || TVInfo[playerid][tvMonitorando] || enjaulado[playerid] || Dormindo[playerid] || PlayerInfo[playerid][pJailed] > 1)
 		return 0;
@@ -22926,7 +22927,7 @@ stock showInventarioBox(playerid, index)
     return 1;
 }
 
-RP::gPlayerEditToyBackCam(playerid)
+MC::gPlayerEditToyBackCam(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -26824,7 +26825,7 @@ stock UsarItem(playerid)
 
 			AddItem(playerid, 19065, 1); // Gorro
 			AddItem(playerid, RandomItem, 1); // Item da Caixa Platina
-			AddItem(playerid, InfoItem[iItemSPM], 1); // Item da Caixa SPM
+			AddItem(playerid, InfoItem[iItemMC], 1); // Item da Caixa MC
 
 	 		format(MEGAString, sizeof MEGAString, "{FFFFFF}Caixa Surpresa {FF0000}Natal{FFFFFF} aberta, você ganhou:\n\n\
  			{2E9AFE}Itens:\n\
@@ -26836,7 +26837,7 @@ stock UsarItem(playerid)
 			{FF0000}  • {2E9AFE}+{00AA00}2{FFFFFF} Dias Sócio Ouro.\n\
 			{FF0000}  • {2E9AFE}+{00AA00}R$%s{FFFFFF} Dinheiro.\n\
 			{FF0000}  • {2E9AFE}+{00AA00}%d{FFFFFF} Respeito.\n\n\
-			{FF6347}Aviso: {FFFFFF}Pegue os itens no chão pressionando '{2E9AFE}F{FFFFFF}'.", NomeItemID(InfoItem[iItemSPM]), NomeItemID(RandomItem), ConvertMoney(RandomMoedas), ConvertMoney(RandomGrana), RandomRespeito);
+			{FF6347}Aviso: {FFFFFF}Pegue os itens no chão pressionando '{2E9AFE}F{FFFFFF}'.", NomeItemID(InfoItem[iItemMC]), NomeItemID(RandomItem), ConvertMoney(RandomMoedas), ConvertMoney(RandomGrana), RandomRespeito);
 		}
 		else if(RandomSocio == 2 && !PlayerInfo[playerid][pDiaVIP])
 		{
@@ -26845,7 +26846,7 @@ stock UsarItem(playerid)
 
 			AddItem(playerid, 19065, 1); // Gorro
 			AddItem(playerid, RandomItem, 1); // Item da Caixa Platina
-			AddItem(playerid, InfoItem[iItemSPM], 1); // Item da Caixa SPM
+			AddItem(playerid, InfoItem[iItemMC], 1); // Item da Caixa MC
 
 	 		format(MEGAString, sizeof MEGAString, "{FFFFFF}Caixa Surpresa {FF0000}Natal{FFFFFF} aberta, você ganhou:\n\n\
  			{2E9AFE}Itens:\n\
@@ -26857,7 +26858,7 @@ stock UsarItem(playerid)
 			{FF0000}  • {2E9AFE}+{00AA00}2{FFFFFF} Dias Sócio Michigan.\n\
 			{FF0000}  • {2E9AFE}+{00AA00}R$%s{FFFFFF} Dinheiro.\n\
 			{FF0000}  • {2E9AFE}+{00AA00}%d{FFFFFF} Respeito.\n\n\
-			{FF6347}Aviso: {FFFFFF}Pegue os itens no chão pressionando '{2E9AFE}F{FFFFFF}'.", NomeItemID(InfoItem[iItemSPM]), NomeItemID(RandomItem), ConvertMoney(RandomMoedas), ConvertMoney(RandomGrana), RandomRespeito);
+			{FF6347}Aviso: {FFFFFF}Pegue os itens no chão pressionando '{2E9AFE}F{FFFFFF}'.", NomeItemID(InfoItem[iItemMC]), NomeItemID(RandomItem), ConvertMoney(RandomMoedas), ConvertMoney(RandomGrana), RandomRespeito);
 		}
 		else
 		{
@@ -26865,7 +26866,7 @@ stock UsarItem(playerid)
 
 			AddItem(playerid, 19065, 1); // Gorro
 			AddItem(playerid, RandomItem, 1); // Item da Caixa Platina
-			AddItem(playerid, InfoItem[iItemSPM], 1); // Item da Caixa SPM
+			AddItem(playerid, InfoItem[iItemMC], 1); // Item da Caixa MC
 
 	 		format(MEGAString, sizeof MEGAString, "{FFFFFF}Caixa Surpresa {FF0000}Natal{FFFFFF} aberta, você ganhou:\n\n\
  			{2E9AFE}Itens:\n\
@@ -26877,7 +26878,7 @@ stock UsarItem(playerid)
 			{FF0000}  • {2E9AFE}+{00AA00}3{FFFFFF} Dias VIP's(Atual: %s).\n\
 			{FF0000}  • {2E9AFE}+{00AA00}R$%s{FFFFFF} Dinheiro.\n\
 			{FF0000}  • {2E9AFE}+{00AA00}%d{FFFFFF} Respeito.\n\n\
-			{FF6347}Aviso: {FFFFFF}Pegue os itens no chão pressionando '{2E9AFE}F{FFFFFF}'.", NomeItemID(InfoItem[iItemSPM]), NomeItemID(RandomItem), ConvertMoney(RandomMoedas), ConvertTime(PlayerInfo[playerid][pDiaVIP]-gettime()), ConvertMoney(RandomGrana), RandomRespeito);
+			{FF6347}Aviso: {FFFFFF}Pegue os itens no chão pressionando '{2E9AFE}F{FFFFFF}'.", NomeItemID(InfoItem[iItemMC]), NomeItemID(RandomItem), ConvertMoney(RandomMoedas), ConvertTime(PlayerInfo[playerid][pDiaVIP]-gettime()), ConvertMoney(RandomGrana), RandomRespeito);
 		}
 		ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Caixa Surpresa: {FF0000}Natal", MEGAString, "Fechar", "");
 		PlayerPlaySound(playerid, 1052, 0.0, 0.0, 0.0);
@@ -27253,16 +27254,16 @@ stock UsarItem(playerid)
 
 		PlayerPlaySound(playerid, 1052, 0.0, 0.0, 0.0);
 	}
-	else if(item == 19058) // Caixa SPM
+	else if(item == 19058) // Caixa MC
 	{
-		EscreverLog_MySQL("AbriuCaixa", "%s abriu uma Caixa Surpresa: SPM.", PlayerName(playerid));
+		EscreverLog_MySQL("AbriuCaixa", "%s abriu uma Caixa Surpresa: MC.", PlayerName(playerid));
 		DiminuirInv(slot, playerid);
 
 	   	new Float: X, Float: Y, Float: Z, RandomMoeda = 1000 + random(5000), RandomGrana = 100000 + random(500000), RandomRespeito = 1 + random(50);
 	   	GetPlayerPos(playerid, X, Y, Z);
 
 	   	GivePlayerMoedas(playerid, RandomMoeda);
-	   	AddItem(playerid, InfoItem[iItemSPM], 1);
+	   	AddItem(playerid, InfoItem[iItemMC], 1);
 
         AddItem(playerid, 19941, RandomRespeito);
         AddItem(playerid, 1212, RandomGrana);
@@ -27291,7 +27292,7 @@ stock UsarItem(playerid)
 		{ffcc99}> {FFFFFF}+ {00FFFF}%s {ffcc99}Dinheiro\n\
 		{ffcc99}> {FFFFFF}+ {00FFFF}%d {ffcc99}Veículos temporário(%s)\n\
 		{ffcc99}> {FFFFFF}+ {00FFFF}%d {ffcc99}Veículos temporário(%s)\n\n\
-		{FFCC99}> {FFFFFF}Pegue os itens no chão pressionando a tecla F ou ENTER.", ConvertMoney(RandomMoeda), NomeItemID(InfoItem[iItemSPM]), ConvertMoney(RandomRespeito), ConvertMoney(RandomGrana), unit[0], Nomedosveiculos[veh[0]-400], unit[1], Nomedosveiculos[veh[1]-400]);
+		{FFCC99}> {FFFFFF}Pegue os itens no chão pressionando a tecla F ou ENTER.", ConvertMoney(RandomMoeda), NomeItemID(InfoItem[iItemMC]), ConvertMoney(RandomRespeito), ConvertMoney(RandomGrana), unit[0], Nomedosveiculos[veh[0]-400], unit[1], Nomedosveiculos[veh[1]-400]);
 	   	ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Caixa "SIGLA"", MEGAString, "Fechar", "");
 
 	   	PlayerPlaySound(playerid, 1052, 0.0, 0.0, 0.0);
@@ -27574,7 +27575,7 @@ stock UsarItem(playerid)
 		    Iter_Add(forVehInventario, playerid);
 
 		CarroInventario[playerid] = RP_CreateVehicle(item, X, Y, Z, R, GetVehicleFromInventoryColor(playerid), GetVehicleFromInventoryColor(playerid), .Inventario = true, .VW = GetPlayerVirtualWorld(playerid));
-		SetVehicleNumberPlate(CarroInventario[playerid], "SPM-SERVER");
+		SetVehicleNumberPlate(CarroInventario[playerid], "MC-SERVER");
 
 	    if(item == 441 || item == 464 || item == 465 || item == 501 || item == 564 || item == 594)
 		{
@@ -28249,7 +28250,7 @@ function GetVehiclePrecoForModel(modelid)
     return preco;
 }
 
-RP::CB_ComprarVeiculo(vehicleid, playerid, modelid, preco, conceid, vrespawn, color0, color1)
+MC::CB_ComprarVeiculo(vehicleid, playerid, modelid, preco, conceid, vrespawn, color0, color1)
 {
     new slot = PlayerConceSlotFree(playerid);
     if(slot == -1 || GetPlayerMoneyEx(playerid) < preco)
@@ -28311,7 +28312,7 @@ RP::CB_ComprarVeiculo(vehicleid, playerid, modelid, preco, conceid, vrespawn, co
     return 1;
 }
 
-RP::CB_ComprarVeiculo2(playerid, preco, modelid, Float:X, Float:Y, Float:Z, Float:R, color0, color1)
+MC::CB_ComprarVeiculo2(playerid, preco, modelid, Float:X, Float:Y, Float:Z, Float:R, color0, color1)
 {
     new slot = PlayerConceSlotFree(playerid);
     if(slot == -1 || GetPlayerMoneyEx(playerid) < preco)
@@ -28403,7 +28404,7 @@ function ExibirEmprego(playerid, EmpregoID)
  	return 1;
 }
 
-RP::CheckEvento(playerid)
+MC::CheckEvento(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -28441,7 +28442,7 @@ RP::CheckEvento(playerid)
 	return 0;
 }
 
-RP::ShowPortaMalas(playerid, result)
+MC::ShowPortaMalas(playerid, result)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -28711,7 +28712,7 @@ stock GetRoofID(modelid, type)
 	return roof;
 }
 
-RP::RecriarTD(playerid, houseid)
+MC::RecriarTD(playerid, houseid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -28740,7 +28741,7 @@ RP::RecriarTD(playerid, houseid)
 	return 1;
 }
 
-RP::CancelarNegociacao(playerid, giveid)
+MC::CancelarNegociacao(playerid, giveid)
 {
 	if(CheckConnect(playerid))
 	{
@@ -29964,7 +29965,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				}
 				else
 				{
-					EnviarNotificacao(AnuncioMoedas[id][amNick], "SPM Informa", fmat_return("%s comprou o seu anúncio de %s Moedas VIP por R$%s na Loja de Moedas.", PlayerName(playerid), ConvertMoney(AnuncioMoedas[id][amMoedas]), ConvertMoney(AnuncioMoedas[id][amDinheiro])));
+					EnviarNotificacao(AnuncioMoedas[id][amNick], "MC Informa", fmat_return("%s comprou o seu anúncio de %s Moedas VIP por R$%s na Loja de Moedas.", PlayerName(playerid), ConvertMoney(AnuncioMoedas[id][amMoedas]), ConvertMoney(AnuncioMoedas[id][amDinheiro])));
 				    new Query[3*100];
 
 				    mysql_format(MySQL, Query, sizeof Query, "SELECT `Conta` FROM `players` WHERE BINARY `Nick` = '%e' LIMIT 1;", AnuncioMoedas[id][amNick]);
@@ -34233,10 +34234,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 		{
 	        if(response)
 			{
-                 SetPlayerSkin(playerid, DisfarceSPM[listitem]);
+                 SetPlayerSkin(playerid, DisfarceMC[listitem]);
 
                  SetPlayerColor(playerid, COR_BRANCO);
-                 SendClientMessage(playerid, COR_SERVER, "[Disfarce] {FFFFFF}Você se disfarçou de %s (Skin %d)!", GetPlayerSkinGender(DisfarceSPM[listitem]) == SKIN_GENDER_MALE ? "Homem" : "Mulher", DisfarceSPM[listitem]);
+                 SendClientMessage(playerid, COR_SERVER, "[Disfarce] {FFFFFF}Você se disfarçou de %s (Skin %d)!", GetPlayerSkinGender(DisfarceMC[listitem]) == SKIN_GENDER_MALE ? "Homem" : "Mulher", DisfarceMC[listitem]);
 			}
 	    }
 	 	case DIALOG_GPS:
@@ -35295,8 +35296,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 
 						format(MEGAString, sizeof MEGAString, "\
 						Caixa\tInformações\n\
-						Caixa SPM\t{AFAFAF}%s\n\
-						Caixa Ouro (Veículo de Inventário TEMP)\t%s", NomeItemID(InfoItem[iItemSPM]), CaixaOuro_Status ? "{00FFFF}SIM" : "{FA8258}NÃO");
+						Caixa MC\t{AFAFAF}%s\n\
+						Caixa Ouro (Veículo de Inventário TEMP)\t%s", NomeItemID(InfoItem[iItemMC]), CaixaOuro_Status ? "{00FFFF}SIM" : "{FA8258}NÃO");
                         ShowPlayerDialog(playerid, DIALOG_MENU_SISTEMA_2, DIALOG_STYLE_TABLIST_HEADERS, " ", MEGAString, "Alterar", "Voltar");
 			        }
 			        case MAX_SISTEMAS+5: // Distância do Título
@@ -35569,7 +35570,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 		    	format(LinkRadio, sizeof LinkRadio, inputtext);
 				mysql_tquery(MySQL, fmat_return("UPDATE `outros` SET `link_radio` = '%s';", inputtext));
 
-		    	format(stringPCMD, sizeof stringPCMD, "Adm-Cmd: %s alterou o Link da Rádio SPM para: [%s].", PlayerName(playerid), LinkRadio)
+		    	format(stringPCMD, sizeof stringPCMD, "Adm-Cmd: %s alterou o Link da Rádio MC para: [%s].", PlayerName(playerid), LinkRadio)
 		    	ABroadCast(COR_LIGHTRED, stringPCMD);
 
 				format(MEGAString, sizeof MEGAString, "\
@@ -35596,11 +35597,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				    case 0:
 				    {
 						format(MEGAString, sizeof MEGAString, "\
-						{FFFFFF}Você está preste a alterar o Item Especial da Caixa SPM.\n\
+						{FFFFFF}Você está preste a alterar o Item Especial da Caixa MC.\n\
 						{A4A4A4}Item atual: {FFFFFF}%s (ID %d)\n\n\
 						{FF6347}Atenção: {BDBDBD}Você deverá colocar o ID do item ou de algum acessório, e esse item\n\
 						deve ser usado diretamente do (/itens), ou causará erro no sistema.\n\n\
-						{6E6E6E}Coloque o ID do novo item abaixo:", NomeItemID(InfoItem[iItemSPM]), InfoItem[iItemSPM]);
+						{6E6E6E}Coloque o ID do novo item abaixo:", NomeItemID(InfoItem[iItemMC]), InfoItem[iItemMC]);
 						ShowPlayerDialog(playerid, DIALOG_MENU_SISTEMA_6, DIALOG_STYLE_INPUT, " ", MEGAString, "Alterar", "Voltar");
 				    }
 				    case 1:
@@ -35612,8 +35613,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 
 						format(MEGAString, sizeof MEGAString, "\
 						Caixa\tInformações\n\
-						Caixa SPM\t{AFAFAF}%s\n\
-						Caixa Ouro (Veículo de Inventário TEMP)\t%s", NomeItemID(InfoItem[iItemSPM]), CaixaOuro_Status ? "{00FFFF}SIM" : "{FA8258}NÃO");
+						Caixa MC\t{AFAFAF}%s\n\
+						Caixa Ouro (Veículo de Inventário TEMP)\t%s", NomeItemID(InfoItem[iItemMC]), CaixaOuro_Status ? "{00FFFF}SIM" : "{FA8258}NÃO");
 		                ShowPlayerDialog(playerid, DIALOG_MENU_SISTEMA_2, DIALOG_STYLE_TABLIST_HEADERS, " ", MEGAString, "Alterar", "Voltar");
 				    }
 				}
@@ -35753,35 +35754,35 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 	 	        if(sscanf(inputtext, "d", itemid))
 	 	        {
 					format(MEGAString, sizeof MEGAString, "\
-					{FFFFFF}Você está preste a alterar o Item Especial da Caixa SPM.\n\
+					{FFFFFF}Você está preste a alterar o Item Especial da Caixa MC.\n\
 					{A4A4A4}Item atual: {FFFFFF}%s (ID %d)\n\n\
 					{FF6347}Atenção: {BDBDBD}Você deverá colocar o ID do item ou de algum acessório, e esse item\n\
 					deve ser usado diretamente do (/itens), ou causará erro no sistema.\n\n\
-					{6E6E6E}Coloque o ID do novo item abaixo:", NomeItemID(InfoItem[iItemSPM]), InfoItem[iItemSPM]);
+					{6E6E6E}Coloque o ID do novo item abaixo:", NomeItemID(InfoItem[iItemMC]), InfoItem[iItemMC]);
 					ShowPlayerDialog(playerid, DIALOG_MENU_SISTEMA_6, DIALOG_STYLE_INPUT, " ", MEGAString, "Alterar", "Voltar");
 					return 1;
 	 	        }
 
-		    	InfoItem[iItemSPM] = itemid;
-				mysql_tquery(MySQL, fmat_return("UPDATE `outros` SET `item_caixaSPM` = %d;", itemid));
+		    	InfoItem[iItemMC] = itemid;
+				mysql_tquery(MySQL, fmat_return("UPDATE `outros` SET `item_caixaMC` = %d;", itemid));
 
-		    	format(stringPCMD, sizeof stringPCMD, "Adm-Cmd: %s alterou o Item Raro do Mês da Caixa SPM para %s(ID %d)!", PlayerName(playerid), NomeItemID(itemid), itemid)
+		    	format(stringPCMD, sizeof stringPCMD, "Adm-Cmd: %s alterou o Item Raro do Mês da Caixa MC para %s(ID %d)!", PlayerName(playerid), NomeItemID(itemid), itemid)
 		    	ABroadCast(COR_LIGHTRED, stringPCMD);
 
 				format(MEGAString, sizeof MEGAString, "\
-				{FFFFFF}Você está preste a alterar o Item Especial da Caixa SPM.\n\
+				{FFFFFF}Você está preste a alterar o Item Especial da Caixa MC.\n\
 				{A4A4A4}Item atual: {FFFFFF}%s (ID %d)\n\n\
 				{FF6347}Atenção: {BDBDBD}Você deverá colocar o ID do item ou de algum acessório, e esse item\n\
 				deve ser usado diretamente do (/itens), ou causará erro no sistema.\n\n\
-				{6E6E6E}Coloque o ID do novo item abaixo:", NomeItemID(InfoItem[iItemSPM]), InfoItem[iItemSPM]);
+				{6E6E6E}Coloque o ID do novo item abaixo:", NomeItemID(InfoItem[iItemMC]), InfoItem[iItemMC]);
 				ShowPlayerDialog(playerid, DIALOG_MENU_SISTEMA_6, DIALOG_STYLE_INPUT, " ", MEGAString, "Alterar", "Voltar");
 			}
 			else
 			{
 				format(MEGAString, sizeof MEGAString, "\
 				Caixa\tInformações\n\
-				Caixa SPM\t{AFAFAF}%s\n\
-				Caixa Ouro (Veículo de Inventário TEMP)\t%s", NomeItemID(InfoItem[iItemSPM]), CaixaOuro_Status ? "{00FFFF}SIM" : "{FA8258}NÃO");
+				Caixa MC\t{AFAFAF}%s\n\
+				Caixa Ouro (Veículo de Inventário TEMP)\t%s", NomeItemID(InfoItem[iItemMC]), CaixaOuro_Status ? "{00FFFF}SIM" : "{FA8258}NÃO");
                 ShowPlayerDialog(playerid, DIALOG_MENU_SISTEMA_2, DIALOG_STYLE_TABLIST_HEADERS, " ", MEGAString, "Alterar", "Voltar");
 			}
 		}
@@ -39628,7 +39629,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 
 				  		format(MEGAString, sizeof MEGAString, "\
 						{FFFFFF}Você acaba de ativar: {F86E64}%s {FFFFFF}Moedas VIP em sua conta!\n\n\
-						{F86E64}* {FFFFFF}A equipe SPM agradece por sua compra!\n\n\
+						{F86E64}* {FFFFFF}A equipe MC agradece por sua compra!\n\n\
 						{FF6347}Dica: {9C9C9C}Utilize as suas Moedas VIP para comprar Itens, VIP, Sócio e muito mais em nossa LOJA VIP.\n\
 						{FF6347}OBS: {9C9C9C}Caso queira negociar ou transferir as suas Moedas VIP para alguém, basta utilizar o\n\
 						comando: ( {FFFFFF}/vendermoedas {9C9C9C}) ou pelo Trade de Itens.", ConvertMoney(moedas));
@@ -39692,9 +39693,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 					case 8:
 					{
 						if(!MenuSistema[sistema_lojarp][msStatus])
-							return SendMensagemErro(playerid, "A Loja SPM está desativada, consulte usando: (/menusistema).");
+							return SendMensagemErro(playerid, "A Loja MC está desativada, consulte usando: (/menusistema).");
 
-			       		ShowPlayerDialog(playerid, DIALOG_LOJA_FREE, DIALOG_STYLE_TABLIST_HEADERS, "{FF3939}Loja VIP » {FFFFFF}Loja SPM (Dinheiro do Servidor)", "\
+			       		ShowPlayerDialog(playerid, DIALOG_LOJA_FREE, DIALOG_STYLE_TABLIST_HEADERS, "{FF3939}Loja VIP » {FFFFFF}Loja MC (Dinheiro do Servidor)", "\
 						Item\tCusto\n\
 						{FFFFFF}1.000 Moedas VIP\t14.000.000 {04B404}Dinheiro\n\
 						{01A9DB}15 {FFFFFF}Dias de VIP Prata\t30.000.000 {04B404}Dinheiro\n\
@@ -40447,7 +40448,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						GivePlayerMoedas(playerid, 1000);
                         EscreverLog_MySQL("Loja FREE", "%s comprou 1.000 Moedas VIP por R$14.000.000!", PlayerName(playerid));
 
-						SendClientMessage(playerid, COR_SERVER, "[Loja SPM] Você comprou 1.000 Moedas VIP por R$14.000.000!");
+						SendClientMessage(playerid, COR_SERVER, "[Loja MC] Você comprou 1.000 Moedas VIP por R$14.000.000!");
 		 		    }
 		 		    case 1:
 		 		    {
@@ -40480,7 +40481,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 
 		            	PlayerInfo[playerid][pVIP] = 1;
 
-						format(stringPCMD, sizeof(stringPCMD), "[Loja SPM] %s comprou 15 dias de VIP Prata por R$35.000.000!", PlayerName(playerid));
+						format(stringPCMD, sizeof(stringPCMD), "[Loja MC] %s comprou 15 dias de VIP Prata por R$35.000.000!", PlayerName(playerid));
 						SendClientMessageToAll(COR_SERVER, stringPCMD);
 
 						EscreverLog_MySQL("Loja FREE", "%s comprou 15 dias de VIP Prata por R$35.000.000!", PlayerName(playerid));
@@ -40517,7 +40518,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 
 		            	PlayerInfo[playerid][pVIP] = 2;
 
-						format(stringPCMD, sizeof(stringPCMD), "[Loja SPM] %s comprou 15 dias de VIP Ouro por R$45.000.000!", PlayerName(playerid));
+						format(stringPCMD, sizeof(stringPCMD), "[Loja MC] %s comprou 15 dias de VIP Ouro por R$45.000.000!", PlayerName(playerid));
 						SendClientMessageToAll(COR_SERVER, stringPCMD);
 
 						EscreverLog_MySQL("Loja FREE", "%s comprou 15 dias de VIP Ouro por R$45.000.000!", PlayerName(playerid));
@@ -42772,7 +42773,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 						Pontuação no 'Show de contas'\n\
 						Pontuação no 'Stunts radicais'\n\
 						Pontuação no 'Paraquedismo insano'\n\
-						Pontuação no 'Parkour SPM'", "Selecionar", "Cancelar");
+						Pontuação no 'Parkour MC'", "Selecionar", "Cancelar");
 					}
 				}
 		    }
@@ -46133,7 +46134,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				    Iter_Add(forVehInventario, playerid);
 
 				CarroInventario[playerid] = RP_CreateVehicle(item-212, X, Y, Z, R, GetVehicleFromInventoryColor(playerid), GetVehicleFromInventoryColor(playerid), .Inventario = true, .VW = GetPlayerVirtualWorld(playerid));
-				SetVehicleNumberPlate(CarroInventario[playerid], "SPM-SERVER");
+				SetVehicleNumberPlate(CarroInventario[playerid], "MC-SERVER");
 
 			    if(item == 441+212 || item == 464+212 || item == 465+212 || item == 501+212 || item == 564+212 || item == 594+212)
 				{
@@ -48346,7 +48347,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 				}
 				else
 				{
-					EnviarNotificacao(AnuncioItens[slot][anitens_anunciante], "SPM Informa", fmat_return("%s comprou o seu item %s por: R$%s e %s Moedas VIP na Loja de Itens.", PlayerName(playerid), NomeItemID(itemid), ConvertMoney(preco), ConvertMoney(moedas)));
+					EnviarNotificacao(AnuncioItens[slot][anitens_anunciante], "MC Informa", fmat_return("%s comprou o seu item %s por: R$%s e %s Moedas VIP na Loja de Itens.", PlayerName(playerid), NomeItemID(itemid), ConvertMoney(preco), ConvertMoney(moedas)));
   					new Query[3*100];
 
 				    mysql_format(MySQL, Query, sizeof Query, "SELECT `Conta`, `Moedas` FROM `players` WHERE BINARY `Nick` = '%e' LIMIT 1;", AnuncioItens[slot][anitens_anunciante]);
@@ -49245,23 +49246,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 		}
 		case DIALOG_CONFIGURACOES_4:
 		{
-		    if(response)
-		    {
-	     		PlayerTextDrawShow(playerid, TextMoedas[playerid]);
-				TextDrawHideForPlayer(playerid, Rodape[11])
-
-			 	ConfigInfo[playerid][cMoedas] = 0;
-			  	SendClientMessage(playerid, 0x585858AA, "INFO: {FFFFFF}O TextDraw de saldo de suas moedas está: {01DF01}EXIBIDO{FFFFFF}.");
-			}
-		    else
-		    {
-		        PlayerTextDrawHide(playerid, TextMoedas[playerid]);
-				TextDrawShowForPlayer(playerid, Rodape[11])
-
-			    ConfigInfo[playerid][cMoedas] = 1;
-			    SendClientMessage(playerid, 0x585858AA, "INFO: {FFFFFF}O TextDraw de saldo de suas moedas está: {ff6347}OCULTO{FFFFFF}.");
-		    }
-	     	ShowPlayerPreferences(playerid);
+	     	SendClientMessage(playerid, 0x848484FF, "(DESATIVADO): {FFFFFF}Esse sistema foi {ff6347}DESATIVADO!");
 		}
 	 	case DIALOG_CONFIGURACOES_5:
 	    {
@@ -56264,7 +56249,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 			Pontuação no 'Show de contas'\n\
 			Pontuação no 'Stunts radicais'\n\
 			Pontuação no 'Paraquedismo insano'\n\
-			Pontuação no 'Parkour SPM'", "Selecionar", "Cancelar");
+			Pontuação no 'Parkour MC'", "Selecionar", "Cancelar");
 		}
 		case DIALOG_PIX:
 		{
@@ -57792,11 +57777,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[
 			    if(GetPlayerMoneyEx(playerid) < valor_cobrado)
 			        return SendMensagemErro(playerid, fmat_return("Você não possui R$%s em suas mãos.", ConvertMoney(valor_cobrado)));
 
-	            SendClientMessageToAll(COR_LIGHTRED, "[Imobiliária] %s colocou o Imóvel: %s (%d) a venda no valor de R$%s.", PlayerName(playerid), CasaInfo[index][hTipo], index, ConvertMoney(moneySPMMD));
-	            SendClientMessage(playerid, COR_GRAD1, fmat_return("Você colocou sua casa á venda pelo valor de R$%s.", ConvertMoney(moneySPMMD)));
+	            SendClientMessageToAll(COR_LIGHTRED, "[Imobiliária] %s colocou o Imóvel: %s (%d) a venda no valor de R$%s.", PlayerName(playerid), CasaInfo[index][hTipo], index, ConvertMoney(moneyMCMD));
+	            SendClientMessage(playerid, COR_GRAD1, fmat_return("Você colocou sua casa á venda pelo valor de R$%s.", ConvertMoney(moneyMCMD)));
 
 		        CasaInfo[index][hSale] = 1;
-			    CasaInfo[index][hSalePrice] = moneySPMMD;
+			    CasaInfo[index][hSalePrice] = moneyMCMD;
 
 		    	mysql_format(MySQL, MEGAString, 90, "UPDATE `casas` SET `casa_sale` = %d, `casa_saleprice` = %d WHERE `casa_id` = %d;", CasaInfo[index][hSale], CasaInfo[index][hSalePrice], index);
 				mysql_tquery(MySQL, MEGAString);
@@ -58488,7 +58473,7 @@ stock IsPlayerHasMoney(playerid, money)
 	return 0;
 }
 
-RP::verificarContatosQuantidade(playerid, const name[])
+MC::verificarContatosQuantidade(playerid, const name[])
 {
     new rows;
     cache_get_row_count(rows);
@@ -58600,7 +58585,7 @@ stock fecharFomeSede(playerid)
 	return 1;
 }
 
-RP::voltarCamera(playerid)
+MC::voltarCamera(playerid)
 {
 	if(!CheckConnect(playerid) || !vendoInterior[playerid])
 	    return 0;
@@ -60220,7 +60205,7 @@ function gTerminarGuerraTerrorista()
     return 1;
 }
 
-RP::UpdateGuerraTerrorista()
+MC::UpdateGuerraTerrorista()
 {
 	if(GuerraInfo[gComecou])
 	{
@@ -61027,7 +61012,7 @@ stock GetOrgNameGC(orgid)
 	return string;
 }
 
-RP::UpdateCasarao()
+MC::UpdateCasarao()
 {
     if(GuerraCasarao[gTempo] > 0)
         GuerraCasarao[gTempo]--;
@@ -61307,7 +61292,7 @@ public OnPlayerEnterVehicle(playerid, vehicleid, ispassenger)
   	return 1;
 }
 
-RP::IsADetran(playerid)
+MC::IsADetran(playerid)
 {
 	if(IsPlayerConnected(playerid))
 	{
@@ -61325,7 +61310,7 @@ RP::IsADetran(playerid)
 	return 0;
 }
 
-RP::IsACriminosoAviao(playerid)
+MC::IsACriminosoAviao(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -61343,7 +61328,7 @@ RP::IsACriminosoAviao(playerid)
 	}
 	return 0;
 }
-RP::IsACopAviao(playerid)
+MC::IsACopAviao(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -61362,7 +61347,7 @@ RP::IsACopAviao(playerid)
 	return 0;
 }
 
-RP::IsACop(playerid)
+MC::IsACop(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -61381,7 +61366,7 @@ RP::IsACop(playerid)
 	return 0;
 }
 
-RP::IsACopEx(org_id)
+MC::IsACopEx(org_id)
 {
 	switch(org_id)
 	{
@@ -61397,7 +61382,7 @@ RP::IsACopEx(org_id)
 	return 0;
 }
 
-RP::IsAtClothShop(playerid)
+MC::IsAtClothShop(playerid)
 {
     if(IsPlayerConnected(playerid))
 	{
@@ -61412,7 +61397,7 @@ RP::IsAtClothShop(playerid)
 	}
 	return 0;
 }
-RP::IsANeutro(playerid)
+MC::IsANeutro(playerid)
 {
 	if(IsPlayerConnected(playerid))
 	{
@@ -61430,7 +61415,7 @@ RP::IsANeutro(playerid)
 	return 0;
 }
 
-RP::IsAGOV(playerid)
+MC::IsAGOV(playerid)
 {
     if (IsPlayerConnected(playerid))
 	{
@@ -61444,7 +61429,7 @@ RP::IsAGOV(playerid)
     return 0;
 }
 
-RP::IsAGangster(playerid)
+MC::IsAGangster(playerid)
 {
 	if(IsPlayerConnected(playerid))
 	{
@@ -61462,7 +61447,7 @@ RP::IsAGangster(playerid)
 	return 0;
 }
 
-RP::ORGGangster(orgid)
+MC::ORGGangster(orgid)
 {
 	if(orgid == 5 || orgid == 11 || orgid == 15 || orgid == 18 || orgid == 19 || orgid == 23)
  		return 1;
@@ -61470,7 +61455,7 @@ RP::ORGGangster(orgid)
 	return 0;
 }
 
-RP::ORGMercenaria(orgid)
+MC::ORGMercenaria(orgid)
 {
 	if(orgid == 21 || orgid == 24)
  		return 1;
@@ -61478,7 +61463,7 @@ RP::ORGMercenaria(orgid)
 	return 0;
 }
 
-RP::ORGCop(orgid)
+MC::ORGCop(orgid)
 {
     if(orgid == 1 || orgid == 2 || orgid == 3 || orgid == 12 || orgid == 13 || orgid == 14 || orgid == 17 || orgid == 25)
         return 1;
@@ -61486,7 +61471,7 @@ RP::ORGCop(orgid)
 	return 0;
 }
 
-RP::IsAMafia(playerid)
+MC::IsAMafia(playerid)
 {
 	if(IsPlayerConnected(playerid))
 	{
@@ -61549,7 +61534,7 @@ stock GetOrgCategory(orgid)
 
 //------------------------------------------------------------------------------
 
-RP::IsAtGasStation(playerid)
+MC::IsAtGasStation(playerid)
 {
     if(IsPlayerConnected(playerid))
 	{
@@ -61564,7 +61549,7 @@ RP::IsAtGasStation(playerid)
 	return 0;
 }
 
-RP::IsAtBar(playerid)
+MC::IsAtBar(playerid)
 {
 	Loop:i(0, sizeof(barPositions))
 	{
@@ -61576,7 +61561,7 @@ RP::IsAtBar(playerid)
 	return 0;
 }
 
-RP::AccountExists(const nick[])
+MC::AccountExists(const nick[])
 {
     new giveid = ReturnUser(nick);
 
@@ -61615,7 +61600,7 @@ new Float:InventarioCasaPos[9][2] =
 	{294.000000, 280.000000}
 };
 
-RP::MyHttpResponse(playerid, response_code, data[])
+MC::MyHttpResponse(playerid, response_code, data[])
 {
 	if(response_code == 200)
 	{
@@ -61814,24 +61799,21 @@ public OnPlayerConnect(playerid)
 
 	// Criar textdraws:
 
-	for (new i = 0; i < 24; i++)
+	for (new i = 0; i < 8; i++)
 	{
 		TextDrawShowForPlayer(playerid, loadTela[i]);
 	}
 
-	loadTelaPlayer[playerid] = CreatePlayerTextDraw(playerid, 317.299987, 282.000000, "0%");
-	PlayerTextDrawLetterSize(playerid, loadTelaPlayer[playerid], 0.241666, 1.100000);
-	PlayerTextDrawTextSize(playerid, loadTelaPlayer[playerid], 400.000000, 17.000000);
-	PlayerTextDrawAlignment(playerid, loadTelaPlayer[playerid], TEXT_DRAW_ALIGN_CENTER);
-	PlayerTextDrawColour(playerid, loadTelaPlayer[playerid], -1);
-	PlayerTextDrawUseBox(playerid, loadTelaPlayer[playerid], false);
-	PlayerTextDrawBoxColour(playerid, loadTelaPlayer[playerid], 50);
-	PlayerTextDrawSetShadow(playerid, loadTelaPlayer[playerid], false);
-	PlayerTextDrawSetOutline(playerid, loadTelaPlayer[playerid], 0);
-	PlayerTextDrawBackgroundColour(playerid, loadTelaPlayer[playerid], 255);
-	PlayerTextDrawFont(playerid, loadTelaPlayer[playerid], TEXT_DRAW_FONT_2);
-	PlayerTextDrawSetProportional(playerid, loadTelaPlayer[playerid], true);
-	PlayerTextDrawShow(playerid, loadTelaPlayer[playerid]);
+	loadProgressBar[playerid] = CreatePlayerTextDraw(playerid, 26.000, 421.000, "LD_SPAC:white");
+    PlayerTextDrawTextSize(playerid, loadProgressBar[playerid], 1.000, 12.000);
+    PlayerTextDrawAlignment(playerid, loadProgressBar[playerid], TEXT_DRAW_ALIGN:1);
+    PlayerTextDrawColour(playerid, loadProgressBar[playerid], 1532845823);
+    PlayerTextDrawSetShadow(playerid, loadProgressBar[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, loadProgressBar[playerid], 0);
+    PlayerTextDrawBackgroundColour(playerid, loadProgressBar[playerid], 255);
+    PlayerTextDrawFont(playerid, loadProgressBar[playerid], TEXT_DRAW_FONT:4);
+    PlayerTextDrawSetProportional(playerid, loadProgressBar[playerid], true);
+    PlayerTextDrawShow(playerid, loadProgressBar[playerid]);
 
 	TextTaximetroPlayer[playerid][0] = CreatePlayerTextDraw(playerid, 102.295089, 216.233306, "1.000"); // Preço
 	PlayerTextDrawLetterSize(playerid, TextTaximetroPlayer[playerid][0], 0.476368, 2.457498);
@@ -62013,35 +61995,71 @@ public OnPlayerConnect(playerid)
 	PlayerTextDrawBoxColour(playerid, TextLoginNome[playerid], 50);
 	PlayerTextDrawUseBox(playerid, TextLoginNome[playerid], false);
 
-	TextMoedas[playerid] = CreatePlayerTextDraw(playerid, 176.000000, 437.000000, "MV:~w~_n/a");
-	PlayerTextDrawFont(playerid, TextMoedas[playerid], TEXT_DRAW_FONT_2);
-	PlayerTextDrawLetterSize(playerid, TextMoedas[playerid], 0.195832, 0.849996);
-	PlayerTextDrawTextSize(playerid, TextMoedas[playerid], 400.000000, 17.000000);
-	PlayerTextDrawAlignment(playerid, TextMoedas[playerid], TEXT_DRAW_ALIGN_LEFT);
-	PlayerTextDrawColour(playerid, TextMoedas[playerid], -16776961);
-	PlayerTextDrawSetShadow(playerid, TextMoedas[playerid], true);
-	PlayerTextDrawBackgroundColour(playerid, TextMoedas[playerid], 255);
-	PlayerTextDrawFont(playerid, TextMoedas[playerid], TEXT_DRAW_FONT_2);
-	PlayerTextDrawSetProportional(playerid, TextMoedas[playerid], true);
-	PlayerTextDrawSetOutline(playerid, TextMoedas[playerid], 0);
-	PlayerTextDrawBoxColour(playerid, TextMoedas[playerid], 50);
-	PlayerTextDrawUseBox(playerid, TextMoedas[playerid], false);
-	PlayerTextDrawSetProportional(playerid, TextMoedas[playerid], true);
+	RodapePlayer[playerid][0] = CreatePlayerTextDraw(playerid, 129.000, 440.000, "");
+    PlayerTextDrawLetterSize(playerid, RodapePlayer[playerid][0], 0.129, 0.599);
+    PlayerTextDrawTextSize(playerid, RodapePlayer[playerid][0], -19.000, -7.000);
+    PlayerTextDrawAlignment(playerid, RodapePlayer[playerid][0], TEXT_DRAW_ALIGN:1);
+    PlayerTextDrawColour(playerid, RodapePlayer[playerid][0], -1);
+    PlayerTextDrawSetShadow(playerid, RodapePlayer[playerid][0], 0);
+    PlayerTextDrawSetOutline(playerid, RodapePlayer[playerid][0], 0);
+    PlayerTextDrawBackgroundColour(playerid, RodapePlayer[playerid][0], 150);
+    PlayerTextDrawFont(playerid, RodapePlayer[playerid][0], TEXT_DRAW_FONT:1);
+    PlayerTextDrawSetProportional(playerid, RodapePlayer[playerid][0], true);
 
-	TextOuros[playerid] = CreatePlayerTextDraw(playerid, 240.000000, 437.000000, "Ouros:~w~_n/a");
-	PlayerTextDrawFont(playerid, TextOuros[playerid], TEXT_DRAW_FONT_2);
-	PlayerTextDrawLetterSize(playerid, TextOuros[playerid], 0.195832, 0.849996);
-	PlayerTextDrawTextSize(playerid, TextOuros[playerid], 400.000000, 17.000000);
-	PlayerTextDrawAlignment(playerid, TextOuros[playerid], TEXT_DRAW_ALIGN_LEFT);
-	PlayerTextDrawColour(playerid, TextOuros[playerid], -764862721);
-	PlayerTextDrawSetShadow(playerid, TextOuros[playerid], true);
-	PlayerTextDrawBackgroundColour(playerid, TextOuros[playerid], 255);
-	PlayerTextDrawFont(playerid, TextOuros[playerid], TEXT_DRAW_FONT_2);
-	PlayerTextDrawSetProportional(playerid, TextOuros[playerid], true);
-	PlayerTextDrawSetOutline(playerid, TextOuros[playerid], 0);
-	PlayerTextDrawBoxColour(playerid, TextOuros[playerid], 50);
-	PlayerTextDrawUseBox(playerid, TextOuros[playerid], false);
-	PlayerTextDrawSetProportional(playerid, TextOuros[playerid], true);
+    RodapePlayer[playerid][1] = CreatePlayerTextDraw(playerid, 170.000, 440.000, "");
+    PlayerTextDrawLetterSize(playerid, RodapePlayer[playerid][1], 0.119, 0.599);
+    PlayerTextDrawTextSize(playerid, RodapePlayer[playerid][1], -19.000, -7.000);
+    PlayerTextDrawAlignment(playerid, RodapePlayer[playerid][1], TEXT_DRAW_ALIGN:1);
+    PlayerTextDrawColour(playerid, RodapePlayer[playerid][1], -1);
+    PlayerTextDrawSetShadow(playerid, RodapePlayer[playerid][1], 0);
+    PlayerTextDrawSetOutline(playerid, RodapePlayer[playerid][1], 0);
+    PlayerTextDrawBackgroundColour(playerid, RodapePlayer[playerid][1], 150);
+    PlayerTextDrawFont(playerid, RodapePlayer[playerid][1], TEXT_DRAW_FONT:1);
+    PlayerTextDrawSetProportional(playerid, RodapePlayer[playerid][1], true);
+
+    RodapePlayer[playerid][2] = CreatePlayerTextDraw(playerid, 206.000, 439.000, "0");
+    PlayerTextDrawLetterSize(playerid, RodapePlayer[playerid][2], 0.129, 0.699);
+    PlayerTextDrawTextSize(playerid, RodapePlayer[playerid][2], -19.000, -7.000);
+    PlayerTextDrawAlignment(playerid, RodapePlayer[playerid][2], TEXT_DRAW_ALIGN:1);
+    PlayerTextDrawColour(playerid, RodapePlayer[playerid][2], -1);
+    PlayerTextDrawSetShadow(playerid, RodapePlayer[playerid][2], 0);
+    PlayerTextDrawSetOutline(playerid, RodapePlayer[playerid][2], 0);
+    PlayerTextDrawBackgroundColour(playerid, RodapePlayer[playerid][2], 150);
+    PlayerTextDrawFont(playerid, RodapePlayer[playerid][2], TEXT_DRAW_FONT:1);
+    PlayerTextDrawSetProportional(playerid, RodapePlayer[playerid][2], true);
+
+    RodapePlayer[playerid][3] = CreatePlayerTextDraw(playerid, 435.000, 438.000, "1");
+    PlayerTextDrawLetterSize(playerid, RodapePlayer[playerid][3], 0.129, 0.799);
+    PlayerTextDrawTextSize(playerid, RodapePlayer[playerid][3], -18.000, -7.000);
+    PlayerTextDrawAlignment(playerid, RodapePlayer[playerid][3], TEXT_DRAW_ALIGN:1);
+    PlayerTextDrawColour(playerid, RodapePlayer[playerid][3], -1);
+    PlayerTextDrawSetShadow(playerid, RodapePlayer[playerid][3], 0);
+    PlayerTextDrawSetOutline(playerid, RodapePlayer[playerid][3], 0);
+    PlayerTextDrawBackgroundColour(playerid, RodapePlayer[playerid][3], 150);
+    PlayerTextDrawFont(playerid, RodapePlayer[playerid][3], TEXT_DRAW_FONT:1);
+    PlayerTextDrawSetProportional(playerid, RodapePlayer[playerid][3], true);
+
+    RodapePlayer[playerid][4] = CreatePlayerTextDraw(playerid, 458.000, 438.000, "0");
+    PlayerTextDrawLetterSize(playerid, RodapePlayer[playerid][4], 0.129, 0.799);
+    PlayerTextDrawTextSize(playerid, RodapePlayer[playerid][4], -18.000, -7.000);
+    PlayerTextDrawAlignment(playerid, RodapePlayer[playerid][4], TEXT_DRAW_ALIGN:1);
+    PlayerTextDrawColour(playerid, RodapePlayer[playerid][4], -1);
+    PlayerTextDrawSetShadow(playerid, RodapePlayer[playerid][4], 0);
+    PlayerTextDrawSetOutline(playerid, RodapePlayer[playerid][4], 0);
+    PlayerTextDrawBackgroundColour(playerid, RodapePlayer[playerid][4], 150);
+    PlayerTextDrawFont(playerid, RodapePlayer[playerid][4], TEXT_DRAW_FONT:1);
+    PlayerTextDrawSetProportional(playerid, RodapePlayer[playerid][4], true);
+
+    RodapePlayer[playerid][5] = CreatePlayerTextDraw(playerid, 483.000, 439.000, "08/08/2025");
+    PlayerTextDrawLetterSize(playerid, RodapePlayer[playerid][5], 0.109, 0.699);
+    PlayerTextDrawTextSize(playerid, RodapePlayer[playerid][5], -18.000, -7.000);
+    PlayerTextDrawAlignment(playerid, RodapePlayer[playerid][5], TEXT_DRAW_ALIGN:1);
+    PlayerTextDrawColour(playerid, RodapePlayer[playerid][5], -1);
+    PlayerTextDrawSetShadow(playerid, RodapePlayer[playerid][5], 0);
+    PlayerTextDrawSetOutline(playerid, RodapePlayer[playerid][5], 0);
+    PlayerTextDrawBackgroundColour(playerid, RodapePlayer[playerid][5], 150);
+    PlayerTextDrawFont(playerid, RodapePlayer[playerid][5], TEXT_DRAW_FONT:1);
+    PlayerTextDrawSetProportional(playerid, RodapePlayer[playerid][5], true);
 
 	TextGTela[playerid] = CreatePlayerTextDraw(playerid, 559.000000, 218.000000, "00:00");
 	PlayerTextDrawFont(playerid, TextGTela[playerid], TEXT_DRAW_FONT_2);
@@ -62115,7 +62133,7 @@ public OnPlayerConnect(playerid)
 	PlayerTextDrawSetShadow(playerid, textFomeSedePlayer3[playerid][3], false);
 	PlayerTextDrawSetSelectable(playerid, textFomeSedePlayer3[playerid][3], false);
 
-	TextDinheiroSujo[playerid] = CreatePlayerTextDraw(playerid, 313.000000, 437.000000, "r$0");
+	/*TextDinheiroSujo[playerid] = CreatePlayerTextDraw(playerid, 313.000000, 437.000000, "r$0");
 	PlayerTextDrawLetterSize(playerid, TextDinheiroSujo[playerid], 0.195832, 0.849996);
 	PlayerTextDrawTextSize(playerid, TextDinheiroSujo[playerid], 400.000000, 17.000000);
 	PlayerTextDrawAlignment(playerid, TextDinheiroSujo[playerid], TEXT_DRAW_ALIGN_LEFT);
@@ -62123,7 +62141,7 @@ public OnPlayerConnect(playerid)
 	PlayerTextDrawSetShadow(playerid, TextDinheiroSujo[playerid], false);
 	PlayerTextDrawBackgroundColour(playerid, TextDinheiroSujo[playerid], 255);
 	PlayerTextDrawFont(playerid, TextDinheiroSujo[playerid], TEXT_DRAW_FONT_2);
-	PlayerTextDrawSetProportional(playerid, TextDinheiroSujo[playerid], true);
+	PlayerTextDrawSetProportional(playerid, TextDinheiroSujo[playerid], true);*/
 
 	//==================[ RemoveBuildingForPlayer ]=======================
 	// HQ ADM
@@ -64184,7 +64202,7 @@ stock Renomear(const file[], const oldNick[], const newNick[])
 	return 1;
 }
 
-RP::ClearMarriage(playerid)
+MC::ClearMarriage(playerid)
 {
 	if(CheckConnect(playerid))
 	{
@@ -64193,7 +64211,7 @@ RP::ClearMarriage(playerid)
 	}
 	return 1;
 }
-RP::ClearCrime(playerid)
+MC::ClearCrime(playerid)
 {
 	if(IsPlayerConnected(playerid))
 	{
@@ -64207,7 +64225,7 @@ RP::ClearCrime(playerid)
 	return 1;
 }
 
-RP::Lotto(number)
+MC::Lotto(number)
 {
 	TempoDisputa = SetTimer("DisputaHitAss", 5000, false);
 
@@ -65413,7 +65431,7 @@ public OnPlayerDisconnect(playerid, reason)
 	return 1;
 }
 
-RP::Fazenda()
+MC::Fazenda()
 {
 	new valuefarm, valueprods;
 
@@ -65449,7 +65467,7 @@ RP::Fazenda()
 	return 1;
 }
 
-RP::SetPlayerSpawn(playerid)
+MC::SetPlayerSpawn(playerid)
 {
 	if(!IsPlayerConnected(playerid) || IsPlayerNPC(playerid))
 	    return 1;
@@ -67063,7 +67081,7 @@ public OnPlayerInteriorChange(playerid, newinteriorid, oldinteriorid)
     return 1;
 }
 
-RP::Check(playerid)
+MC::Check(playerid)
 {
 	if(IsACop(playerid))
 	{
@@ -67769,7 +67787,7 @@ stock OcultarAviaoPlayerTextDraw(playerid)
 
 //
 
-RP::DesbugarCont(playerid)
+MC::DesbugarCont(playerid)
 {
 	if(GetPlayerSkin(playerid) != PlayerInfo[playerid][pSkin])
 		SetPlayerSkin(playerid, PlayerInfo[playerid][pSkin]);
@@ -69142,7 +69160,7 @@ stock OnPlayerDeathEx(playerid, killerid, reason, forcedeath = true)
     return 1;
 }
 
-RP::CriarCorpo(playerid, killerid, Float:X, Float:Y, Float:Z, Float:A, skin, atiroucorpo, world, interior)
+MC::CriarCorpo(playerid, killerid, Float:X, Float:Y, Float:Z, Float:A, skin, atiroucorpo, world, interior)
 {
 	new slot = Iter_Free(Corpos);
 	if(slot == -1)
@@ -69185,7 +69203,7 @@ RP::CriarCorpo(playerid, killerid, Float:X, Float:Y, Float:Z, Float:A, skin, ati
     return slot;
 }
 
-RP::RemoverCorpo(slot)
+MC::RemoverCorpo(slot)
 {
 	if(!cActor[slot][cCreated])
 	    return 0;
@@ -69233,20 +69251,20 @@ stock GetPlayerBody(playerid)
 	return str_body;
 }
 
-RP::Descongelar_(playerid)
+MC::Descongelar_(playerid)
 {
 	TogglePlayerControllable(playerid, true);
 	return 1;
 }
 
-RP::Descongelar_5(playerid, world)
+MC::Descongelar_5(playerid, world)
 {
 	TogglePlayerControllable(playerid, true);
 	SetPlayerVirtualWorld(playerid, world);
 	return 1;
 }
 
-RP::Descongelar(playerid)
+MC::Descongelar(playerid)
 {
 	TogglePlayerControllable(playerid, true);
 
@@ -69517,7 +69535,7 @@ static PlayerDeath(playerid, const animlib[32], const animname[32], bool:anim_lo
 	s_DeathTimer[playerid] = SetTimerEx("PlayerDeathRespawn", respawn_time, false, "i", playerid);
 }
 
-RP::PlayerDeathRespawn(playerid)
+MC::PlayerDeathRespawn(playerid)
 {
 	if(s_IsDying[playerid] == false)
 	    return 0;
@@ -69613,7 +69631,7 @@ static ProcessDamage(&playerid, &issuerid, &Float:amount, &WEAPON:weaponid, &bod
 
 	#pragma unused bodypart
 
-	if(IsPlayerAndroid(issuerid) == ANDROID && Comparar(PlayerVersion(issuerid), "SPM-0.3.7"))
+	if(IsPlayerAndroid(issuerid) == ANDROID && Comparar(PlayerVersion(issuerid), "MC-0.3.7"))
 	{
 		switch(weaponid)
 		{
@@ -70722,7 +70740,7 @@ public OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
  	return 1;
 }
 
-RP::ShowTextDamage(playerid, damagedid, weaponid, Float:amount)
+MC::ShowTextDamage(playerid, damagedid, weaponid, Float:amount)
 {
 	if(!MenuSistema[sistema_mensagemdano][msStatus])
 	    return 0;
@@ -70889,12 +70907,12 @@ stock GetXYBehindPlayer(playerid, &Float:x, &Float:y, Float:distance)
     y -= (distance * floatcos(-a, degrees));
 }
 
-RP::WC_SecondKnifeAnim(playerid)
+MC::WC_SecondKnifeAnim(playerid)
 {
 	ApplyAnimation(playerid, "KNIFE", "KILL_Knife_Ped_Di", 4.1, false, true, true, true, 3000, SYNC_ALL);
 }
 
-RP::HideTextoLifeGive(playerid)
+MC::HideTextoLifeGive(playerid)
 {
 	if(!MostrandoVidaGive[playerid])
 		return 0;
@@ -70907,7 +70925,7 @@ RP::HideTextoLifeGive(playerid)
 	return 1;
 }
 
-RP::HideTextoLifeTake(playerid)
+MC::HideTextoLifeTake(playerid)
 {
 	if(!MostrandoVidaTake[playerid])
 		return 0;
@@ -71220,7 +71238,7 @@ public OnPlayerWeaponShot(playerid, weaponid, BULLET_HIT_TYPE:hittype, hitid, Fl
 	return 1;
 }
 
-RP::Esconder_NPC(playerid)
+MC::Esconder_NPC(playerid)
 {
 	if(IsPlayerNPC(playerid))
 	{
@@ -71367,7 +71385,7 @@ function EncurtarTexto(maximo, const msg[])
     return texto;
 }
 
-RP::ApplyAnim(playerid)
+MC::ApplyAnim(playerid)
 {
 	return ApplyAnimation(playerid, "ROB_BANK", "CAT_Safe_Rob", 4.1, true, false, false, false, 0);
 }
@@ -71731,7 +71749,7 @@ public OnPlayerSpawn(playerid)
 	return 1;
 }
 
-RP::SincronizarTV(playerid)
+MC::SincronizarTV(playerid)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -71818,13 +71836,13 @@ function TentouDivulgar(playerid, const string[])
 	return 0;
 }
 
-RP::FecharTextDraw(playerid)
+MC::FecharTextDraw(playerid)
 {
     PlayerTextDrawHide(playerid, TextRadar[playerid]);
     return 1;
 }
 
-RP::MudarCorDrogas(playerid, id)
+MC::MudarCorDrogas(playerid, id)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -71846,7 +71864,7 @@ RP::MudarCorDrogas(playerid, id)
 	return 1;
 }
 
-RP::OnPlayerEnterRadar(playerid, radarid, Float:speed)
+MC::OnPlayerEnterRadar(playerid, radarid, Float:speed)
 {
     if(!NaPorraDoEvento[playerid] && GetPlayerState(playerid) == PLAYER_STATE_DRIVER && !AdminTrabalhando[playerid] && CarroInventario[playerid] != GetPlayerVehicleID(playerid) && GetPlayerVirtualWorld(playerid) == 0)
     {
@@ -71909,7 +71927,7 @@ stock AddVehicleMulta(vehicleid, valor, const mlt_descricao[], const mlt_respons
     return 1;
 }
 
-RP::EntregarCarta(playerid)
+MC::EntregarCarta(playerid)
 {
 	if(CheckConnect(playerid) && EntregandoCartas[playerid])
 	{
@@ -71977,7 +71995,7 @@ RP::EntregarCarta(playerid)
 	return 1;
 }
 
-RP::PegarCarga(playerid)
+MC::PegarCarga(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -72014,7 +72032,7 @@ RP::PegarCarga(playerid)
 	return 1;
 }
 
-RP::EntregarPizza(playerid, seconds)
+MC::EntregarPizza(playerid, seconds)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -74175,7 +74193,7 @@ public OnPlayerStateChange(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
  	return 1;
 }
 
-RP::IniciarFalloutA()
+MC::IniciarFalloutA()
 {
 	if(fallstart)
 	    return 0;
@@ -74255,7 +74273,7 @@ public CM_SetupTimer(time)
 	return 1;
 }
 
-RP::CM_FallTimer()
+MC::CM_FallTimer()
 {
 	if(ColorMatchStage != STAGE_PLAYING)
 		return 1;
@@ -74274,7 +74292,7 @@ RP::CM_FallTimer()
 	return 1;
 }
 
-RP::CM_PickColor()
+MC::CM_PickColor()
 {
     if(ColorMatchStage != STAGE_PLAYING)
 		return 1;
@@ -74296,7 +74314,7 @@ RP::CM_PickColor()
 	return 1;
 }
 
-RP::CM_MoveObjects()
+MC::CM_MoveObjects()
 {
     if(ColorMatchStage != STAGE_PLAYING)
 		return 1;
@@ -74385,7 +74403,7 @@ public CM_EndEvent(time)
 	return 1;
 }
 
-RP::ChecarDoenca()
+MC::ChecarDoenca()
 {
 	// Verificar os jogadores
 
@@ -74653,7 +74671,7 @@ public OnPlayerRequestClass(playerid, classid)
 	return 1;
 }
 
-RP::SetPlayerTeamFromClass(playerid, classid)
+MC::SetPlayerTeamFromClass(playerid, classid)
 {
  	if(classid >= 1 && classid <= 11)
 	{
@@ -74781,7 +74799,7 @@ function RP_CreateMedKit(Float:X, Float:Y, Float:Z, mVW = -1, mInt = -1)
     return slot;
 }
 
-RP::RespawnarVeiculo(vehicleid, Float:x, Float:y, Float:z, conce)
+MC::RespawnarVeiculo(vehicleid, Float:x, Float:y, Float:z, conce)
 {
 	if(!IsValidVehicle(vehicleid))
 		return 0;
@@ -75013,7 +75031,7 @@ stock RP_CreateVehicle(vehicletype, Float:x, Float:y, Float:z, Float:rotation, c
 	else if(Familia > 0)
         format(placa, 9, "FML-%04d", vehicleid);
 	else if(Inventario)
-        format(placa, 10, "SPM-SERVER");
+        format(placa, 10, "MC-SERVER");
     else
         format(placa, 9, "DET-%04d", vehicleid);
 
@@ -75181,7 +75199,7 @@ GetVehiclePrecoFromPatio(vehicleid)
 	return preco;
 }
 
-RP::GetPickupForDetetive(playerid)
+MC::GetPickupForDetetive(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -75219,7 +75237,7 @@ stock InitProcura(playerid, otherid)
 	return 1;
 }
 
-RP::Procurando(playerid)
+MC::Procurando(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -75347,7 +75365,7 @@ RP::Procurando(playerid)
 	return 1;
 }
 
-RP::RetirarCheckpoint(playerid)
+MC::RetirarCheckpoint(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -75569,7 +75587,7 @@ stock CheckTaximetro(playerid)
 	return 1;
 }
 
-RP::PrintSBizInfo(playerid, targetid)
+MC::PrintSBizInfo(playerid, targetid)
 {
 	if(CheckConnect(playerid))
 	{
@@ -75581,7 +75599,7 @@ RP::PrintSBizInfo(playerid, targetid)
 	}
 }
 
-RP::PrintBizInfo(playerid, targetid)
+MC::PrintBizInfo(playerid, targetid)
 {
     if(CheckConnect(playerid))
 	{
@@ -75592,7 +75610,7 @@ RP::PrintBizInfo(playerid, targetid)
 		SendClientMessage(playerid, 0x8B0000FF, "___________________________________________________________________________");
 	}
 }
-RP::PrintFBizInfo(playerid,targetid)
+MC::PrintFBizInfo(playerid,targetid)
 {
 	if(CheckConnect(playerid))
 	{
@@ -75604,7 +75622,7 @@ RP::PrintFBizInfo(playerid,targetid)
 	}
 }
 
-RP::ShowDialogBanco(playerid)
+MC::ShowDialogBanco(playerid)
 {
 	if(GetPlayerCaixa(playerid) != -1)
 	{
@@ -75684,7 +75702,7 @@ stock GetAccountTwo(playerid)
 }
 
 
-RP::ShowHabilidades(playerid, targetid)
+MC::ShowHabilidades(playerid, targetid)
 {
 	if(!IsPlayerConnected(playerid) || !IsPlayerConnected(targetid))
 	    return 0;
@@ -75757,7 +75775,7 @@ RP::ShowHabilidades(playerid, targetid)
 	return 1;
 }
 
-RP::ShowConquistas(playerid, targetid)
+MC::ShowConquistas(playerid, targetid)
 {
 	if(!IsPlayerConnected(playerid) || !IsPlayerConnected(targetid))
 	    return 0;
@@ -75991,14 +76009,14 @@ stock SetPlayerConquista(playerid, conquistaid)
 	return 1;
 }
 
-RP::FecharConquistas(playerid)
+MC::FecharConquistas(playerid)
 {
 	Loop:i(0, 20)
 	    PlayerTextDrawDestroy(playerid, TextConquista[playerid][i]);
 	return 1;
 }
 
-RP::ShowStats(playerid, targetid)
+MC::ShowStats(playerid, targetid)
 {
     if(CheckConnect(playerid) && CheckConnect(targetid))
 	{
@@ -76093,7 +76111,7 @@ RP::ShowStats(playerid, targetid)
 			format(xgstring, sizeof xgstring, "{F86E64}Level[%d] Sexo[%s] Dinheiro[%s] Banco[%s] Dinheiro Sujo[%s] Moedas VIP[%s] Ouros[%s]\n", PlayerInfo[targetid][pLevel], PlayerInfo[targetid][pSex] == 1 ? ("Masculino") : ("Feminino"), ConvertMoney(GetPlayerMoneyEx(targetid)), ConvertMoney(PlayerInfo[targetid][pConta]), ConvertMoney(PlayerInfo[targetid][pDinheiroSujo]), ConvertMoney(PlayerInfo[targetid][pMoedas]), ConvertMoney(PlayerInfo[targetid][pOuros])), strcat(MEGAString, xgstring);
 			format(xgstring, sizeof xgstring, "Conta[{%s}%s{F86E64}] Tempo VIP[%s] Casado com[%s] Horas Jogadas[%d] Celular[%s] Creditos[%d]\n", PlayerInfo[targetid][pDiaVIP] == 0 ? "F86E64" : "FFCC33", GetAccount(targetid), ConvertTime(PlayerInfo[targetid][pDiaVIP]-gettime() > 0 ? PlayerInfo[targetid][pDiaVIP]-gettime() : 0), casado, PlayerInfo[targetid][pConnectTime], PlayerNumero(targetid), PlayerInfo[targetid][pCreditos]), strcat(MEGAString, xgstring);
 			format(xgstring, sizeof xgstring, "Respeito[%d/%d] Crimes[%d] Procura[%d] Matou[%d] Morreu[%d] Doença[%s] Título[%s{F86E64}] Avisos[%d/3]\n", PlayerInfo[targetid][pRespeito], (PlayerInfo[targetid][pLevel]+1)*LEVEL_EXP, PlayerInfo[targetid][pCrimes], WantedLevel[targetid], PlayerInfo[targetid][pKills], PlayerInfo[targetid][pDeaths], doenca, strtitulo, PlayerInfo[targetid][pAvisos]), strcat(MEGAString, xgstring);
-			format(xgstring, sizeof xgstring, "Emprego[%s] ORG[%s] Cargo[%d] Pontos Carteira[%d/20] Família[%s] Troca Nick[%d] Caixa SPM:[%d/350]\n", GetEmpregoName(PlayerInfo[targetid][pEmprego]), GetOrgNamePlayer(targetid), PlayerInfo[targetid][pCargo], PlayerInfo[targetid][pPontos], famid == -1 ? "Nenhuma" : fmat_return("%s", FamiliaInfo[famid][fNome]), MudarNick[targetid], PlayerInfo[targetid][pPontosCaixa]), strcat(MEGAString, xgstring);
+			format(xgstring, sizeof xgstring, "Emprego[%s] ORG[%s] Cargo[%d] Pontos Carteira[%d/20] Família[%s] Troca Nick[%d] Caixa MC:[%d/350]\n", GetEmpregoName(PlayerInfo[targetid][pEmprego]), GetOrgNamePlayer(targetid), PlayerInfo[targetid][pCargo], PlayerInfo[targetid][pPontos], famid == -1 ? "Nenhuma" : fmat_return("%s", FamiliaInfo[famid][fNome]), MudarNick[targetid], PlayerInfo[targetid][pPontosCaixa]), strcat(MEGAString, xgstring);
 			format(xgstring, sizeof xgstring, "Maconha[%d] Cocaína[%d] Crack[%d] Lsd[%d] Mats[%d] S.Maconha[%d] S.Cocaína[%d] S.Crack[%d] S.Lsd[%d] S.Mats[%d]\n", PlayerInfo[targetid][pMaconha], PlayerInfo[targetid][pCocaina], PlayerInfo[targetid][pCrack], PlayerInfo[targetid][pLSD], PlayerInfo[targetid][pMats], PlayerInfo[targetid][pSafeDroga][0], PlayerInfo[targetid][pSafeDroga][1], PlayerInfo[targetid][pSafeDroga][2], PlayerInfo[targetid][pSafeDroga][3], PlayerInfo[targetid][psMats]), strcat(MEGAString, xgstring);
 			format(xgstring, sizeof xgstring, "Casa[%s] Empresa[%s] Fazenda[%s] Veículos[%d/5] Carro Aluguel[ID: %d] Título Personalizado[%s] Skin[%d]\n", casa, empresa, fazenda, countcars, HireCar[targetid], titulo ? "Sim" : "Não", PlayerInfo[playerid][pSkin]), strcat(MEGAString, xgstring);
 			format(xgstring, sizeof xgstring, "{FFFFFF}INV: {F86E64}Dinamites[%s] Decodificador[%s] Galão[%s] Kit Reparo[%s] JetPack[%s] Notebook[%s]\n\n", dinamite ? "Sim" : "Não", decodificador ? "Sim" : "Não", galao ? "Sim" : "Não", kitreparo ? "Sim" : "Não", jetpack ? "Sim" : "Não", PlayerInfo[targetid][pNotebook] ? "Sim" : "Não"), strcat(MEGAString, xgstring);
@@ -76107,7 +76125,7 @@ RP::ShowStats(playerid, targetid)
 			SendClientMessage(playerid, 0xF86E64FF, "Level[%d] Sexo[%s] Dinheiro[%s] Banco[%s] Dinheiro Sujo[%s] Moedas VIP[%s] Ouros[%s]", PlayerInfo[targetid][pLevel], PlayerInfo[targetid][pSex] == 1 ? ("Masculino") : ("Feminino"), ConvertMoney(GetPlayerMoneyEx(targetid)), ConvertMoney(PlayerInfo[targetid][pConta]), ConvertMoney(PlayerInfo[targetid][pDinheiroSujo]), ConvertMoney(PlayerInfo[targetid][pMoedas]), ConvertMoney(PlayerInfo[targetid][pOuros]));
    			SendClientMessage(playerid, 0xF86E64FF, "Conta[{%s}%s{F86E64}] Tempo VIP[%s] Casado com[%s] Horas Jogadas[%d] Celular[%s] Creditos[%d]", PlayerInfo[targetid][pDiaVIP] == 0 ? "FFFFFF" : "FFCC33", GetAccount(targetid), ConvertTime(PlayerInfo[targetid][pDiaVIP]-gettime() > 0 ? PlayerInfo[targetid][pDiaVIP]-gettime() : 0), casado, PlayerInfo[targetid][pConnectTime], PlayerNumero(targetid), PlayerInfo[targetid][pCreditos]);
    			SendClientMessage(playerid, 0xF86E64FF, "Respeito[%d/%d] Crimes[%d] Procura[%d] Matou[%d] Morreu[%d] Doença[%s] Título[%s{F86E64}] Avisos[%d/3]", PlayerInfo[targetid][pRespeito], (PlayerInfo[targetid][pLevel]+1)*LEVEL_EXP, PlayerInfo[targetid][pCrimes], WantedLevel[targetid], PlayerInfo[targetid][pKills], PlayerInfo[targetid][pDeaths], doenca, strtitulo, PlayerInfo[targetid][pAvisos]);
-   			SendClientMessage(playerid, 0xF86E64FF, "Emprego[%s] ORG:[%s] Cargo[%d] Pontos Carteira[%d/20] Família[%s] Troca Nick[%d] Caixa SPM[%d/350]", GetEmpregoName(PlayerInfo[targetid][pEmprego]), GetOrgNamePlayer(targetid), PlayerInfo[targetid][pCargo], PlayerInfo[targetid][pPontos], famid == -1 ? "Nenhuma" : fmat_return("%s", FamiliaInfo[famid][fNome]), MudarNick[targetid], PlayerInfo[targetid][pPontosCaixa]);
+   			SendClientMessage(playerid, 0xF86E64FF, "Emprego[%s] ORG:[%s] Cargo[%d] Pontos Carteira[%d/20] Família[%s] Troca Nick[%d] Caixa MC[%d/350]", GetEmpregoName(PlayerInfo[targetid][pEmprego]), GetOrgNamePlayer(targetid), PlayerInfo[targetid][pCargo], PlayerInfo[targetid][pPontos], famid == -1 ? "Nenhuma" : fmat_return("%s", FamiliaInfo[famid][fNome]), MudarNick[targetid], PlayerInfo[targetid][pPontosCaixa]);
    			SendClientMessage(playerid, 0xF86E64FF, "Maconha[%d] Cocaína[%d] Crack[%d] Lsd[%d] Mats[%d] S.Maconha[%d] S.Cocaína[%d] S.Crack[%d] S.Lsd[%d] S.Mats[%d]", PlayerInfo[targetid][pMaconha], PlayerInfo[targetid][pCocaina], PlayerInfo[targetid][pCrack], PlayerInfo[targetid][pLSD], PlayerInfo[targetid][pMats], PlayerInfo[targetid][pSafeDroga][0], PlayerInfo[targetid][pSafeDroga][1], PlayerInfo[targetid][pSafeDroga][2], PlayerInfo[targetid][pSafeDroga][3], PlayerInfo[targetid][psMats]);
    			SendClientMessage(playerid, 0xF86E64FF, "Casa[%s] Empresa[%s] Fazenda[%s] Veículos:[%d/5] Carro Aluguel[ID:%d] Título Personalizado[%s] Skin[%d]", casa, empresa, fazenda, countcars, HireCar[targetid], titulo ? "Sim" : "Não", PlayerInfo[playerid][pSkin]);
    			SendClientMessage(playerid, COR_BRANCO, "INV: {F86E64}Dinamites[%s] Decodificador[%s] Galão[%s] Kit Reparo[%s] Jetpack[%s] Notebook[%s]", dinamite ? "Sim" : "Não", decodificador ? "Sim" : "Não", galao ? "Sim" : "Não", kitreparo ? "Sim" : "Não", jetpack ? "Sim" : "Não", PlayerInfo[targetid][pNotebook] ? "Sim" : "Não");
@@ -76117,7 +76135,7 @@ RP::ShowStats(playerid, targetid)
   	}
   	return 1;
 }
-RP::SetPlayerToTeamColor(playerid)
+MC::SetPlayerToTeamColor(playerid)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -76190,15 +76208,76 @@ RP::SetPlayerToTeamColor(playerid)
 	return 1;
 }
 
-RP::GameModeExitFunc()
+MC::GameModeExitFunc()
 {
-	SendRconCommand("gmx");
+	DeuGMX = 1;
+    SendRconCommand("gmx");
 	return 1;
 }
+// Admin gate simples
+stock bool:RequireAdmin(const playerId, const minLevel)
+{
+    return IsPlayerAdmin(playerId) || PlayerInfo[playerId][pAdmin] >= minLevel;
+}
 
+// Validação IPv4
+stock bool:IsValidIPv4(const ip[])
+{
+    new a,b,c,d, extra;
+    if (sscanf(ip, "p<.>dddd%s", a,b,c,d, extra)) return false;
+    return (a>=0 && a<=255 && b>=0 && b<=255 && c>=0 && c<=255 && d>=0 && d<=255 && extra[0] == '\0');
+}
+
+// Whitelist para RCON
+static const ALLOWED_RCON_CMDS[][] = {
+    "reloadbans", "reloadlog", "gmx",
+    "language ", "game.map ", "network.acks_limit ", "network.message_hole_limit ",
+    "name ", "password "
+};
+
+stock bool:IsAllowedRcon(const cmd[])
+{
+    // Só permite comandos da lista e com charset básico
+    for (new i = 0; i < sizeof ALLOWED_RCON_CMDS; i++)
+        if (!strncmp(cmd, ALLOWED_RCON_CMDS[i], strlen(ALLOWED_RCON_CMDS[i]), true))
+            return true;
+    return false;
+}
+
+stock SafeRcon(const cmd[])
+{
+    if (!IsAllowedRcon(cmd)) return 0;
+    // Charset básico
+    for (new i = 0; cmd[i]; i++)
+    {
+        new ch = cmd[i];
+        if (!(ch == ' ' || ch == '_' || ch == '-' || ch == ':' || ch == '(' || ch == ')' ||
+              (ch >= '0' && ch <= '9') || (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')))
+            return 0;
+    }
+    SendRconCommand(cmd);
+    return 1;
+}
+
+// Hostname seguro
+stock SafeSetHostname(const name[])
+{
+    new cmd[128];
+    format(cmd, sizeof cmd, "name %s", name);
+    return SafeRcon(cmd);
+}
+
+// Shutdown seguro (admin-only e nunca via caminho de GMX)
+stock SafeShutdown(const playerId, const reason[])
+{
+    if (!RequireAdmin(playerId, 1341)) return 0;
+    print("[SAFE] Shutdown requisitado: "); print(reason);
+    SendRconCommand("exit");
+    return 1;
+}
 // Stuff -----------------------------------------------------------------------
 
-RP::LoadStuff()
+MC::LoadStuff()
 {
 	if(cache_num_rows())
 	{
@@ -76209,7 +76288,7 @@ RP::LoadStuff()
 }
 
 
-RP::SaveStuff()
+MC::SaveStuff()
 {
 	new Query[341];
 
@@ -76300,7 +76379,7 @@ new RankList[MAX_RANK][enum_RankList] =
 	{"Rounds Ganhos na Arena", "Rounds"}
 };
 
-RP::SetarValorRank(rankid)
+MC::SetarValorRank(rankid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -76593,7 +76672,7 @@ stock ShowPlayerRank(playerid, rankid)
     return ShowPlayerDialog(playerid, DIALOG_RANK_2, DIALOG_STYLE_TABLIST_HEADERS, stringPCMD, MEGAString_2, "Voltar", "");
 }
 
-RP::AtualizarRank()
+MC::AtualizarRank()
 {
     for(new i; i < MAX_RANK; i ++)
     {
@@ -76768,10 +76847,10 @@ new TopList[MAX_TOP][enum_TopList] =
     {"Pontuação no 'Show de Contas'", "Pontos"},
     {"Pontuação no 'Stunts radicais'", "Pontos"},
     {"Pontuação no 'Paraquedismo insano'", "Pontos"},
-    {"Pontuação no 'Parkour SPM'", "Pontos"}
+    {"Pontuação no 'Parkour MC'", "Pontos"}
 };
 
-RP::SetarValorTop(topid)
+MC::SetarValorTop(topid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -76832,7 +76911,7 @@ stock ShowPlayerTop(playerid, Topid)
     return ShowPlayerDialog(playerid, DIALOG_TOPS_2, DIALOG_STYLE_TABLIST_HEADERS, stringPCMD, MEGAString_2, "Voltar", "");
 }
 
-RP::AtualizarTop()
+MC::AtualizarTop()
 {
     for(new i; i < MAX_TOP; i ++)
     {
@@ -77129,14 +77208,14 @@ stock CheckMySQL()
 	return 1;
 }
 
-RP::CheckMySQL_2(org_id)
+MC::CheckMySQL_2(org_id)
 {
     if(!cache_num_rows())
         mysql_tquery(MySQL, fmat_return("INSERT INTO `organizacoes`(`org_id`) VALUES(%d);", org_id));
 	return 1;
 }
 
-RP::CheckMySQL_3(org_id)
+MC::CheckMySQL_3(org_id)
 {
     if(!cache_num_rows())
         mysql_tquery(MySQL, fmat_return("INSERT INTO `org_blacklist`(`bl_org_id`) VALUES(%d);", org_id));
@@ -85028,8 +85107,8 @@ public OnGameModeInit()
 	CreateDynamicObject(19868, 2277.3786, -76.4420, 25.5034, 0.0000, 0.0000, -90.9000);
 	CreateDynamicObject(19868, 2277.5371, -66.1036, 25.5034, 0.0000, 0.0000, -90.9000);
 	// Praca LS
-	SetDynamicObjectMaterialText(CreateDynamicObject(19482, 1479.4410, -1666.4667, 15.5568, 0.0000, 0.0000, -90.0000), 0, "SPM", OBJECT_MATERIAL_SIZE_512x256, "Impact", 100, 0, 0xFFFFFFFF, 0x00000000, 1);
-	SetDynamicObjectMaterialText(CreateDynamicObject(19482, 1479.4366, -1666.4472, 15.5368, 0.0000, 0.0000, -90.0000), 0, "SPM", OBJECT_MATERIAL_SIZE_512x256, "Impact", 100, 0, 0xFF800000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(CreateDynamicObject(19482, 1479.4410, -1666.4667, 15.5568, 0.0000, 0.0000, -90.0000), 0, "MC", OBJECT_MATERIAL_SIZE_512x256, "Impact", 100, 0, 0xFFFFFFFF, 0x00000000, 1);
+	SetDynamicObjectMaterialText(CreateDynamicObject(19482, 1479.4366, -1666.4472, 15.5368, 0.0000, 0.0000, -90.0000), 0, "MC", OBJECT_MATERIAL_SIZE_512x256, "Impact", 100, 0, 0xFF800000, 0x00000000, 1);
 	SetDynamicObjectMaterial(CreateDynamicObject(672, 1446.9532, -1654.1656, 13.6084, 0.0000, 0.0000, 90.3000), 0, -1, "none", "none", 0xFF800000);
 	SetDynamicObjectMaterial(CreateDynamicObject(672, 1512.2821, -1668.7961, 13.3786, 0.0000, 0.0000, 90.3000), 0, -1, "none", "none", 0xFF800000);
 	SetDynamicObjectMaterial(CreateDynamicObject(9915, 1480.0633, -1655.6479, 0.9207, 0.0000, 0.0000, -89.3000), 0, 19297, "matlights", "invisible", 0x00000000);
@@ -87393,7 +87472,7 @@ public OnGameModeInit()
 	SetDynamicObjectMaterial(dynamicObjects[171], 0, 15040, "cuntcuts", "GB_canvas18", 0x0);
 	SetDynamicObjectMaterial(dynamicObjects[171], 1, 2215, "chick_tray", "plaincup_cb", 0x0);
 	dynamicObjects[172] = CreateDynamicObject(19482, 1416.999634, 1056.655640, 1060.191040, 0.000000, 0.000007, 0.000000, .worldid = 6, .interiorid = 3);
-	SetDynamicObjectMaterialText(dynamicObjects[172], 0, "SPM", OBJECT_MATERIAL_SIZE_512x256, "Verdana", 170, 1, 0xffff0000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(dynamicObjects[172], 0, "MC", OBJECT_MATERIAL_SIZE_512x256, "Verdana", 170, 1, 0xffff0000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
 	dynamicObjects[173] = CreateDynamicObject(2263, 1423.465820, 1044.495117, 1059.204468, 0.000000, 0.000000, 90.000000, .worldid = 6, .interiorid = 3);
 	SetDynamicObjectMaterial(dynamicObjects[173], 0, 14420, "dr_gsbits", "mp_apt1_pic1", 0x0);
 	SetDynamicObjectMaterial(dynamicObjects[173], 1, 2215, "chick_tray", "plaincup_cb", 0x0);
@@ -92169,7 +92248,7 @@ public OnGameModeInit()
 	CreateDynamicObject(1665, 1291.803222, -827.372924, 1085.070678, 0.000000, 0.000000, 270.000000, .worldid = -1, .interiorid = 5);
 	CreateDynamicObject(1520, 1291.754760, -827.918090, 1085.090698, 0.000000, 0.000000, 0.000000, .worldid = -1, .interiorid = 5);
 	CreateDynamicObject(1520, 1292.729125, -835.336303, 1085.433349, 0.000000, 0.000000, 0.000000, .worldid = -1, .interiorid = 5);
-	// Parkour SPM
+	// Parkour MC
 	CreateDynamicObject(3330, 2031.40, -2798.50, 20.80, 60.0, 0.0, 0.0, .worldid = 30, .interiorid = 0);
 	CreateDynamicObject(3374, 2030.0, -2813.50, 25.80, 0.0, 0.0, 0.0, .worldid = 30, .interiorid = 0);
 	CreateDynamicObject(3458, 2030.0, -2834.0, 40.0, 0.0, 40.0, 90.0, .worldid = 30, .interiorid = 0);
@@ -96631,7 +96710,7 @@ public OnGameModeInit()
 	//|========================================FIM CARROS ORGS/EVENTOS/EMPREGOS==================================//
     //-=-=-=-=-=-=-=-=-=-=-=-=-TextDraws=-=-=-=-=-=-=-=-=-=-=-=-=
 
-	textGravarTela[0] = TextDrawCreate(558.000000, 199.000000, "voce_esta_sendo_telado!");
+	textGravarTela[0] = TextDrawCreate(558.000000, 199.000000, "");
 	TextDrawFont(textGravarTela[0], TEXT_DRAW_FONT_3);
 	TextDrawLetterSize(textGravarTela[0], 0.258333, 0.900001);
 	TextDrawTextSize(textGravarTela[0], 400.000000, 17.000000);
@@ -96645,7 +96724,7 @@ public OnGameModeInit()
 	TextDrawSetProportional(textGravarTela[0], true);
 	TextDrawSetSelectable(textGravarTela[0], false);
 
-	textGravarTela[1] = TextDrawCreate(558.000000, 197.000000, "voce_esta_sendo_telado!");
+	textGravarTela[1] = TextDrawCreate(558.000000, 197.000000, "");
 	TextDrawFont(textGravarTela[1], TEXT_DRAW_FONT_3);
 	TextDrawLetterSize(textGravarTela[1], 0.258333, 1.000001);
 	TextDrawTextSize(textGravarTela[1], 400.000000, 17.000000);
@@ -96835,815 +96914,637 @@ public OnGameModeInit()
 	TextDrawSetSelectable(AviaoTextDraw[9], false);
 
 	// rodapé
-	Rodape[0] = TextDrawCreate(-1.000, 433.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[0], 708.000, 15.000);
-	TextDrawAlignment(Rodape[0], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[0], 168430335);
-	TextDrawSetShadow(Rodape[0], 0);
-	TextDrawSetOutline(Rodape[0], 0);
-	TextDrawBackgroundColour(Rodape[0], 255);
-	TextDrawFont(Rodape[0], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[0], true);
+	Rodape[0] = TextDrawCreate(-3.000, 436.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[0], 780.000, 93.000);
+    TextDrawAlignment(Rodape[0], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[0], 404166616);
+    TextDrawSetShadow(Rodape[0], 0);
+    TextDrawSetOutline(Rodape[0], 0);
+    TextDrawBackgroundColour(Rodape[0], 255);
+    TextDrawFont(Rodape[0], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[0], true);
 
-	Rodape[1] = TextDrawCreate(10.000, 436.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[1], 9.000, 10.000);
-	TextDrawAlignment(Rodape[1], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[1], -12254977);
-	TextDrawSetShadow(Rodape[1], 0);
-	TextDrawSetOutline(Rodape[1], 0);
-	TextDrawBackgroundColour(Rodape[1], 255);
-	TextDrawFont(Rodape[1], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[1], true);
+    Rodape[1] = TextDrawCreate(-26.000, 435.000, "PARTICLE:lamp_shad_64");
+    TextDrawTextSize(Rodape[1], 44.000, 19.000);
+    TextDrawAlignment(Rodape[1], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[1], -601937665);
+    TextDrawSetShadow(Rodape[1], 0);
+    TextDrawSetOutline(Rodape[1], 0);
+    TextDrawBackgroundColour(Rodape[1], 255);
+    TextDrawFont(Rodape[1], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[1], true);
 
-	Rodape[2] = TextDrawCreate(18.000, 432.000, "\\");
-	TextDrawLetterSize(Rodape[2], 0.309, 1.699);
-	TextDrawTextSize(Rodape[2], -5.000, -4.000);
-	TextDrawAlignment(Rodape[2], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[2], -12254977);
-	TextDrawSetShadow(Rodape[2], 0);
-	TextDrawSetOutline(Rodape[2], 0);
-	TextDrawBackgroundColour(Rodape[2], 150);
-	TextDrawFont(Rodape[2], TEXT_DRAW_FONT:2);
-	TextDrawSetProportional(Rodape[2], true);
+    Rodape[2] = TextDrawCreate(80.000, 436.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[2], 11.000, 12.000);
+    TextDrawAlignment(Rodape[2], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[2], -231067649);
+    TextDrawSetShadow(Rodape[2], 0);
+    TextDrawSetOutline(Rodape[2], 0);
+    TextDrawBackgroundColour(Rodape[2], 255);
+    TextDrawFont(Rodape[2], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[2], true);
 
-	Rodape[3] = TextDrawCreate(16.000, 440.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[3], 4.000, 4.000);
-	TextDrawAlignment(Rodape[3], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[3], -12254977);
-	TextDrawSetShadow(Rodape[3], 0);
-	TextDrawSetOutline(Rodape[3], 0);
-	TextDrawBackgroundColour(Rodape[3], 255);
-	TextDrawFont(Rodape[3], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[3], true);
+    Rodape[3] = TextDrawCreate(34.000, 434.000, "PARTICLE:lamp_shad_64");
+    TextDrawTextSize(Rodape[3], 69.000, 19.000);
+    TextDrawAlignment(Rodape[3], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[3], -601937852);
+    TextDrawSetShadow(Rodape[3], 0);
+    TextDrawSetOutline(Rodape[3], 0);
+    TextDrawBackgroundColour(Rodape[3], 255);
+    TextDrawFont(Rodape[3], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[3], true);
 
-	Rodape[4] = TextDrawCreate(19.000, 443.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[4], 2.000, 3.000);
-	TextDrawAlignment(Rodape[4], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[4], -12254977);
-	TextDrawSetShadow(Rodape[4], 0);
-	TextDrawSetOutline(Rodape[4], 0);
-	TextDrawBackgroundColour(Rodape[4], 255);
-	TextDrawFont(Rodape[4], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[4], true);
+    Rodape[4] = TextDrawCreate(197.000, 439.000, "G");
+    TextDrawLetterSize(Rodape[4], 0.128, 0.699);
+    TextDrawTextSize(Rodape[4], -19.000, -7.000);
+    TextDrawAlignment(Rodape[4], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[4], -1);
+    TextDrawSetShadow(Rodape[4], 0);
+    TextDrawSetOutline(Rodape[4], 0);
+    TextDrawBackgroundColour(Rodape[4], 150);
+    TextDrawFont(Rodape[4], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(Rodape[4], true);
 
-	Rodape[5] = TextDrawCreate(6.000, 434.000, "\\");
-	TextDrawLetterSize(Rodape[5], 0.368, 1.199);
-	TextDrawTextSize(Rodape[5], -21.000, -2.000);
-	TextDrawAlignment(Rodape[5], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[5], -12254977);
-	TextDrawSetShadow(Rodape[5], 0);
-	TextDrawSetOutline(Rodape[5], 0);
-	TextDrawBackgroundColour(Rodape[5], 150);
-	TextDrawFont(Rodape[5], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[5], true);
+    Rodape[5] = TextDrawCreate(624.000, 435.000, "PARTICLE:lamp_shad_64");
+    TextDrawTextSize(Rodape[5], 44.000, 19.000);
+    TextDrawAlignment(Rodape[5], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[5], -601937665);
+    TextDrawSetShadow(Rodape[5], 0);
+    TextDrawSetOutline(Rodape[5], 0);
+    TextDrawBackgroundColour(Rodape[5], 255);
+    TextDrawFont(Rodape[5], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[5], true);
 
-	Rodape[6] = TextDrawCreate(7.000, 436.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[6], 5.000, 2.000);
-	TextDrawAlignment(Rodape[6], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[6], -12254977);
-	TextDrawSetShadow(Rodape[6], 0);
-	TextDrawSetOutline(Rodape[6], 0);
-	TextDrawBackgroundColour(Rodape[6], 255);
-	TextDrawFont(Rodape[6], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[6], true);
+    Rodape[6] = TextDrawCreate(-149.000, 434.000, "PARTICLE:lamp_shad_64");
+    TextDrawTextSize(Rodape[6], 859.000, 19.000);
+    TextDrawAlignment(Rodape[6], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[6], -1523963390);
+    TextDrawSetShadow(Rodape[6], 0);
+    TextDrawSetOutline(Rodape[6], 0);
+    TextDrawBackgroundColour(Rodape[6], 255);
+    TextDrawFont(Rodape[6], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[6], true);
 
-	Rodape[7] = TextDrawCreate(8.000, 438.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[7], 5.000, 3.000);
-	TextDrawAlignment(Rodape[7], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[7], -12254977);
-	TextDrawSetShadow(Rodape[7], 0);
-	TextDrawSetOutline(Rodape[7], 0);
-	TextDrawBackgroundColour(Rodape[7], 255);
-	TextDrawFont(Rodape[7], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[7], true);
+    Rodape[7] = TextDrawCreate(52.000, 438.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[7], 33.000, 8.000);
+    TextDrawAlignment(Rodape[7], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[7], -231067649);
+    TextDrawSetShadow(Rodape[7], 0);
+    TextDrawSetOutline(Rodape[7], 0);
+    TextDrawBackgroundColour(Rodape[7], 255);
+    TextDrawFont(Rodape[7], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[7], true);
 
-	Rodape[8] = TextDrawCreate(13.000, 436.000, "L");
-	TextDrawLetterSize(Rodape[8], 0.189, 0.898);
-	TextDrawAlignment(Rodape[8], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[8], -1);
-	TextDrawSetShadow(Rodape[8], 0);
-	TextDrawSetOutline(Rodape[8], 0);
-	TextDrawBackgroundColour(Rodape[8], 150);
-	TextDrawFont(Rodape[8], TEXT_DRAW_FONT:2);
-	TextDrawSetProportional(Rodape[8], true);
+    Rodape[8] = TextDrawCreate(54.000, 438.000, "MICHIGAN");
+    TextDrawLetterSize(Rodape[8], 0.150, 0.598);
+    TextDrawAlignment(Rodape[8], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[8], -1);
+    TextDrawSetShadow(Rodape[8], 0);
+    TextDrawSetOutline(Rodape[8], 0);
+    TextDrawBackgroundColour(Rodape[8], 150);
+    TextDrawFont(Rodape[8], TEXT_DRAW_FONT:2);
+    TextDrawSetProportional(Rodape[8], true);
 
-	Rodape[9] = TextDrawCreate(141.000, 436.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[9], 50.000, 10.000);
-	TextDrawAlignment(Rodape[9], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[9], -12254977);
-	TextDrawSetShadow(Rodape[9], 0);
-	TextDrawSetOutline(Rodape[9], 0);
-	TextDrawBackgroundColour(Rodape[9], 255);
-	TextDrawFont(Rodape[9], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[9], true);
+    Rodape[9] = TextDrawCreate(44.000, 437.000, "PARTICLE:lamp_shad_64");
+    TextDrawTextSize(Rodape[9], 44.000, 19.000);
+    TextDrawAlignment(Rodape[9], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[9], -601937665);
+    TextDrawSetShadow(Rodape[9], 0);
+    TextDrawSetOutline(Rodape[9], 0);
+    TextDrawBackgroundColour(Rodape[9], 255);
+    TextDrawFont(Rodape[9], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[9], true);
 
-	Rodape[10] = TextDrawCreate(138.000, 434.000, "\\");
-	TextDrawLetterSize(Rodape[10], 0.319, 1.199);
-	TextDrawTextSize(Rodape[10], 3.000, -4.000);
-	TextDrawAlignment(Rodape[10], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[10], -12254977);
-	TextDrawSetShadow(Rodape[10], 0);
-	TextDrawSetOutline(Rodape[10], 0);
-	TextDrawBackgroundColour(Rodape[10], 150);
-	TextDrawFont(Rodape[10], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[10], true);
+    Rodape[10] = TextDrawCreate(115.000, 436.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[10], 114.000, 13.000);
+    TextDrawAlignment(Rodape[10], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[10], 252645375);
+    TextDrawSetShadow(Rodape[10], 0);
+    TextDrawSetOutline(Rodape[10], 0);
+    TextDrawBackgroundColour(Rodape[10], 255);
+    TextDrawFont(Rodape[10], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[10], true);
 
-	Rodape[11] = TextDrawCreate(140.000, 438.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[11], 4.000, 4.000);
-	TextDrawAlignment(Rodape[11], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[11], -12254977);
-	TextDrawSetShadow(Rodape[11], 0);
-	TextDrawSetOutline(Rodape[11], 0);
-	TextDrawBackgroundColour(Rodape[11], 255);
-	TextDrawFont(Rodape[11], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[11], true);
+    Rodape[11] = TextDrawCreate(115.000, 436.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[11], 101.000, 13.000);
+    TextDrawAlignment(Rodape[11], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[11], 252645375);
+    TextDrawSetShadow(Rodape[11], 0);
+    TextDrawSetOutline(Rodape[11], 0);
+    TextDrawBackgroundColour(Rodape[11], 255);
+    TextDrawFont(Rodape[11], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[11], true);
 
-	Rodape[12] = TextDrawCreate(139.000, 436.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[12], 2.000, 3.000);
-	TextDrawAlignment(Rodape[12], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[12], -12254977);
-	TextDrawSetShadow(Rodape[12], 0);
-	TextDrawSetOutline(Rodape[12], 0);
-	TextDrawBackgroundColour(Rodape[12], 255);
-	TextDrawFont(Rodape[12], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[12], true);
+    Rodape[12] = TextDrawCreate(107.000, 433.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[12], 14.000, 18.000);
+    TextDrawAlignment(Rodape[12], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[12], 252645375);
+    TextDrawSetShadow(Rodape[12], 0);
+    TextDrawSetOutline(Rodape[12], 0);
+    TextDrawBackgroundColour(Rodape[12], 255);
+    TextDrawFont(Rodape[12], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[12], true);
 
-	Rodape[13] = TextDrawCreate(190.000, 434.000, "\\");
-	TextDrawLetterSize(Rodape[13], 0.280, 1.199);
-	TextDrawTextSize(Rodape[13], 3.000, -4.000);
-	TextDrawAlignment(Rodape[13], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[13], -12254977);
-	TextDrawSetShadow(Rodape[13], 0);
-	TextDrawSetOutline(Rodape[13], 0);
-	TextDrawBackgroundColour(Rodape[13], 150);
-	TextDrawFont(Rodape[13], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[13], true);
+    Rodape[13] = TextDrawCreate(119.000, 439.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[13], 7.000, 7.000);
+    TextDrawAlignment(Rodape[13], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[13], -231067649);
+    TextDrawSetShadow(Rodape[13], 0);
+    TextDrawSetOutline(Rodape[13], 0);
+    TextDrawBackgroundColour(Rodape[13], 255);
+    TextDrawFont(Rodape[13], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[13], true);
 
-	Rodape[14] = TextDrawCreate(189.000, 440.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[14], 3.000, 5.000);
-	TextDrawAlignment(Rodape[14], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[14], -12254977);
-	TextDrawSetShadow(Rodape[14], 0);
-	TextDrawSetOutline(Rodape[14], 0);
-	TextDrawBackgroundColour(Rodape[14], 255);
-	TextDrawFont(Rodape[14], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[14], true);
+    Rodape[14] = TextDrawCreate(120.000, 438.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[14], 4.000, 2.000);
+    TextDrawAlignment(Rodape[14], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[14], -231067649);
+    TextDrawSetShadow(Rodape[14], 0);
+    TextDrawSetOutline(Rodape[14], 0);
+    TextDrawBackgroundColour(Rodape[14], 255);
+    TextDrawFont(Rodape[14], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[14], true);
 
-	Rodape[15] = TextDrawCreate(190.000, 444.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[15], 3.000, 2.000);
-	TextDrawAlignment(Rodape[15], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[15], -12254977);
-	TextDrawSetShadow(Rodape[15], 0);
-	TextDrawSetOutline(Rodape[15], 0);
-	TextDrawBackgroundColour(Rodape[15], 255);
-	TextDrawFont(Rodape[15], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[15], true);
+    Rodape[15] = TextDrawCreate(120.000, 446.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[15], 4.000, 1.000);
+    TextDrawAlignment(Rodape[15], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[15], -231067649);
+    TextDrawSetShadow(Rodape[15], 0);
+    TextDrawSetOutline(Rodape[15], 0);
+    TextDrawBackgroundColour(Rodape[15], 255);
+    TextDrawFont(Rodape[15], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[15], true);
 
-	Rodape[16] = TextDrawCreate(150.000, 437.000, "MICHIGAN");
-	TextDrawLetterSize(Rodape[16], 0.159, 0.699);
-	TextDrawTextSize(Rodape[16], -42.000, 66.000);
-	TextDrawAlignment(Rodape[16], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[16], -1);
-	TextDrawSetShadow(Rodape[16], 0);
-	TextDrawSetOutline(Rodape[16], 0);
-	TextDrawBackgroundColour(Rodape[16], 150);
-	TextDrawFont(Rodape[16], TEXT_DRAW_FONT:2);
-	TextDrawSetProportional(Rodape[16], true);
+    Rodape[16] = TextDrawCreate(119.000, 437.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[16], 1.000, 4.000);
+    TextDrawAlignment(Rodape[16], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[16], -231067649);
+    TextDrawSetShadow(Rodape[16], 0);
+    TextDrawSetOutline(Rodape[16], 0);
+    TextDrawBackgroundColour(Rodape[16], 255);
+    TextDrawFont(Rodape[16], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[16], true);
 
-	Rodape[17] = TextDrawCreate(505.000, 446.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[17], 10.000, -11.000);
-	TextDrawAlignment(Rodape[17], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[17], -12254977);
-	TextDrawSetShadow(Rodape[17], 0);
-	TextDrawSetOutline(Rodape[17], 0);
-	TextDrawBackgroundColour(Rodape[17], 255);
-	TextDrawFont(Rodape[17], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[17], true);
+    Rodape[17] = TextDrawCreate(196.000, 439.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[17], 7.000, 7.000);
+    TextDrawAlignment(Rodape[17], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[17], -231067649);
+    TextDrawSetShadow(Rodape[17], 0);
+    TextDrawSetOutline(Rodape[17], 0);
+    TextDrawBackgroundColour(Rodape[17], 255);
+    TextDrawFont(Rodape[17], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[17], true);
 
-	Rodape[18] = TextDrawCreate(513.000, 433.000, "\\");
-	TextDrawLetterSize(Rodape[18], 0.409, 1.299);
-	TextDrawTextSize(Rodape[18], 3.000, -4.000);
-	TextDrawAlignment(Rodape[18], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[18], -12254977);
-	TextDrawSetShadow(Rodape[18], 0);
-	TextDrawSetOutline(Rodape[18], 0);
-	TextDrawBackgroundColour(Rodape[18], 150);
-	TextDrawFont(Rodape[18], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[18], true);
+    Rodape[18] = TextDrawCreate(122.000, 437.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[18], 4.000, 4.000);
+    TextDrawAlignment(Rodape[18], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[18], -231067649);
+    TextDrawSetShadow(Rodape[18], 0);
+    TextDrawSetOutline(Rodape[18], 0);
+    TextDrawBackgroundColour(Rodape[18], 255);
+    TextDrawFont(Rodape[18], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[18], true);
 
-	Rodape[19] = TextDrawCreate(515.000, 441.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[19], 2.000, 5.000);
-	TextDrawAlignment(Rodape[19], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[19], -12254977);
-	TextDrawSetShadow(Rodape[19], 0);
-	TextDrawSetOutline(Rodape[19], 0);
-	TextDrawBackgroundColour(Rodape[19], 255);
-	TextDrawFont(Rodape[19], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[19], true);
+    Rodape[19] = TextDrawCreate(119.000, 444.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[19], 1.000, 3.000);
+    TextDrawAlignment(Rodape[19], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[19], -231067649);
+    TextDrawSetShadow(Rodape[19], 0);
+    TextDrawSetOutline(Rodape[19], 0);
+    TextDrawBackgroundColour(Rodape[19], 255);
+    TextDrawFont(Rodape[19], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[19], true);
 
-	Rodape[20] = TextDrawCreate(516.000, 444.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[20], 2.000, 2.000);
-	TextDrawAlignment(Rodape[20], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[20], -12254977);
-	TextDrawSetShadow(Rodape[20], 0);
-	TextDrawSetOutline(Rodape[20], 0);
-	TextDrawBackgroundColour(Rodape[20], 255);
-	TextDrawFont(Rodape[20], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[20], true);
+    Rodape[20] = TextDrawCreate(46.000, 436.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[20], 11.000, 12.000);
+    TextDrawAlignment(Rodape[20], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[20], -231067649);
+    TextDrawSetShadow(Rodape[20], 0);
+    TextDrawSetOutline(Rodape[20], 0);
+    TextDrawBackgroundColour(Rodape[20], 255);
+    TextDrawFont(Rodape[20], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[20], true);
 
-	Rodape[21] = TextDrawCreate(500.000, 433.000, "\\");
-	TextDrawLetterSize(Rodape[21], 0.378, 1.299);
-	TextDrawTextSize(Rodape[21], 3.000, -11.000);
-	TextDrawAlignment(Rodape[21], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[21], -12254977);
-	TextDrawSetShadow(Rodape[21], 0);
-	TextDrawSetOutline(Rodape[21], 0);
-	TextDrawBackgroundColour(Rodape[21], 150);
-	TextDrawFont(Rodape[21], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[21], true);
+    Rodape[21] = TextDrawCreate(123.000, 445.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[21], 3.000, 2.000);
+    TextDrawAlignment(Rodape[21], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[21], -231067649);
+    TextDrawSetShadow(Rodape[21], 0);
+    TextDrawSetOutline(Rodape[21], 0);
+    TextDrawBackgroundColour(Rodape[21], 255);
+    TextDrawFont(Rodape[21], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[21], true);
 
-	Rodape[22] = TextDrawCreate(504.000, 435.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[22], 4.000, 9.000);
-	TextDrawAlignment(Rodape[22], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[22], -12254977);
-	TextDrawSetShadow(Rodape[22], 0);
-	TextDrawSetOutline(Rodape[22], 0);
-	TextDrawBackgroundColour(Rodape[22], 255);
-	TextDrawFont(Rodape[22], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[22], true);
+    Rodape[22] = TextDrawCreate(121.000, 446.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[22], 4.000, 1.000);
+    TextDrawAlignment(Rodape[22], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[22], -231067649);
+    TextDrawSetShadow(Rodape[22], 0);
+    TextDrawSetOutline(Rodape[22], 0);
+    TextDrawBackgroundColour(Rodape[22], 255);
+    TextDrawFont(Rodape[22], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[22], true);
 
-	Rodape[23] = TextDrawCreate(501.000, 435.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[23], 6.000, 3.000);
-	TextDrawAlignment(Rodape[23], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[23], -12254977);
-	TextDrawSetShadow(Rodape[23], 0);
-	TextDrawSetOutline(Rodape[23], 0);
-	TextDrawBackgroundColour(Rodape[23], 255);
-	TextDrawFont(Rodape[23], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[23], true);
+    Rodape[23] = TextDrawCreate(121.000, 439.000, "$");
+    TextDrawLetterSize(Rodape[23], 0.128, 0.598);
+    TextDrawTextSize(Rodape[23], -19.000, -7.000);
+    TextDrawAlignment(Rodape[23], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[23], -1);
+    TextDrawSetShadow(Rodape[23], 0);
+    TextDrawSetOutline(Rodape[23], 0);
+    TextDrawBackgroundColour(Rodape[23], 150);
+    TextDrawFont(Rodape[23], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(Rodape[23], true);
 
-	Rodape[24] = TextDrawCreate(502.000, 435.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[24], 12.000, 6.000);
-	TextDrawAlignment(Rodape[24], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[24], -12254977);
-	TextDrawSetShadow(Rodape[24], 0);
-	TextDrawSetOutline(Rodape[24], 0);
-	TextDrawBackgroundColour(Rodape[24], 255);
-	TextDrawFont(Rodape[24], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[24], true);
+    Rodape[24] = TextDrawCreate(129.000, 440.000, "");
+    TextDrawLetterSize(Rodape[24], 0.128, 0.598);
+    TextDrawTextSize(Rodape[24], -19.000, -7.000);
+    TextDrawAlignment(Rodape[24], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[24], -1);
+    TextDrawSetShadow(Rodape[24], 0);
+    TextDrawSetOutline(Rodape[24], 0);
+    TextDrawBackgroundColour(Rodape[24], 150);
+    TextDrawFont(Rodape[24], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(Rodape[24], true);
 
-	Rodape[25] = TextDrawCreate(504.000, 441.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[25], 3.000, 5.000);
-	TextDrawAlignment(Rodape[25], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[25], -12254977);
-	TextDrawSetShadow(Rodape[25], 0);
-	TextDrawSetOutline(Rodape[25], 0);
-	TextDrawBackgroundColour(Rodape[25], 255);
-	TextDrawFont(Rodape[25], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[25], true);
+    Rodape[25] = TextDrawCreate(161.000, 438.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[25], 4.000, 2.000);
+    TextDrawAlignment(Rodape[25], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[25], -231067649);
+    TextDrawSetShadow(Rodape[25], 0);
+    TextDrawSetOutline(Rodape[25], 0);
+    TextDrawBackgroundColour(Rodape[25], 255);
+    TextDrawFont(Rodape[25], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[25], true);
 
-	Rodape[26] = TextDrawCreate(503.000, 439.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[26], 3.000, 5.000);
-	TextDrawAlignment(Rodape[26], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[26], -12254977);
-	TextDrawSetShadow(Rodape[26], 0);
-	TextDrawSetOutline(Rodape[26], 0);
-	TextDrawBackgroundColour(Rodape[26], 255);
-	TextDrawFont(Rodape[26], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[26], true);
+    Rodape[26] = TextDrawCreate(160.000, 439.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[26], 7.000, 7.000);
+    TextDrawAlignment(Rodape[26], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[26], -231067649);
+    TextDrawSetShadow(Rodape[26], 0);
+    TextDrawSetOutline(Rodape[26], 0);
+    TextDrawBackgroundColour(Rodape[26], 255);
+    TextDrawFont(Rodape[26], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[26], true);
 
-	Rodape[27] = TextDrawCreate(508.000, 436.000, "$");
-	TextDrawLetterSize(Rodape[27], 0.159, 0.799);
-	TextDrawAlignment(Rodape[27], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[27], -1);
-	TextDrawSetShadow(Rodape[27], 0);
-	TextDrawSetOutline(Rodape[27], 0);
-	TextDrawBackgroundColour(Rodape[27], 150);
-	TextDrawFont(Rodape[27], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[27], true);
+    Rodape[27] = TextDrawCreate(161.000, 446.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[27], 4.000, 1.000);
+    TextDrawAlignment(Rodape[27], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[27], -231067649);
+    TextDrawSetShadow(Rodape[27], 0);
+    TextDrawSetOutline(Rodape[27], 0);
+    TextDrawBackgroundColour(Rodape[27], 255);
+    TextDrawFont(Rodape[27], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[27], true);
 
-	Rodape[28] = TextDrawCreate(521.000, 437.000, "0");
-	TextDrawLetterSize(Rodape[28], 0.108, 0.799);
-	TextDrawAlignment(Rodape[28], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[28], -1);
-	TextDrawSetShadow(Rodape[28], 0);
-	TextDrawSetOutline(Rodape[28], 0);
-	TextDrawBackgroundColour(Rodape[28], 150);
-	TextDrawFont(Rodape[28], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[28], true);
+    Rodape[28] = TextDrawCreate(160.000, 437.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[28], 1.000, 4.000);
+    TextDrawAlignment(Rodape[28], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[28], -231067649);
+    TextDrawSetShadow(Rodape[28], 0);
+    TextDrawSetOutline(Rodape[28], 0);
+    TextDrawBackgroundColour(Rodape[28], 255);
+    TextDrawFont(Rodape[28], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[28], true);
 
-	Rodape[29] = TextDrawCreate(546.000, 446.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[29], 10.000, -11.000);
-	TextDrawAlignment(Rodape[29], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[29], -12254977);
-	TextDrawSetShadow(Rodape[29], 0);
-	TextDrawSetOutline(Rodape[29], 0);
-	TextDrawBackgroundColour(Rodape[29], 255);
-	TextDrawFont(Rodape[29], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[29], true);
+    Rodape[29] = TextDrawCreate(164.000, 437.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[29], 3.000, 4.000);
+    TextDrawAlignment(Rodape[29], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[29], -231067649);
+    TextDrawSetShadow(Rodape[29], 0);
+    TextDrawSetOutline(Rodape[29], 0);
+    TextDrawBackgroundColour(Rodape[29], 255);
+    TextDrawFont(Rodape[29], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[29], true);
 
-	Rodape[30] = TextDrawCreate(555.000, 431.000, "\\");
-	TextDrawLetterSize(Rodape[30], 0.458, 1.799);
-	TextDrawTextSize(Rodape[30], 26.000, -7.000);
-	TextDrawAlignment(Rodape[30], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[30], -12254977);
-	TextDrawSetShadow(Rodape[30], 0);
-	TextDrawSetOutline(Rodape[30], 0);
-	TextDrawBackgroundColour(Rodape[30], 150);
-	TextDrawFont(Rodape[30], TEXT_DRAW_FONT:2);
-	TextDrawSetProportional(Rodape[30], true);
+    Rodape[30] = TextDrawCreate(160.000, 444.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[30], 1.000, 3.000);
+    TextDrawAlignment(Rodape[30], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[30], -231067649);
+    TextDrawSetShadow(Rodape[30], 0);
+    TextDrawSetOutline(Rodape[30], 0);
+    TextDrawBackgroundColour(Rodape[30], 255);
+    TextDrawFont(Rodape[30], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[30], true);
 
-	Rodape[31] = TextDrawCreate(555.000, 446.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[31], 2.000, -11.000);
-	TextDrawAlignment(Rodape[31], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[31], -12254977);
-	TextDrawSetShadow(Rodape[31], 0);
-	TextDrawSetOutline(Rodape[31], 0);
-	TextDrawBackgroundColour(Rodape[31], 255);
-	TextDrawFont(Rodape[31], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[31], true);
+    Rodape[31] = TextDrawCreate(164.000, 445.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[31], 3.000, 2.000);
+    TextDrawAlignment(Rodape[31], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[31], -231067649);
+    TextDrawSetShadow(Rodape[31], 0);
+    TextDrawSetOutline(Rodape[31], 0);
+    TextDrawBackgroundColour(Rodape[31], 255);
+    TextDrawFont(Rodape[31], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[31], true);
 
-	Rodape[32] = TextDrawCreate(558.000, 446.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[32], -1.000, -8.000);
-	TextDrawAlignment(Rodape[32], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[32], -12254977);
-	TextDrawSetShadow(Rodape[32], 0);
-	TextDrawSetOutline(Rodape[32], 0);
-	TextDrawBackgroundColour(Rodape[32], 255);
-	TextDrawFont(Rodape[32], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[32], true);
+    Rodape[32] = TextDrawCreate(159.000, 445.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[32], 5.000, 2.000);
+    TextDrawAlignment(Rodape[32], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[32], -231067649);
+    TextDrawSetShadow(Rodape[32], 0);
+    TextDrawSetOutline(Rodape[32], 0);
+    TextDrawBackgroundColour(Rodape[32], 255);
+    TextDrawFont(Rodape[32], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[32], true);
 
-	Rodape[33] = TextDrawCreate(558.000, 439.000, "LD_BEAT:chit");
-	TextDrawTextSize(Rodape[33], -4.000, -5.000);
-	TextDrawAlignment(Rodape[33], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[33], -12254977);
-	TextDrawSetShadow(Rodape[33], 0);
-	TextDrawSetOutline(Rodape[33], 0);
-	TextDrawBackgroundColour(Rodape[33], 255);
-	TextDrawFont(Rodape[33], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[33], true);
+    Rodape[33] = TextDrawCreate(159.000, 439.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[33], 5.000, 2.000);
+    TextDrawAlignment(Rodape[33], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[33], -231067649);
+    TextDrawSetShadow(Rodape[33], 0);
+    TextDrawSetOutline(Rodape[33], 0);
+    TextDrawBackgroundColour(Rodape[33], 255);
+    TextDrawFont(Rodape[33], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[33], true);
 
-	Rodape[34] = TextDrawCreate(543.000, 433.000, "\\");
-	TextDrawLetterSize(Rodape[34], 0.299, 1.299);
-	TextDrawTextSize(Rodape[34], 26.000, -7.000);
-	TextDrawAlignment(Rodape[34], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[34], -12254977);
-	TextDrawSetShadow(Rodape[34], 0);
-	TextDrawSetOutline(Rodape[34], 0);
-	TextDrawBackgroundColour(Rodape[34], 150);
-	TextDrawFont(Rodape[34], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[34], true);
+    Rodape[34] = TextDrawCreate(160.000, 439.000, "MV");
+    TextDrawLetterSize(Rodape[34], 0.119, 0.598);
+    TextDrawTextSize(Rodape[34], -19.000, -7.000);
+    TextDrawAlignment(Rodape[34], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[34], -1);
+    TextDrawSetShadow(Rodape[34], 0);
+    TextDrawSetOutline(Rodape[34], 0);
+    TextDrawBackgroundColour(Rodape[34], 150);
+    TextDrawFont(Rodape[34], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(Rodape[34], true);
 
-	Rodape[35] = TextDrawCreate(546.000, 439.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[35], -2.000, -4.000);
-	TextDrawAlignment(Rodape[35], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[35], -12254977);
-	TextDrawSetShadow(Rodape[35], 0);
-	TextDrawSetOutline(Rodape[35], 0);
-	TextDrawBackgroundColour(Rodape[35], 255);
-	TextDrawFont(Rodape[35], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[35], true);
+    Rodape[35] = TextDrawCreate(170.000, 440.000, "");
+    TextDrawLetterSize(Rodape[35], 0.119, 0.598);
+    TextDrawTextSize(Rodape[35], -19.000, -7.000);
+    TextDrawAlignment(Rodape[35], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[35], -1);
+    TextDrawSetShadow(Rodape[35], 0);
+    TextDrawSetOutline(Rodape[35], 0);
+    TextDrawBackgroundColour(Rodape[35], 150);
+    TextDrawFont(Rodape[35], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(Rodape[35], true);
 
-	Rodape[36] = TextDrawCreate(556.000, 443.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[36], 3.000, -4.000);
-	TextDrawAlignment(Rodape[36], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[36], -12254977);
-	TextDrawSetShadow(Rodape[36], 0);
-	TextDrawSetOutline(Rodape[36], 0);
-	TextDrawBackgroundColour(Rodape[36], 255);
-	TextDrawFont(Rodape[36], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[36], true);
+    Rodape[36] = TextDrawCreate(197.000, 438.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[36], 4.000, 2.000);
+    TextDrawAlignment(Rodape[36], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[36], -231067649);
+    TextDrawSetShadow(Rodape[36], 0);
+    TextDrawSetOutline(Rodape[36], 0);
+    TextDrawBackgroundColour(Rodape[36], 255);
+    TextDrawFont(Rodape[36], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[36], true);
 
-	Rodape[37] = TextDrawCreate(556.000, 442.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[37], 4.000, 4.000);
-	TextDrawAlignment(Rodape[37], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[37], -12254977);
-	TextDrawSetShadow(Rodape[37], 0);
-	TextDrawSetOutline(Rodape[37], 0);
-	TextDrawBackgroundColour(Rodape[37], 255);
-	TextDrawFont(Rodape[37], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[37], true);
+    Rodape[37] = TextDrawCreate(197.000, 446.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[37], 4.000, 1.000);
+    TextDrawAlignment(Rodape[37], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[37], -231067649);
+    TextDrawSetShadow(Rodape[37], 0);
+    TextDrawSetOutline(Rodape[37], 0);
+    TextDrawBackgroundColour(Rodape[37], 255);
+    TextDrawFont(Rodape[37], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[37], true);
 
-	Rodape[38] = TextDrawCreate(564.000, 437.000, "0");
-	TextDrawLetterSize(Rodape[38], 0.108, 0.799);
-	TextDrawAlignment(Rodape[38], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[38], -1);
-	TextDrawSetShadow(Rodape[38], 0);
-	TextDrawSetOutline(Rodape[38], 0);
-	TextDrawBackgroundColour(Rodape[38], 150);
-	TextDrawFont(Rodape[38], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[38], true);
+    Rodape[38] = TextDrawCreate(196.000, 437.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[38], 1.000, 4.000);
+    TextDrawAlignment(Rodape[38], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[38], -231067649);
+    TextDrawSetShadow(Rodape[38], 0);
+    TextDrawSetOutline(Rodape[38], 0);
+    TextDrawBackgroundColour(Rodape[38], 255);
+    TextDrawFont(Rodape[38], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[38], true);
 
-	Rodape[39] = TextDrawCreate(548.000, 437.000, "MV");
-	TextDrawLetterSize(Rodape[39], 0.140, 0.699);
-	TextDrawAlignment(Rodape[39], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[39], -1);
-	TextDrawSetShadow(Rodape[39], 0);
-	TextDrawSetOutline(Rodape[39], 0);
-	TextDrawBackgroundColour(Rodape[39], 150);
-	TextDrawFont(Rodape[39], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[39], true);
+    Rodape[39] = TextDrawCreate(200.000, 437.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[39], 3.000, 4.000);
+    TextDrawAlignment(Rodape[39], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[39], -231067649);
+    TextDrawSetShadow(Rodape[39], 0);
+    TextDrawSetOutline(Rodape[39], 0);
+    TextDrawBackgroundColour(Rodape[39], 255);
+    TextDrawFont(Rodape[39], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[39], true);
 
-	Rodape[40] = TextDrawCreate(24.000, 437.000, "05/08/2025");
-	TextDrawLetterSize(Rodape[40], 0.128, 0.699);
-	TextDrawAlignment(Rodape[40], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[40], -1);
-	TextDrawSetShadow(Rodape[40], 0);
-	TextDrawSetOutline(Rodape[40], 0);
-	TextDrawBackgroundColour(Rodape[40], 150);
-	TextDrawFont(Rodape[40], TEXT_DRAW_FONT:1);
-	TextDrawSetProportional(Rodape[40], true);
+    Rodape[40] = TextDrawCreate(195.000, 445.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[40], 5.000, 2.000);
+    TextDrawAlignment(Rodape[40], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[40], -231067649);
+    TextDrawSetShadow(Rodape[40], 0);
+    TextDrawSetOutline(Rodape[40], 0);
+    TextDrawBackgroundColour(Rodape[40], 255);
+    TextDrawFont(Rodape[40], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[40], true);
 
-	Rodape[41] = TextDrawCreate(-30.000, 431.000, "PARTICLE:lamp_shad_64");
-	TextDrawTextSize(Rodape[41], 742.000, 40.000);
-	TextDrawAlignment(Rodape[41], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[41], -1306385913);
-	TextDrawSetShadow(Rodape[41], 0);
-	TextDrawSetOutline(Rodape[41], 0);
-	TextDrawBackgroundColour(Rodape[41], 255);
-	TextDrawFont(Rodape[41], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[41], true);
+    Rodape[41] = TextDrawCreate(200.000, 445.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[41], 3.000, 2.000);
+    TextDrawAlignment(Rodape[41], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[41], -231067649);
+    TextDrawSetShadow(Rodape[41], 0);
+    TextDrawSetOutline(Rodape[41], 0);
+    TextDrawBackgroundColour(Rodape[41], 255);
+    TextDrawFont(Rodape[41], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[41], true);
 
-	Rodape[42] = TextDrawCreate(16.000, 437.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[42], 4.000, 4.000);
-	TextDrawAlignment(Rodape[42], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[42], -12254977);
-	TextDrawSetShadow(Rodape[42], 0);
-	TextDrawSetOutline(Rodape[42], 0);
-	TextDrawBackgroundColour(Rodape[42], 255);
-	TextDrawFont(Rodape[42], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[42], true);
+    Rodape[42] = TextDrawCreate(197.000, 439.000, "G");
+    TextDrawLetterSize(Rodape[42], 0.128, 0.699);
+    TextDrawTextSize(Rodape[42], -19.000, -7.000);
+    TextDrawAlignment(Rodape[42], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[42], -1);
+    TextDrawSetShadow(Rodape[42], 0);
+    TextDrawSetOutline(Rodape[42], 0);
+    TextDrawBackgroundColour(Rodape[42], 150);
+    TextDrawFont(Rodape[42], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(Rodape[42], true);
 
-	Rodape[43] = TextDrawCreate(17.000, 440.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[43], 4.000, 4.000);
-	TextDrawAlignment(Rodape[43], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[43], -12254977);
-	TextDrawSetShadow(Rodape[43], 0);
-	TextDrawSetOutline(Rodape[43], 0);
-	TextDrawBackgroundColour(Rodape[43], 255);
-	TextDrawFont(Rodape[43], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[43], true);
+    Rodape[43] = TextDrawCreate(197.000, 439.000, "G");
+    TextDrawLetterSize(Rodape[43], 0.128, 0.699);
+    TextDrawTextSize(Rodape[43], -19.000, -7.000);
+    TextDrawAlignment(Rodape[43], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[43], -1);
+    TextDrawSetShadow(Rodape[43], 0);
+    TextDrawSetOutline(Rodape[43], 0);
+    TextDrawBackgroundColour(Rodape[43], 150);
+    TextDrawFont(Rodape[43], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(Rodape[43], true);
 
-	Rodape[44] = TextDrawCreate(21.000, 443.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[44], 1.000, 3.000);
-	TextDrawAlignment(Rodape[44], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[44], -12254977);
-	TextDrawSetShadow(Rodape[44], 0);
-	TextDrawSetOutline(Rodape[44], 0);
-	TextDrawBackgroundColour(Rodape[44], 255);
-	TextDrawFont(Rodape[44], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[44], true);
+    Rodape[44] = TextDrawCreate(426.000, 436.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[44], 88.000, 13.000);
+    TextDrawAlignment(Rodape[44], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[44], 252645375);
+    TextDrawSetShadow(Rodape[44], 0);
+    TextDrawSetOutline(Rodape[44], 0);
+    TextDrawBackgroundColour(Rodape[44], 255);
+    TextDrawFont(Rodape[44], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[44], true);
 
-	Rodape[45] = TextDrawCreate(561.000, 446.000, "LD_SPAC:white");
-	TextDrawTextSize(Rodape[45], -1.000, -2.000);
-	TextDrawAlignment(Rodape[45], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[45], -12254977);
-	TextDrawSetShadow(Rodape[45], 0);
-	TextDrawSetOutline(Rodape[45], 0);
-	TextDrawBackgroundColour(Rodape[45], 255);
-	TextDrawFont(Rodape[45], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[45], true);
+    Rodape[45] = TextDrawCreate(418.000, 433.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[45], 14.000, 18.000);
+    TextDrawAlignment(Rodape[45], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[45], 252645375);
+    TextDrawSetShadow(Rodape[45], 0);
+    TextDrawSetOutline(Rodape[45], 0);
+    TextDrawBackgroundColour(Rodape[45], 255);
+    TextDrawFont(Rodape[45], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[45], true);
 
-	Rodape[46] = TextDrawCreate(562.000, 446.000, "LD_BEAT:chit");
-	TextDrawTextSize(Rodape[46], -2.000, -2.000);
-	TextDrawAlignment(Rodape[46], TEXT_DRAW_ALIGN:1);
-	TextDrawColour(Rodape[46], -12254977);
-	TextDrawSetShadow(Rodape[46], 0);
-	TextDrawSetOutline(Rodape[46], 0);
-	TextDrawBackgroundColour(Rodape[46], 255);
-	TextDrawFont(Rodape[46], TEXT_DRAW_FONT:4);
-	TextDrawSetProportional(Rodape[46], true);
+    Rodape[46] = TextDrawCreate(506.000, 433.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[46], 14.000, 18.000);
+    TextDrawAlignment(Rodape[46], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[46], 252645375);
+    TextDrawSetShadow(Rodape[46], 0);
+    TextDrawSetOutline(Rodape[46], 0);
+    TextDrawBackgroundColour(Rodape[46], 255);
+    TextDrawFont(Rodape[46], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[46], true);
+
+    Rodape[47] = TextDrawCreate(427.000, 439.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[47], 6.000, 7.000);
+    TextDrawAlignment(Rodape[47], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[47], 1768516095);
+    TextDrawSetShadow(Rodape[47], 0);
+    TextDrawSetOutline(Rodape[47], 0);
+    TextDrawBackgroundColour(Rodape[47], 255);
+    TextDrawFont(Rodape[47], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[47], true);
+
+    Rodape[48] = TextDrawCreate(428.000, 439.000, "ID");
+    TextDrawLetterSize(Rodape[48], 0.119, 0.699);
+    TextDrawTextSize(Rodape[48], -18.000, -7.000);
+    TextDrawAlignment(Rodape[48], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[48], -1);
+    TextDrawSetShadow(Rodape[48], 0);
+    TextDrawSetOutline(Rodape[48], 0);
+    TextDrawBackgroundColour(Rodape[48], 150);
+    TextDrawFont(Rodape[48], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(Rodape[48], true);
+
+    Rodape[49] = TextDrawCreate(450.000, 439.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[49], 6.000, 7.000);
+    TextDrawAlignment(Rodape[49], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[49], 1768516095);
+    TextDrawSetShadow(Rodape[49], 0);
+    TextDrawSetOutline(Rodape[49], 0);
+    TextDrawBackgroundColour(Rodape[49], 255);
+    TextDrawFont(Rodape[49], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[49], true);
+
+    Rodape[50] = TextDrawCreate(451.000, 439.000, "N");
+    TextDrawLetterSize(Rodape[50], 0.119, 0.699);
+    TextDrawTextSize(Rodape[50], -18.000, -7.000);
+    TextDrawAlignment(Rodape[50], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[50], -1);
+    TextDrawSetShadow(Rodape[50], 0);
+    TextDrawSetOutline(Rodape[50], 0);
+    TextDrawBackgroundColour(Rodape[50], 150);
+    TextDrawFont(Rodape[50], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(Rodape[50], true);
+
+    Rodape[51] = TextDrawCreate(474.000, 439.000, "LD_SPAC:white");
+    TextDrawTextSize(Rodape[51], 6.000, 7.000);
+    TextDrawAlignment(Rodape[51], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[51], 1768516095);
+    TextDrawSetShadow(Rodape[51], 0);
+    TextDrawSetOutline(Rodape[51], 0);
+    TextDrawBackgroundColour(Rodape[51], 255);
+    TextDrawFont(Rodape[51], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[51], true);
+
+    Rodape[52] = TextDrawCreate(476.000, 439.000, "L");
+    TextDrawLetterSize(Rodape[52], 0.159, 0.699);
+    TextDrawTextSize(Rodape[52], -18.000, -7.000);
+    TextDrawAlignment(Rodape[52], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[52], -1);
+    TextDrawSetShadow(Rodape[52], 0);
+    TextDrawSetOutline(Rodape[52], 0);
+    TextDrawBackgroundColour(Rodape[52], 150);
+    TextDrawFont(Rodape[52], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(Rodape[52], true);
+
+    Rodape[53] = TextDrawCreate(221.000, 433.000, "LD_BEAT:chit");
+    TextDrawTextSize(Rodape[53], 14.000, 18.000);
+    TextDrawAlignment(Rodape[53], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(Rodape[53], 252645375);
+    TextDrawSetShadow(Rodape[53], 0);
+    TextDrawSetOutline(Rodape[53], 0);
+    TextDrawBackgroundColour(Rodape[53], 255);
+    TextDrawFont(Rodape[53], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(Rodape[53], true);
 
 	// Tela de Carregamento
-	loadTela[0] = TextDrawCreate(508.000000, 34.000000, "_");
-	TextDrawFont(loadTela[0], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(loadTela[0], 0.258332, -0.250000);
-	TextDrawAlignment(loadTela[0], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[0], 0x4D4D4DFF);
-	TextDrawSetProportional(loadTela[0], true);
-	TextDrawUseBox(loadTela[0], true);
-	TextDrawBoxColour(loadTela[0], 0x53473B2A);
-	TextDrawTextSize(loadTela[0], 597.500000, 12.500000);
-	TextDrawSetShadow(loadTela[0], 0);
-	TextDrawSetOutline(loadTela[0], 1);
-	TextDrawBackgroundColour(loadTela[0], 0x000000FF);
-	TextDrawSetSelectable(loadTela[0], false);
+	loadTela[0] = TextDrawCreate(-13.000, -50.000, "LD_SPAC:white");
+    TextDrawTextSize(loadTela[0], 763.000, 763.000);
+    TextDrawAlignment(loadTela[0], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(loadTela[0], 84217855);
+    TextDrawSetShadow(loadTela[0], 0);
+    TextDrawSetOutline(loadTela[0], 0);
+    TextDrawBackgroundColour(loadTela[0], 255);
+    TextDrawFont(loadTela[0], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(loadTela[0], true);
 
-	loadTela[1] = TextDrawCreate(584.500000, 23.000000, "l_l");
-	TextDrawFont(loadTela[1], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[1], 0.120833, 0.649999);
-	TextDrawAlignment(loadTela[1], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[1], 0xFFFFFFA1);
-	TextDrawSetProportional(loadTela[1], true);
-	TextDrawTextSize(loadTela[1], 400.000000, 17.000000);
-	TextDrawSetShadow(loadTela[1], 0);
-	TextDrawSetOutline(loadTela[1], 0);
-	TextDrawBackgroundColour(loadTela[1], 0x000000FF);
-	TextDrawSetSelectable(loadTela[1], false);
+    loadTela[1] = TextDrawCreate(-119.000, -14.000, "PARTICLE:lamp_shad_64");
+    TextDrawTextSize(loadTela[1], 870.000, 500.000);
+    TextDrawAlignment(loadTela[1], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(loadTela[1], -65779);
+    TextDrawSetShadow(loadTela[1], 0);
+    TextDrawSetOutline(loadTela[1], 0);
+    TextDrawBackgroundColour(loadTela[1], 255);
+    TextDrawFont(loadTela[1], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(loadTela[1], true);
 
-	loadTela[2] = TextDrawCreate(324.000000, 215.000000, "RPG/RP");
-	TextDrawFont(loadTela[2], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[2], 0.100000, 0.649999);
-	TextDrawAlignment(loadTela[2], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[2], 0xFFFFFFFF);
-	TextDrawSetProportional(loadTela[2], true);
-	TextDrawTextSize(loadTela[2], 400.000000, 17.000000);
-	TextDrawSetShadow(loadTela[2], 0);
-	TextDrawSetOutline(loadTela[2], 4);
-	TextDrawBackgroundColour(loadTela[2], 0x00000000);
-	TextDrawSetSelectable(loadTela[2], false);
+    loadTela[2] = TextDrawCreate(287.000, 182.000, "M_I_C_H_I_G_A_N");
+    TextDrawLetterSize(loadTela[2], 0.240, 1.099);
+    TextDrawAlignment(loadTela[2], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(loadTela[2], -30);
+    TextDrawSetShadow(loadTela[2], 0);
+    TextDrawSetOutline(loadTela[2], 0);
+    TextDrawBackgroundColour(loadTela[2], 150);
+    TextDrawFont(loadTela[2], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(loadTela[2], true);
 
-	loadTela[3] = TextDrawCreate(497.500000, 28.000000, "_");
-	TextDrawFont(loadTela[3], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(loadTela[3], 0.195832, -0.249998);
-	TextDrawAlignment(loadTela[3], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[3], 0x4D4D4DFF);
-	TextDrawSetProportional(loadTela[3], true);
-	TextDrawUseBox(loadTela[3], true);
-	TextDrawBoxColour(loadTela[3], 0x000000FF);
-	TextDrawTextSize(loadTela[3], 499.500000, 12.500000);
-	TextDrawSetShadow(loadTela[3], 0);
-	TextDrawSetOutline(loadTela[3], 1);
-	TextDrawBackgroundColour(loadTela[3], 0x000000FF);
-	TextDrawSetSelectable(loadTela[3], false);
+    loadTela[3] = TextDrawCreate(278.000, 194.000, "LD_SPAC:white");
+    TextDrawTextSize(loadTela[3], 30.000, 2.000);
+    TextDrawAlignment(loadTela[3], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(loadTela[3], 1970632191);
+    TextDrawSetShadow(loadTela[3], 0);
+    TextDrawSetOutline(loadTela[3], 0);
+    TextDrawBackgroundColour(loadTela[3], 255);
+    TextDrawFont(loadTela[3], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(loadTela[3], true);
 
-	loadTela[4] = TextDrawCreate(506.500000, 22.000000, "AVENTURA_NOTURNA");
-	TextDrawFont(loadTela[4], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[4], 0.087499, 0.449999);
-	TextDrawAlignment(loadTela[4], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[4], 0xFFFFFFFF);
-	TextDrawSetProportional(loadTela[4], true);
-	TextDrawTextSize(loadTela[4], 400.000000, 17.000000);
-	TextDrawSetShadow(loadTela[4], 0);
-	TextDrawSetOutline(loadTela[4], 0);
-	TextDrawBackgroundColour(loadTela[4], 0x00000000);
-	TextDrawSetSelectable(loadTela[4], false);
+    loadTela[4] = TextDrawCreate(326.000, 194.000, "LD_SPAC:white");
+    TextDrawTextSize(loadTela[4], 33.000, 2.000);
+    TextDrawAlignment(loadTela[4], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(loadTela[4], 1970632191);
+    TextDrawSetShadow(loadTela[4], 0);
+    TextDrawSetOutline(loadTela[4], 0);
+    TextDrawBackgroundColour(loadTela[4], 255);
+    TextDrawFont(loadTela[4], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(loadTela[4], true);
 
-	loadTela[5] = TextDrawCreate(592.000000, 22.000000, "LD_SPAC:white");
-	TextDrawFont(loadTela[5], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(loadTela[5], 0.600000, 2.000000);
-	TextDrawAlignment(loadTela[5], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[5], 0xFFFFFF0D);
-	TextDrawSetProportional(loadTela[5], true);
-	TextDrawUseBox(loadTela[5], true);
-	TextDrawBoxColour(loadTela[5], 0x00000032);
-	TextDrawTextSize(loadTela[5], 7.000000, 8.000000);
-	TextDrawSetShadow(loadTela[5], 0);
-	TextDrawSetOutline(loadTela[5], 1);
-	TextDrawBackgroundColour(loadTela[5], 0x000000FF);
-	TextDrawSetSelectable(loadTela[5], true);
+    loadTela[5] = TextDrawCreate(313.000, 192.000, "RP/G");
+    TextDrawLetterSize(loadTela[5], 0.109, 0.499);
+    TextDrawAlignment(loadTela[5], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(loadTela[5], -1);
+    TextDrawSetShadow(loadTela[5], 0);
+    TextDrawSetOutline(loadTela[5], 0);
+    TextDrawBackgroundColour(loadTela[5], 150);
+    TextDrawFont(loadTela[5], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(loadTela[5], true);
 
-	loadTela[6] = TextDrawCreate(493.000000, 21.000000, "_");
-	TextDrawFont(loadTela[6], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(loadTela[6], 0.229166, 1.250000);
-	TextDrawAlignment(loadTela[6], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[6], 0x4D4D4DFF);
-	TextDrawSetProportional(loadTela[6], true);
-	TextDrawUseBox(loadTela[6], true);
-	TextDrawBoxColour(loadTela[6], 0x796D68FF);
-	TextDrawTextSize(loadTela[6], 504.000000, 12.500000);
-	TextDrawSetShadow(loadTela[6], 0);
-	TextDrawSetOutline(loadTela[6], 1);
-	TextDrawBackgroundColour(loadTela[6], 0x000000FF);
-	TextDrawSetSelectable(loadTela[6], false);
+    loadTela[6] = TextDrawCreate(294.000, 438.000, "CARREGANDO,_AGUARDE...");
+    TextDrawLetterSize(loadTela[6], 0.109, 0.499);
+    TextDrawAlignment(loadTela[6], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(loadTela[6], -2139062017);
+    TextDrawSetShadow(loadTela[6], 0);
+    TextDrawSetOutline(loadTela[6], 0);
+    TextDrawBackgroundColour(loadTela[6], 150);
+    TextDrawFont(loadTela[6], TEXT_DRAW_FONT:1);
+    TextDrawSetProportional(loadTela[6], true);
 
-	loadTela[7] = TextDrawCreate(-171.000000, -22.000000, "particle:lamp_shad_64");
-	TextDrawFont(loadTela[7], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(loadTela[7], 0.600000, 2.000000);
-	TextDrawAlignment(loadTela[7], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[7], 0xFFFFFF0F);
-	TextDrawSetProportional(loadTela[7], true);
-	TextDrawUseBox(loadTela[7], true);
-	TextDrawBoxColour(loadTela[7], 0x00000032);
-	TextDrawTextSize(loadTela[7], 996.000000, 493.500000);
-	TextDrawSetShadow(loadTela[7], 0);
-	TextDrawSetOutline(loadTela[7], 1);
-	TextDrawBackgroundColour(loadTela[7], 0x000000FF);
-	TextDrawSetSelectable(loadTela[7], false);
-
-	loadTela[8] = TextDrawCreate(506.500000, 27.000000, "PEREIRA_DJ");
-	TextDrawFont(loadTela[8], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[8], 0.095833, 0.400000);
-	TextDrawAlignment(loadTela[8], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[8], 0x4D4D4DFF);
-	TextDrawSetProportional(loadTela[8], true);
-	TextDrawTextSize(loadTela[8], 400.000000, 17.000000);
-	TextDrawSetShadow(loadTela[8], 0);
-	TextDrawSetOutline(loadTela[8], 0);
-	TextDrawBackgroundColour(loadTela[8], 0x00000000);
-	TextDrawSetSelectable(loadTela[8], false);
-
-	loadTela[9] = TextDrawCreate(491.000000, 19.000000, "_");
-	TextDrawFont(loadTela[9], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(loadTela[9], 0.533333, 1.700000);
-	TextDrawAlignment(loadTela[9], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[9], 0x4D4D4DFF);
-	TextDrawSetProportional(loadTela[9], true);
-	TextDrawUseBox(loadTela[9], true);
-	TextDrawBoxColour(loadTela[9], 0x53473B2A);
-	TextDrawTextSize(loadTela[9], 600.000000, 12.500000);
-	TextDrawSetShadow(loadTela[9], 0);
-	TextDrawSetOutline(loadTela[9], 1);
-	TextDrawBackgroundColour(loadTela[9], 0x000000FF);
-	TextDrawSetSelectable(loadTela[9], false);
-
-	loadTela[10] = TextDrawCreate(285.000000, 219.000000, "_");
-	TextDrawFont(loadTela[10], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[10], 0.258332, -0.199999);
-	TextDrawAlignment(loadTela[10], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[10], 0xFFFFFFFF);
-	TextDrawSetProportional(loadTela[10], true);
-	TextDrawUseBox(loadTela[10], true);
-	TextDrawBoxColour(loadTela[10], 0x796D68FF);
-	TextDrawTextSize(loadTela[10], 313.000000, 12.500000);
-	TextDrawSetShadow(loadTela[10], 0);
-	TextDrawSetOutline(loadTela[10], 1);
-	TextDrawBackgroundColour(loadTela[10], 0x000000FF);
-	TextDrawSetSelectable(loadTela[10], false);
-
-	loadTela[11] = TextDrawCreate(572.000000, 22.000000, "<<");
-	TextDrawFont(loadTela[11], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[11], 0.091665, 0.850000);
-	TextDrawAlignment(loadTela[11], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[11], 0xFFFFFFA1);
-	TextDrawSetProportional(loadTela[11], true);
-	TextDrawTextSize(loadTela[11], 400.000000, 17.000000);
-	TextDrawSetShadow(loadTela[11], 0);
-	TextDrawSetOutline(loadTela[11], 0);
-	TextDrawBackgroundColour(loadTela[11], 0x000000FF);
-	TextDrawSetSelectable(loadTela[11], false);
-
-	loadTela[12] = TextDrawCreate(496.500000, 25.000000, "_");
-	TextDrawFont(loadTela[12], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(loadTela[12], 0.179166, -0.199998);
-	TextDrawAlignment(loadTela[12], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[12], 0x4D4D4DFF);
-	TextDrawSetProportional(loadTela[12], true);
-	TextDrawUseBox(loadTela[12], true);
-	TextDrawBoxColour(loadTela[12], 0x000000FF);
-	TextDrawTextSize(loadTela[12], 500.500000, 12.500000);
-	TextDrawSetShadow(loadTela[12], 0);
-	TextDrawSetOutline(loadTela[12], 1);
-	TextDrawBackgroundColour(loadTela[12], 0x000000FF);
-	TextDrawSetSelectable(loadTela[12], false);
-
-	loadTela[13] = TextDrawCreate(323.500000, 206.000000, "M_I_C_H_I_G_A_N");
-	TextDrawFont(loadTela[13], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[13], 0.204165, 0.899999);
-	TextDrawAlignment(loadTela[13], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[13], 0xFFFFFFFF);
-	TextDrawSetProportional(loadTela[13], true);
-	TextDrawTextSize(loadTela[13], 400.000000, 17.000000);
-	TextDrawSetShadow(loadTela[13], 0);
-	TextDrawSetOutline(loadTela[13], 4);
-	TextDrawBackgroundColour(loadTela[13], 0x00000000);
-	TextDrawSetSelectable(loadTela[13], false);
-
-	loadTela[14] = TextDrawCreate(581.000000, 22.000000, "LD_SPAC:white");
-	TextDrawFont(loadTela[14], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(loadTela[14], 0.600000, 2.000000);
-	TextDrawAlignment(loadTela[14], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[14], 0xFFFFFF0D);
-	TextDrawSetProportional(loadTela[14], true);
-	TextDrawUseBox(loadTela[14], true);
-	TextDrawBoxColour(loadTela[14], 0x00000032);
-	TextDrawTextSize(loadTela[14], 7.500000, 8.000000);
-	TextDrawSetShadow(loadTela[14], 0);
-	TextDrawSetOutline(loadTela[14], 1);
-	TextDrawBackgroundColour(loadTela[14], 0x000000FF);
-	TextDrawSetSelectable(loadTela[14], true);
-
-	loadTela[15] = TextDrawCreate(41.000000, 423.000000, "_");
-	TextDrawFont(loadTela[15], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(loadTela[15], 0.258332, 0.600000);
-	TextDrawAlignment(loadTela[15], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[15], 0x4D4D4DFF);
-	TextDrawSetProportional(loadTela[15], true);
-	TextDrawUseBox(loadTela[15], true);
-	TextDrawBoxColour(loadTela[15], 0x53473B2A);
-	TextDrawTextSize(loadTela[15], 600.000000, 12.500000);
-	TextDrawSetShadow(loadTela[15], 0);
-	TextDrawSetOutline(loadTela[15], 1);
-	TextDrawBackgroundColour(loadTela[15], 0x000000FF);
-	TextDrawSetSelectable(loadTela[15], false);
-
-	loadTela[16] = TextDrawCreate(594.000000, 22.000000, ">>");
-	TextDrawFont(loadTela[16], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[16], 0.075000, 0.850000);
-	TextDrawAlignment(loadTela[16], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[16], 0xFFFFFFA1);
-	TextDrawSetProportional(loadTela[16], true);
-	TextDrawTextSize(loadTela[16], 400.000000, 17.000000);
-	TextDrawSetShadow(loadTela[16], 0);
-	TextDrawSetOutline(loadTela[16], 0);
-	TextDrawBackgroundColour(loadTela[16], 0x000000FF);
-	TextDrawSetSelectable(loadTela[16], false);
-
-	loadTela[17] = TextDrawCreate(571.000000, 22.000000, "LD_SPAC:white");
-	TextDrawFont(loadTela[17], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(loadTela[17], 0.600000, 2.000000);
-	TextDrawAlignment(loadTela[17], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[17], 0xFFFFFF0D);
-	TextDrawSetProportional(loadTela[17], true);
-	TextDrawUseBox(loadTela[17], true);
-	TextDrawBoxColour(loadTela[17], 0x00000032);
-	TextDrawTextSize(loadTela[17], 7.000000, 8.000000);
-	TextDrawSetShadow(loadTela[17], 0);
-	TextDrawSetOutline(loadTela[17], 1);
-	TextDrawBackgroundColour(loadTela[17], 0x000000FF);
-	TextDrawSetSelectable(loadTela[17], true);
-
-	loadTela[18] = TextDrawCreate(498.500000, 31.000000, "_");
-	TextDrawFont(loadTela[18], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(loadTela[18], 0.200000, -0.249998);
-	TextDrawAlignment(loadTela[18], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[18], 0x4D4D4DFF);
-	TextDrawSetProportional(loadTela[18], true);
-	TextDrawUseBox(loadTela[18], true);
-	TextDrawBoxColour(loadTela[18], 0x000000FF);
-	TextDrawTextSize(loadTela[18], 498.500000, 12.500000);
-	TextDrawSetShadow(loadTela[18], 0);
-	TextDrawSetOutline(loadTela[18], 1);
-	TextDrawBackgroundColour(loadTela[18], 0x000000FF);
-	TextDrawSetSelectable(loadTela[18], false);
-
-	loadTela[19] = TextDrawCreate(335.000000, 219.000000, "_");
-	TextDrawFont(loadTela[19], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[19], 0.258332, -0.199999);
-	TextDrawAlignment(loadTela[19], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[19], 0xFFFFFFFF);
-	TextDrawSetProportional(loadTela[19], true);
-	TextDrawUseBox(loadTela[19], true);
-	TextDrawBoxColour(loadTela[19], 0x796D68FF);
-	TextDrawTextSize(loadTela[19], 361.500000, 12.500000);
-	TextDrawSetShadow(loadTela[19], 0);
-	TextDrawSetOutline(loadTela[19], 1);
-	TextDrawBackgroundColour(loadTela[19], 0x000000FF);
-	TextDrawSetSelectable(loadTela[19], false);
-
-	loadTela[20] = TextDrawCreate(250.500000, 434.000000, "DICA:");
-	TextDrawFont(loadTela[20], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[20], 0.108332, 0.800000);
-	TextDrawAlignment(loadTela[20], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[20], 0x4D4D4DFF);
-	TextDrawSetProportional(loadTela[20], true);
-	TextDrawTextSize(loadTela[20], 400.000000, 17.000000);
-	TextDrawSetShadow(loadTela[20], 0);
-	TextDrawSetOutline(loadTela[20], 4);
-	TextDrawBackgroundColour(loadTela[20], 0x00000000);
-	TextDrawSetSelectable(loadTela[20], false);
-
-	loadTela[21] = TextDrawCreate(323.500000, 434.000000, "ENTRE_EM_NOSSO_DISCORD_PARA_ACOMPANHAR_ATUALIZACOES");
-	TextDrawFont(loadTela[21], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[21], 0.108332, 0.800000);
-	TextDrawAlignment(loadTela[21], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[21], 0xFFFFFFFF);
-	TextDrawSetProportional(loadTela[21], true);
-	TextDrawTextSize(loadTela[21], 400.000000, 17.000000);
-	TextDrawSetShadow(loadTela[21], 0);
-	TextDrawSetOutline(loadTela[21], 4);
-	TextDrawBackgroundColour(loadTela[21], 0x00000000);
-	TextDrawSetSelectable(loadTela[21], false);
-
-	loadTela[22] = TextDrawCreate(323.500000, 412.000000, "CARREGANDO,_AGUARDE...");
-	TextDrawFont(loadTela[22], TEXT_DRAW_FONT_1);
-	TextDrawLetterSize(loadTela[22], 0.108332, 0.649999);
-	TextDrawAlignment(loadTela[22], TEXT_DRAW_ALIGN_CENTER);
-	TextDrawColour(loadTela[22], 0x4D4D4DFF);
-	TextDrawSetProportional(loadTela[22], true);
-	TextDrawTextSize(loadTela[22], 400.000000, 17.000000);
-	TextDrawSetShadow(loadTela[22], 0);
-	TextDrawSetOutline(loadTela[22], 4);
-	TextDrawBackgroundColour(loadTela[22], 0x00000000);
-	TextDrawSetSelectable(loadTela[22], false);
-
-	loadTela[23] = TextDrawCreate(490.000000, 18.000000, "ld_beat:chit");
-	TextDrawFont(loadTela[23], TEXT_DRAW_FONT_SPRITE_DRAW);
-	TextDrawLetterSize(loadTela[23], 0.229166, 1.250000);
-	TextDrawAlignment(loadTela[23], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[23], 0x34CD34FF);
-	TextDrawSetProportional(loadTela[23], true);
-	TextDrawUseBox(loadTela[23], true);
-	TextDrawBoxColour(loadTela[23], 0x0000006D);
-	TextDrawTextSize(loadTela[23], 17.000000, 17.500000);
-	TextDrawSetShadow(loadTela[23], 0);
-	TextDrawSetOutline(loadTela[23], 1);
-	TextDrawBackgroundColour(loadTela[23], 0x000000FF);
-	TextDrawSetSelectable(loadTela[23], false);
-
-	loadTela[24] = TextDrawCreate(-25.000000, -1.000000, "_");
-	TextDrawFont(loadTela[24], TEXT_DRAW_FONT_2);
-	TextDrawLetterSize(loadTela[24], 0.574999, 57.549999);
-	TextDrawAlignment(loadTela[24], TEXT_DRAW_ALIGN_LEFT);
-	TextDrawColour(loadTela[24], 0xFFFFFFFF);
-	TextDrawSetProportional(loadTela[24], true);
-	TextDrawUseBox(loadTela[24], true);
-	TextDrawBoxColour(loadTela[24], 0x0F0406FF);
-	TextDrawTextSize(loadTela[24], 701.000000, 87.500000);
-	TextDrawSetShadow(loadTela[24], 0);
-	TextDrawSetOutline(loadTela[24], 1);
-	TextDrawBackgroundColour(loadTela[24], 0x000000FF);
-	TextDrawSetSelectable(loadTela[24], false);
+    // Barra escura (fundo)
+    loadTela[7] = TextDrawCreate(26.000, 421.000, "LD_SPAC:white");
+    TextDrawTextSize(loadTela[7], 589.000, 12.000);
+    TextDrawAlignment(loadTela[7], TEXT_DRAW_ALIGN:1);
+    TextDrawColour(loadTela[7], 522199551);
+    TextDrawSetShadow(loadTela[7], 0);
+    TextDrawSetOutline(loadTela[7], 0);
+    TextDrawBackgroundColour(loadTela[7], 255);
+    TextDrawFont(loadTela[7], TEXT_DRAW_FONT:4);
+    TextDrawSetProportional(loadTela[7], true);
 
 	// Tela de Login
 	textTelaLogin[0] = TextDrawCreate(319.000000, 178.000000, "_");
@@ -98494,7 +98395,7 @@ public OnGameModeInit()
     TextDrawSetShadow(TutorialText_GLOBAL[5], true);
     TextDrawSetSelectable(TutorialText_GLOBAL[5], false);
 
-    TutorialText_GLOBAL[6] = TextDrawCreate(107.000000, 120.000000, "SPM:");
+    TutorialText_GLOBAL[6] = TextDrawCreate(107.000000, 120.000000, "MC:");
     TextDrawBackgroundColour(TutorialText_GLOBAL[6], -206);
     TextDrawFont(TutorialText_GLOBAL[6], TEXT_DRAW_FONT_1);
     TextDrawLetterSize(TutorialText_GLOBAL[6], 0.329998, 1.200000);
@@ -100523,7 +100424,7 @@ public OnGameModeInit()
     TextDrawBackgroundColour(TextSalario[3], 0x000000FF);
     TextDrawFont(TextSalario[3], TEXT_DRAW_FONT_1);
 
-	TextSalario[4] = TextDrawCreate(114, 238, "Seu Salario:~n~Respeitos:~n~~n~Impostos:~n~~n~Renda Bancaria:~n~Saldo Anterior:~n~Saldo Atual:~n~~n~Caixa SPM:");
+	TextSalario[4] = TextDrawCreate(114, 238, "Seu Salario:~n~Respeitos:~n~~n~Impostos:~n~~n~Renda Bancaria:~n~Saldo Anterior:~n~Saldo Atual:~n~~n~Caixa MC:");
 	TextDrawAlignment(TextSalario[4], TEXT_DRAW_ALIGN_LEFT);
 	TextDrawLetterSize(TextSalario[4], 0.18332900106907, 1);
 	TextDrawColour(TextSalario[4], 0xFFFFFFAF);
@@ -101136,13 +101037,6 @@ public OnGameModeInit()
 
     // Fim Textdraws
 
-	new dia, mes, ano;
-	getdate(ano, mes, dia);
-
-	format(stringPCMD, 20, "%02d/%02d/%02d", dia, mes, ano);
-
-	TextDrawSetString(Rodape[40], stringPCMD);
-
 	// Outros
 
 	for(new x = 0, mv = MAX_VEHICLES; x < mv; x++)
@@ -101233,7 +101127,7 @@ public OnGameModeInit()
 	return 1;
 }
 
-RP::SyncTime()
+MC::SyncTime()
 {
 	new tmphour,
 		tmpminute,
@@ -101254,7 +101148,7 @@ RP::SyncTime()
 	}
 }
 
-RP::Procuradonivel(playerid)
+MC::Procuradonivel(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -101325,7 +101219,7 @@ stock SetPlayerWantedLevelEx(playerid, level)
 	return 1;
 }
 
-RP::TimerEstrelaCB(playerid)
+MC::TimerEstrelaCB(playerid)
 {
     if(EstrelaAtt[playerid] >= 6)
     {
@@ -101355,7 +101249,7 @@ RP::TimerEstrelaCB(playerid)
     }
 }
 
-RP::PayDay(playerid)
+MC::PayDay(playerid)
 {
 	if(!CheckConnect(playerid) || IsPlayerNPC(playerid))
 		return 1;
@@ -101483,7 +101377,7 @@ RP::PayDay(playerid)
 
 	SendClientMessage(playerid, COR_BRANCO, "• Respeitos {828282}(Pontos para passar de nível){FFFFFF}: {1E90FF}+%d {FFFFFF}| Imposto de Renda: {CD5C5C}-R$%s", QuantidadeRespeitos, ConvertMoney(impostoRenda));
 	SendClientMessage(playerid, COR_BRANCO, "• Saldo Bancário Anterior: {9C9C9C}R$%s {FFFFFF}| Saldo Bancário Atual: {9C9C9C}R$%s", ConvertMoney(Conta), ConvertMoney(PlayerInfo[playerid][pConta]));
-	SendClientMessage(playerid, COR_BRANCO, "• Caixa SPM {828282}(Caixa com item raro/Moedas grátis){FFFFFF}: {63B8FF}(%d/350)", PlayerInfo[playerid][pPontosCaixa]);
+	SendClientMessage(playerid, COR_BRANCO, "• Caixa MC {828282}(Caixa com item raro/Moedas grátis){FFFFFF}: {63B8FF}(%d/350)", PlayerInfo[playerid][pPontosCaixa]);
 
 	PlayerInfo[playerid][pPontosCaixa] += 1;
 
@@ -101745,7 +101639,7 @@ RP::PayDay(playerid)
 	return 1;
 }
 
-RP::CloseSalario(playerid)
+MC::CloseSalario(playerid)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -101830,7 +101724,7 @@ stock strtok(const string[], &index)
 	return result;
 }
 
-RP::split(const strsrc[], strdest[][], delimiter)
+MC::split(const strsrc[], strdest[][], delimiter)
 {
 	new i, li;
 	new aNum;
@@ -101851,7 +101745,7 @@ RP::split(const strsrc[], strdest[][], delimiter)
 	return 1;
 }
 
-RP::OnPlayerRegister(playerid, const password[])
+MC::OnPlayerRegister(playerid, const password[])
 {
     if(!IsPlayerConnected(playerid))
         return 0;
@@ -101908,7 +101802,7 @@ stock LoadPlayer(playerid)
     return 1;
 }
 
-RP::OnORMLoad(playerid, race_check)
+MC::OnORMLoad(playerid, race_check)
 {
 	if(race_check != g_MysqlRaceCheck[playerid])
 		return Kick(playerid);
@@ -102179,7 +102073,7 @@ RP::OnORMLoad(playerid, race_check)
 	return 1;
 }
 
-RP::OnPlayerLogin(playerid, const password[])
+MC::OnPlayerLogin(playerid, const password[])
 {
 	if(MenuSistema[sistema_anticheat][msStatus] && IsPlayerAndroid(playerid) == PC && !strcmp(PlayerSerial(playerid), "ED40ED0E8089CC44C08EE9580F4C8C44EE8EE990", true) && !Comparar(PlayerName(playerid), "Socket"))
 	{
@@ -102245,7 +102139,7 @@ public OnPassswordVerify(playerid, bool:success){
  	}
 }
 
-RP::OnPlayerDataLoaded(playerid, const password[], race_check)
+MC::OnPlayerDataLoaded(playerid, const password[], race_check)
 {
 	if(race_check != g_MysqlRaceCheck[playerid])
 		return Kick(playerid);
@@ -102441,1616 +102335,1616 @@ stock LogarJogador(playerid)
 		PlayerTextDrawSetShadow(playerid, PorcentoSede2[playerid], false);
 		PlayerTextDrawSetSelectable(playerid, PorcentoSede2[playerid], false);
 
-		//invSPM
-		invSPM[playerid][109] = CreatePlayerTextDraw(playerid, 132.498001, 123.695000, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][109], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][109], 142.000000, 236.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][109], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][109], 0x171717FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][109], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][109], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][109], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][109], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][109], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][109], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][109], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][109], false);
-
-		invSPM[playerid][108] = CreatePlayerTextDraw(playerid, 132.397003, 123.793999, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][108], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][108], 142.000000, 3.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][108], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][108], 0xFFFFFFFFDC143CFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][108], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][108], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][108], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][108], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][108], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][108], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][108], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][108], false);
-
-		invSPM[playerid][107] = CreatePlayerTextDraw(playerid, 275.497009, 123.695000, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][107], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][107], 170.000000, 236.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][107], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][107], 0x171717FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][107], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][107], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][107], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][107], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][107], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][107], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][107], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][107], false);
-
-		invSPM[playerid][106] = CreatePlayerTextDraw(playerid, 275.398010, 123.793999, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][106], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][106], 170.000000, 3.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][106], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][106], 0xFFFFFFFFDC143CFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][106], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][106], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][106], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][106], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][106], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][106], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][106], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][106], false);
-
-		invSPM[playerid][105] = CreatePlayerTextDraw(playerid, 140.199005, 133.899002, "/././");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][105], 0.238000, 0.898000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][105], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][105], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][105], 0xFFFFFFFFDC143CFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][105], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][105], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][105], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][105], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][105], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][105], TEXT_DRAW_FONT_1);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][105], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][105], false);
-
-		invSPM[playerid][104] = CreatePlayerTextDraw(playerid, 158.699005, 134.098007, "Socket");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][104], 0.187000, 0.999000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][104], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][104], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][104], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][104], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][104], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][104], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][104], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][104], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][104], TEXT_DRAW_FONT_1);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][104], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][104], false);
-
-		invSPM[playerid][103] = CreatePlayerTextDraw(playerid, 106.196999, 142.899002, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][103], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][103], 92.000000, 91.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][103], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][103], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][103], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][103], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][103], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][103], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][103], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][103], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][103], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][103], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][103], 60);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][103], 0.000000, 0.000000, 0.000000, 1.000000);
-
-		invSPM[playerid][102] = CreatePlayerTextDraw(playerid, 183.798004, 148.798004, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][102], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][102], 26.000000, 29.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][102], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][102], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][102], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][102], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][102], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][102], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][102], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][102], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][102], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][102], true);
-
-		invSPM[playerid][101] = CreatePlayerTextDraw(playerid, 182.498001, 150.300003, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][101], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][101], 25.000000, 28.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][101], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][101], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][101], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][101], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][101], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][101], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][101], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][101], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][101], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][101], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][101], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][101], 0.000000, 0.000000, -130.000000, 1.000000);
-
-		invSPM[playerid][100] = CreatePlayerTextDraw(playerid, 210.798004, 148.798004, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][100], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][100], 26.000000, 29.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][100], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][100], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][100], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][100], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][100], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][100], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][100], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][100], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][100], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][100], true);
-
-		invSPM[playerid][99] = CreatePlayerTextDraw(playerid, 209.498001, 150.300003, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][99], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][99], 25.000000, 28.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][99], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][99], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][99], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][99], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][99], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][99], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][99], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][99], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][99], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][99], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][99], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][99], 0.000000, 0.000000, -130.000000, 1.000000);
-
-		invSPM[playerid][98] = CreatePlayerTextDraw(playerid, 237.798004, 148.798004, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][98], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][98], 26.000000, 29.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][98], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][98], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][98], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][98], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][98], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][98], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][98], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][98], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][98], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][98], true);
-
-		invSPM[playerid][97] = CreatePlayerTextDraw(playerid, 236.496002, 150.300003, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][97], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][97], 25.000000, 28.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][97], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][97], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][97], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][97], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][97], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][97], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][97], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][97], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][97], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][97], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][97], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][97], 0.000000, 0.000000, -130.000000, 1.000000);
-
-		invSPM[playerid][96] = CreatePlayerTextDraw(playerid, 183.798004, 178.798004, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][96], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][96], 26.000000, 29.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][96], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][96], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][96], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][96], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][96], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][96], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][96], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][96], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][96], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][96], true);
-
-		invSPM[playerid][95] = CreatePlayerTextDraw(playerid, 182.498001, 180.300003, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][95], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][95], 25.000000, 28.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][95], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][95], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][95], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][95], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][95], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][95], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][95], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][95], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][95], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][95], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][95], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][95], 0.000000, 0.000000, -130.000000, 1.000000);
-
-		invSPM[playerid][94] = CreatePlayerTextDraw(playerid, 210.798004, 178.798004, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][94], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][94], 26.000000, 29.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][94], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][94], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][94], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][94], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][94], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][94], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][94], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][94], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][94], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][94], true);
-
-		invSPM[playerid][93] = CreatePlayerTextDraw(playerid, 209.498001, 180.300003, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][93], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][93], 25.000000, 28.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][93], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][93], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][93], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][93], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][93], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][93], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][93], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][93], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][93], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][93], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][93], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][93], 0.000000, 0.000000, -130.000000, 1.000000);
-
-		invSPM[playerid][92] = CreatePlayerTextDraw(playerid, 237.798004, 178.798004, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][92], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][92], 26.000000, 29.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][92], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][92], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][92], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][92], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][92], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][92], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][92], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][92], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][92], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][92], true);
-
-		invSPM[playerid][91] = CreatePlayerTextDraw(playerid, 236.496002, 180.300003, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][91], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][91], 25.000000, 28.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][91], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][91], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][91], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][91], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][91], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][91], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][91], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][91], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][91], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][91], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][91], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][91], 0.000000, 0.000000, -130.000000, 1.000000);
-
-		invSPM[playerid][90] = CreatePlayerTextDraw(playerid, 196.798004, 208.798004, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][90], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][90], 26.000000, 29.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][90], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][90], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][90], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][90], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][90], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][90], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][90], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][90], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][90], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][90], true);
-
-		invSPM[playerid][89] = CreatePlayerTextDraw(playerid, 195.498001, 210.300003, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][89], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][89], 25.000000, 28.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][89], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][89], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][89], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][89], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][89], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][89], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][89], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][89], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][89], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][89], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][89], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][89], 0.000000, 0.000000, -130.000000, 1.000000);
-
-		invSPM[playerid][88] = CreatePlayerTextDraw(playerid, 223.798004, 208.798004, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][88], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][88], 26.000000, 29.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][88], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][88], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][88], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][88], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][88], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][88], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][88], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][88], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][88], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][88], true);
-
-		invSPM[playerid][87] = CreatePlayerTextDraw(playerid, 222.496002, 210.300003, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][87], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][87], 25.000000, 28.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][87], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][87], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][87], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][87], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][87], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][87], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][87], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][87], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][87], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][87], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][87], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][87], 0.000000, 0.000000, -130.000000, 1.000000);
-
-		invSPM[playerid][86] = CreatePlayerTextDraw(playerid, 170.699005, 217.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][86], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][86], 17.000000, 20.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][86], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][86], 0x313638FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][86], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][86], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][86], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][86], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][86], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][86], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][86], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][86], true);
-
-		invSPM[playerid][85] = CreatePlayerTextDraw(playerid, 169.100006, 214.899002, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][85], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][85], 20.000000, 24.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][85], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][85], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][85], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][85], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][85], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][85], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][85], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][85], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][85], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][85], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][85], 2919);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][85], -56.000000, 0.000000, -130.000000, 1.000000);
-
-		invSPM[playerid][84] = CreatePlayerTextDraw(playerid, 164.201004, 232.500000, "Vida: 100");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][84], 0.108000, 0.699000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][84], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][84], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][84], 0xFFFFFFFFDC143CFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][84], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][84], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][84], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][84], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][84], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][84], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][84], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][84], false);
-
-		invSPM[playerid][83] = CreatePlayerTextDraw(playerid, 164.401001, 238.298004, "Colete: 0");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][83], 0.100000, 0.699000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][83], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][83], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][83], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][83], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][83], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][83], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][83], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][83], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][83], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][83], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][83], false);
-
-		invSPM[playerid][82] = CreatePlayerTextDraw(playerid, 178.899002, 237.199005, "SKin: 289");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][82], 0.079000, 0.597000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][82], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][82], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][82], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][82], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][82], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][82], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][82], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][82], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][82], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][82], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][82], false);
-
-		invSPM[playerid][81] = CreatePlayerTextDraw(playerid, 139.298004, 255.800003, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][81], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][81], 64.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][81], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][81], 0x313638FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][81], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][81], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][81], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][81], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][81], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][81], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][81], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][81], true);
-
-		invSPM[playerid][80] = CreatePlayerTextDraw(playerid, 171.699005, 266.997009, "Config");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][80], 0.170000, 0.999000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][80], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][80], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][80], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][80], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][80], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][80], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][80], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][80], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][80], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][80], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][80], false);
-
-		invSPM[playerid][79] = CreatePlayerTextDraw(playerid, 204.298004, 255.800003, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][79], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][79], 64.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][79], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][79], 0x313638FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][79], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][79], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][79], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][79], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][79], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][79], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][79], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][79], true);
-
-		invSPM[playerid][78] = CreatePlayerTextDraw(playerid, 236.699005, 266.997009, "MENU");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][78], 0.170000, 0.999000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][78], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][78], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][78], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][78], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][78], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][78], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][78], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][78], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][78], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][78], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][78], false);
-
-		invSPM[playerid][77] = CreatePlayerTextDraw(playerid, 139.298004, 288.799011, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][77], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][77], 64.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][77], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][77], 0x313638FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][77], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][77], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][77], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][77], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][77], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][77], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][77], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][77], true);
-
-		invSPM[playerid][76] = CreatePlayerTextDraw(playerid, 171.197998, 300.497009, "Loja VIP");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][76], 0.170000, 0.999000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][76], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][76], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][76], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][76], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][76], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][76], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][76], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][76], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][76], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][76], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][76], false);
-
-		invSPM[playerid][75] = CreatePlayerTextDraw(playerid, 204.298004, 288.799011, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][75], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][75], 64.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][75], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][75], 0x313638FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][75], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][75], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][75], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][75], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][75], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][75], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][75], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][75], true);
-
-		invSPM[playerid][74] = CreatePlayerTextDraw(playerid, 237.199005, 299.997009, "Conquistas");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][74], 0.170000, 0.999000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][74], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][74], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][74], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][74], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][74], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][74], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][74], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][74], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][74], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][74], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][74], false);
-
-		invSPM[playerid][73] = CreatePlayerTextDraw(playerid, 139.298004, 321.898010, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][73], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][73], 64.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][73], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][73], 0xFFFFFFFF9370DBFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][73], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][73], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][73], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][73], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][73], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][73], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][73], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][73], true);
-
-		invSPM[playerid][72] = CreatePlayerTextDraw(playerid, 171.699005, 333.199005, "ROLETA");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][72], 0.170000, 0.999000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][72], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][72], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][72], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][72], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][72], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][72], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][72], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][72], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][72], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][72], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][72], false);
-
-		invSPM[playerid][71] = CreatePlayerTextDraw(playerid, 204.298004, 322.100006, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][71], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][71], 64.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][71], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][71], 0xFFFFFFFFF08080FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][71], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][71], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][71], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][71], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][71], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][71], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][71], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][71], true);
-
-		invSPM[playerid][70] = CreatePlayerTextDraw(playerid, 236.699005, 333.199005, "MEDALHOES");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][70], 0.170000, 0.999000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][70], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][70], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][70], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][70], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][70], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][70], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][70], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][70], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][70], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][70], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][70], false);
-
-		invSPM[playerid][69] = CreatePlayerTextDraw(playerid, 145.600006, 339.799011, "(Acessorios, roupas etc)");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][69], 0.128000, 0.799000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][69], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][69], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][69], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][69], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][69], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][69], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][69], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][69], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][69], TEXT_DRAW_FONT_1);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][69], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][69], false);
-
-		invSPM[playerid][68] = CreatePlayerTextDraw(playerid, 223.401001, 339.799011, "(Habilidades)");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][68], 0.128000, 0.799000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][68], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][68], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][68], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][68], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][68], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][68], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][68], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][68], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][68], TEXT_DRAW_FONT_1);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][68], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][68], false);
-
-		invSPM[playerid][67] = CreatePlayerTextDraw(playerid, 285.799011, 341.200012, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][67], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][67], 36.000000, 15.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][67], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][67], 0x313638FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][67], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][67], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][67], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][67], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][67], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][67], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][67], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][67], true);
-
-		invSPM[playerid][66] = CreatePlayerTextDraw(playerid, 303.500000, 345.200012, "Organizar");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][66], 0.100000, 0.699000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][66], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][66], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][66], 0xFFFFFFFFFFFFFFBE);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][66], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][66], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][66], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][66], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][66], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][66], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][66], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][66], false);
-
-		invSPM[playerid][65] = CreatePlayerTextDraw(playerid, 399.799011, 341.200012, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][65], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][65], 36.000000, 15.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][65], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][65], 0x313638FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][65], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][65], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][65], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][65], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][65], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][65], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][65], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][65], true);
-
-		invSPM[playerid][64] = CreatePlayerTextDraw(playerid, 417.799011, 345.200012, "Fechar");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][64], 0.100000, 0.699000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][64], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][64], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][64], 0xFFFFFFFFFFFFFFBE);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][64], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][64], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][64], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][64], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][64], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][64], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][64], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][64], false);
-
-		invSPM[playerid][63] = CreatePlayerTextDraw(playerid, 286.799011, 131.199005, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][63], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][63], 36.000000, 15.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][63], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][63], 0xFFFFFFFFDC143CFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][63], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][63], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][63], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][63], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][63], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][63], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][63], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][63], true);
-
-		invSPM[playerid][62] = CreatePlayerTextDraw(playerid, 304.799011, 135.199005, "Trade");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][62], 0.100000, 0.699000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][62], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][62], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][62], 0xFFFFFFFFFFFFFFBE);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][62], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][62], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][62], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][62], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][62], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][62], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][62], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][62], false);
-
-		invSPM[playerid][61] = CreatePlayerTextDraw(playerid, 340.401001, 341.200012, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][61], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][61], 40.000000, 15.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][61], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][61], 0x111111FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][61], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][61], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][61], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][61], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][61], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][61], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][61], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][61], false);
-
-		invSPM[playerid][60] = CreatePlayerTextDraw(playerid, 340.901001, 341.600006, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][60], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][60], 13.000000, 14.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][60], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][60], 0x313638FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][60], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][60], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][60], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][60], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][60], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][60], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][60], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][60], true);
-
-		invSPM[playerid][59] = CreatePlayerTextDraw(playerid, 345.096008, 344.194000, "<");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][59], 0.180000, 0.999000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][59], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][59], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][59], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][59], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][59], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][59], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][59], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][59], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][59], TEXT_DRAW_FONT_1);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][59], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][59], false);
-
-		invSPM[playerid][58] = CreatePlayerTextDraw(playerid, 366.901001, 341.600006, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][58], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][58], 13.000000, 14.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][58], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][58], 0x313638FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][58], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][58], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][58], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][58], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][58], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][58], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][58], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][58], true);
-
-		invSPM[playerid][57] = CreatePlayerTextDraw(playerid, 371.096008, 344.194000, ">");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][57], 0.180000, 0.999000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][57], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][57], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][57], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][57], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][57], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][57], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][57], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][57], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][57], TEXT_DRAW_FONT_1);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][57], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][57], false);
-
-		invSPM[playerid][56] = CreatePlayerTextDraw(playerid, 360.398010, 344.398010, "1");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][56], 0.128000, 0.799000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][56], -1.000000, 0.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][56], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][56], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][56], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][56], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][56], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][56], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][56], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][56], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][56], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][56], false);
-
-		invSPM[playerid][55] = CreatePlayerTextDraw(playerid, 286.199005, 148.000000, "");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][55], 0.108000, 0.699000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][55], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][55], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][55], 0x313131FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][55], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][55], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][55], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][55], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][55], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][55], TEXT_DRAW_FONT_1);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][55], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][55], false);
-
-		invSPM[playerid][54] = CreatePlayerTextDraw(playerid, 400.898010, 131.800003, "Inventario");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][54], 0.209000, 1.098000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][54], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][54], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][54], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][54], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][54], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][54], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][54], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][54], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][54], TEXT_DRAW_FONT_1);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][54], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][54], false);
-
-		invSPM[playerid][53] = CreatePlayerTextDraw(playerid, 435.000000, 140.800003, "Basico");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][53], 0.158000, 0.799000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][53], 1280.000000, 1280.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][53], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][53], 0x313131FF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][53], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][53], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][53], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][53], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][53], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][53], TEXT_DRAW_FONT_1);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][53], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][53], false);
-
-		invSPM[playerid][52] = CreatePlayerTextDraw(playerid, 286.600006, 155.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][52], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][52], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][52], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][52], 0x4F4F4FFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][52], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][52], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][52], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][52], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][52], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][52], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][52], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][52], true);
-
-		invSPM[playerid][51] = CreatePlayerTextDraw(playerid, 284.699005, 156.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][51], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][51], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][51], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][51], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][51], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][51], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][51], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][51], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][51], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][51], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][51], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][51], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][51], 2881);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][51], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][50] = CreatePlayerTextDraw(playerid, 314.500000, 183.800003, "5");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][50], 0.079000, 0.499000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][50], -1.000000, 0.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][50], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][50], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][50], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][50], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][50], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][50], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][50], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][50], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][50], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][50], false);
-
-		invSPM[playerid][49] = CreatePlayerTextDraw(playerid, 316.600006, 155.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][49], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][49], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][49], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][49], 0x4F4F4FFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][49], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][49], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][49], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][49], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][49], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][49], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][49], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][49], true);
-
-		invSPM[playerid][48] = CreatePlayerTextDraw(playerid, 315.194000, 156.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][48], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][48], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][48], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][48], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][48], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][48], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][48], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][48], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][48], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][48], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][48], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][48], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][48], 1668);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][48], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][47] = CreatePlayerTextDraw(playerid, 344.500000, 183.800003, "5");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][47], 0.079000, 0.499000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][47], -1.000000, 0.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][47], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][47], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][47], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][47], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][47], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][47], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][47], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][47], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][47], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][47], false);
-
-		invSPM[playerid][46] = CreatePlayerTextDraw(playerid, 346.600006, 155.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][46], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][46], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][46], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][46], 0x4F4F4FFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][46], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][46], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][46], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][46], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][46], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][46], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][46], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][46], true);
-
-		invSPM[playerid][45] = CreatePlayerTextDraw(playerid, 344.699005, 156.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][45], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][45], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][45], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][45], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][45], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][45], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][45], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][45], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][45], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][45], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][45], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][45], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][45], 1581);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][45], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][44] = CreatePlayerTextDraw(playerid, 374.500000, 183.800003, "5");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][44], 0.079000, 0.499000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][44], -1.000000, 0.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][44], TEXT_DRAW_ALIGN_RIGHT);
-		PlayerTextDrawColour(playerid, invSPM[playerid][44], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][44], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][44], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][44], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][44], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][44], 0x00000096);
-		PlayerTextDrawFont(playerid, invSPM[playerid][44], TEXT_DRAW_FONT_2);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][44], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][44], false);
-
-		invSPM[playerid][43] = CreatePlayerTextDraw(playerid, 376.600006, 155.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][43], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][43], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][43], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][43], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][43], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][43], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][43], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][43], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][43], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][43], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][43], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][43], true);
-
-		invSPM[playerid][42] = CreatePlayerTextDraw(playerid, 375.194000, 156.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][42], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][42], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][42], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][42], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][42], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][42], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][42], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][42], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][42], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][42], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][42], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][42], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][42], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][42], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][41] = CreatePlayerTextDraw(playerid, 406.600006, 155.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][41], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][41], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][41], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][41], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][41], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][41], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][41], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][41], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][41], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][41], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][41], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][41], true);
-
-		invSPM[playerid][40] = CreatePlayerTextDraw(playerid, 405.401001, 156.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][40], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][40], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][40], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][40], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][40], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][40], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][40], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][40], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][40], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][40], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][40], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][40], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][40], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][40], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][39] = CreatePlayerTextDraw(playerid, 286.600006, 190.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][39], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][39], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][39], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][39], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][39], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][39], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][39], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][39], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][39], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][39], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][39], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][39], true);
-
-		invSPM[playerid][38] = CreatePlayerTextDraw(playerid, 284.699005, 191.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][38], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][38], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][38], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][38], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][38], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][38], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][38], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][38], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][38], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][38], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][38], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][38], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][38], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][38], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][37] = CreatePlayerTextDraw(playerid, 316.600006, 190.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][37], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][37], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][37], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][37], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][37], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][37], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][37], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][37], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][37], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][37], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][37], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][37], true);
-
-		invSPM[playerid][36] = CreatePlayerTextDraw(playerid, 315.194000, 191.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][36], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][36], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][36], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][36], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][36], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][36], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][36], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][36], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][36], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][36], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][36], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][36], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][36], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][36], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][35] = CreatePlayerTextDraw(playerid, 346.600006, 190.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][35], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][35], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][35], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][35], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][35], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][35], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][35], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][35], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][35], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][35], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][35], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][35], true);
-
-		invSPM[playerid][34] = CreatePlayerTextDraw(playerid, 344.699005, 191.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][34], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][34], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][34], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][34], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][34], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][34], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][34], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][34], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][34], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][34], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][34], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][34], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][34], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][34], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][33] = CreatePlayerTextDraw(playerid, 376.600006, 190.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][33], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][33], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][33], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][33], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][33], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][33], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][33], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][33], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][33], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][33], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][33], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][33], true);
-
-		invSPM[playerid][32] = CreatePlayerTextDraw(playerid, 375.194000, 191.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][32], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][32], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][32], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][32], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][32], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][32], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][32], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][32], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][32], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][32], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][32], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][32], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][32], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][32], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][31] = CreatePlayerTextDraw(playerid, 406.600006, 190.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][31], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][31], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][31], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][31], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][31], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][31], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][31], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][31], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][31], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][31], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][31], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][31], true);
-
-		invSPM[playerid][30] = CreatePlayerTextDraw(playerid, 405.401001, 191.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][30], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][30], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][30], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][30], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][30], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][30], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][30], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][30], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][30], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][30], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][30], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][30], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][30], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][30], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][29] = CreatePlayerTextDraw(playerid, 286.600006, 225.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][29], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][29], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][29], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][29], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][29], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][29], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][29], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][29], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][29], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][29], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][29], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][29], true);
-
-		invSPM[playerid][28] = CreatePlayerTextDraw(playerid, 284.699005, 226.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][28], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][28], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][28], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][28], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][28], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][28], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][28], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][28], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][28], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][28], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][28], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][28], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][28], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][28], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][27] = CreatePlayerTextDraw(playerid, 316.600006, 225.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][27], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][27], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][27], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][27], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][27], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][27], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][27], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][27], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][27], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][27], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][27], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][27], true);
-
-		invSPM[playerid][26] = CreatePlayerTextDraw(playerid, 315.194000, 226.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][26], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][26], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][26], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][26], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][26], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][26], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][26], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][26], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][26], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][26], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][26], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][26], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][26], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][26], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][25] = CreatePlayerTextDraw(playerid, 346.600006, 225.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][25], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][25], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][25], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][25], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][25], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][25], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][25], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][25], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][25], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][25], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][25], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][25], true);
-
-		invSPM[playerid][24] = CreatePlayerTextDraw(playerid, 344.699005, 226.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][24], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][24], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][24], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][24], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][24], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][24], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][24], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][24], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][24], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][24], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][24], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][24], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][24], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][24], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][23] = CreatePlayerTextDraw(playerid, 376.600006, 225.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][23], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][23], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][23], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][23], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][23], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][23], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][23], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][23], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][23], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][23], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][23], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][23], true);
-
-		invSPM[playerid][22] = CreatePlayerTextDraw(playerid, 375.194000, 226.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][22], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][22], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][22], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][22], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][22], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][22], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][22], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][22], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][22], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][22], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][22], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][22], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][22], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][22], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][21] = CreatePlayerTextDraw(playerid, 406.600006, 225.498001, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][21], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][21], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][21], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][21], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][21], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][21], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][21], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][21], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][21], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][21], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][21], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][21], true);
-
-		invSPM[playerid][20] = CreatePlayerTextDraw(playerid, 405.401001, 226.197006, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][20], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][20], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][20], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][20], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][20], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][20], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][20], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][20], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][20], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][20], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][20], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][20], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][20], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][20], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][19] = CreatePlayerTextDraw(playerid, 286.600006, 260.497009, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][19], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][19], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][19], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][19], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][19], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][19], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][19], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][19], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][19], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][19], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][19], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][19], true);
-
-		invSPM[playerid][18] = CreatePlayerTextDraw(playerid, 284.699005, 261.196014, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][18], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][18], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][18], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][18], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][18], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][18], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][18], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][18], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][18], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][18], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][18], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][18], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][18], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][18], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][17] = CreatePlayerTextDraw(playerid, 316.600006, 260.497009, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][17], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][17], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][17], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][17], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][17], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][17], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][17], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][17], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][17], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][17], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][17], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][17], true);
-
-		invSPM[playerid][16] = CreatePlayerTextDraw(playerid, 315.194000, 261.196014, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][16], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][16], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][16], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][16], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][16], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][16], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][16], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][16], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][16], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][16], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][16], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][16], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][16], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][16], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][15] = CreatePlayerTextDraw(playerid, 346.600006, 260.497009, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][15], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][15], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][15], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][15], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][15], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][15], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][15], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][15], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][15], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][15], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][15], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][15], true);
-
-		invSPM[playerid][14] = CreatePlayerTextDraw(playerid, 344.699005, 261.196014, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][14], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][14], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][14], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][14], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][14], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][14], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][14], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][14], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][14], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][14], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][14], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][14], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][14], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][14], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][13] = CreatePlayerTextDraw(playerid, 376.600006, 260.497009, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][13], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][13], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][13], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][13], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][13], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][13], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][13], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][13], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][13], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][13], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][13], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][13], true);
-
-		invSPM[playerid][12] = CreatePlayerTextDraw(playerid, 375.194000, 261.196014, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][12], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][12], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][12], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][12], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][12], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][12], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][12], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][12], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][12], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][12], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][12], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][12], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][12], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][12], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][11] = CreatePlayerTextDraw(playerid, 406.600006, 260.497009, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][11], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][11], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][11], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][11], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][11], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][11], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][11], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][11], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][11], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][11], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][11], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][11], true);
-
-		invSPM[playerid][10] = CreatePlayerTextDraw(playerid, 405.401001, 261.196014, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][10], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][10], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][10], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][10], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][10], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][10], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][10], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][10], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][10], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][10], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][10], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][10], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][10], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][10], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][9] = CreatePlayerTextDraw(playerid, 286.600006, 295.497009, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][9], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][9], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][9], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][9], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][9], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][9], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][9], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][9], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][9], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][9], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][9], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][9], true);
-
-		invSPM[playerid][8] = CreatePlayerTextDraw(playerid, 284.699005, 296.196014, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][8], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][8], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][8], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][8], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][8], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][8], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][8], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][8], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][8], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][8], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][8], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][8], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][8], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][8], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][7] = CreatePlayerTextDraw(playerid, 316.600006, 295.497009, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][7], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][7], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][7], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][7], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][7], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][7], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][7], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][7], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][7], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][7], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][7], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][7], true);
-
-		invSPM[playerid][6] = CreatePlayerTextDraw(playerid, 315.194000, 296.196014, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][6], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][6], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][6], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][6], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][6], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][6], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][6], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][6], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][6], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][6], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][6], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][6], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][6], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][6], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][5] = CreatePlayerTextDraw(playerid, 346.600006, 295.497009, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][5], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][5], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][5], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][5], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][5], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][5], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][5], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][5], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][5], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][5], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][5], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][5], true);
-
-		invSPM[playerid][4] = CreatePlayerTextDraw(playerid, 344.699005, 296.196014, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][4], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][4], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][4], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][4], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][4], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][4], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][4], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][4], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][4], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][4], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][4], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][4], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][4], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][4], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][3] = CreatePlayerTextDraw(playerid, 376.600006, 295.497009, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][3], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][3], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][3], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][3], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][3], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][3], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][3], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][3], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][3], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][3], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][3], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][3], true);
-
-		invSPM[playerid][2] = CreatePlayerTextDraw(playerid, 375.194000, 296.196014, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][2], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][2], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][2], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][2], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][2], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][2], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][2], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][2], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][2], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][2], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][2], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][2], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][2], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][2], -16.000000, 0.000000, -55.000000, 1.000000);
-
-		invSPM[playerid][1] = CreatePlayerTextDraw(playerid, 406.600006, 295.497009, "LD_SPAC:white");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][1], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][1], 29.000000, 34.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][1], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][1], 0x2D2D2DFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][1], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][1], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][1], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][1], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][1], 0x000000FF);
-		PlayerTextDrawFont(playerid, invSPM[playerid][1], TEXT_DRAW_FONT_SPRITE_DRAW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][1], true);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][1], true);
-
-		invSPM[playerid][0] = CreatePlayerTextDraw(playerid, 405.401001, 296.196014, "_");
-		PlayerTextDrawLetterSize(playerid, invSPM[playerid][0], 0.480000, 1.120000);
-		PlayerTextDrawTextSize(playerid, invSPM[playerid][0], 31.000000, 32.000000);
-		PlayerTextDrawAlignment(playerid, invSPM[playerid][0], TEXT_DRAW_ALIGN_CENTER);
-		PlayerTextDrawColour(playerid, invSPM[playerid][0], 0xFFFFFFFFFFFFFFFF);
-		PlayerTextDrawUseBox(playerid, invSPM[playerid][0], false);
-		PlayerTextDrawBoxColour(playerid, invSPM[playerid][0], 0xFFFFFFFF80808080);
-		PlayerTextDrawSetShadow(playerid, invSPM[playerid][0], false);
-		PlayerTextDrawSetOutline(playerid, invSPM[playerid][0], 0);
-		PlayerTextDrawBackgroundColour(playerid, invSPM[playerid][0], 0x00000000);
-		PlayerTextDrawFont(playerid, invSPM[playerid][0], TEXT_DRAW_FONT_MODEL_PREVIEW);
-		PlayerTextDrawSetProportional(playerid, invSPM[playerid][0], false);
-		PlayerTextDrawSetSelectable(playerid, invSPM[playerid][0], false);
-		PlayerTextDrawSetPreviewModel(playerid, invSPM[playerid][0], 19479);
-		PlayerTextDrawSetPreviewRot(playerid, invSPM[playerid][0], -16.000000, 0.000000, -55.000000, 1.000000);
+		//invMC
+		invMC[playerid][109] = CreatePlayerTextDraw(playerid, 132.498001, 123.695000, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][109], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][109], 142.000000, 236.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][109], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][109], 0x171717FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][109], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][109], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][109], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][109], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][109], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][109], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][109], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][109], false);
+
+		invMC[playerid][108] = CreatePlayerTextDraw(playerid, 132.397003, 123.793999, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][108], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][108], 142.000000, 3.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][108], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][108], 0xFFFFFFFFDC143CFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][108], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][108], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][108], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][108], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][108], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][108], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][108], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][108], false);
+
+		invMC[playerid][107] = CreatePlayerTextDraw(playerid, 275.497009, 123.695000, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][107], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][107], 170.000000, 236.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][107], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][107], 0x171717FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][107], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][107], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][107], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][107], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][107], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][107], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][107], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][107], false);
+
+		invMC[playerid][106] = CreatePlayerTextDraw(playerid, 275.398010, 123.793999, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][106], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][106], 170.000000, 3.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][106], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][106], 0xFFFFFFFFDC143CFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][106], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][106], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][106], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][106], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][106], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][106], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][106], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][106], false);
+
+		invMC[playerid][105] = CreatePlayerTextDraw(playerid, 140.199005, 133.899002, "/././");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][105], 0.238000, 0.898000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][105], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][105], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][105], 0xFFFFFFFFDC143CFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][105], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][105], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][105], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][105], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][105], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][105], TEXT_DRAW_FONT_1);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][105], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][105], false);
+
+		invMC[playerid][104] = CreatePlayerTextDraw(playerid, 158.699005, 134.098007, "Socket");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][104], 0.187000, 0.999000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][104], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][104], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][104], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][104], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][104], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][104], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][104], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][104], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][104], TEXT_DRAW_FONT_1);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][104], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][104], false);
+
+		invMC[playerid][103] = CreatePlayerTextDraw(playerid, 106.196999, 142.899002, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][103], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][103], 92.000000, 91.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][103], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][103], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][103], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][103], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][103], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][103], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][103], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][103], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][103], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][103], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][103], 60);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][103], 0.000000, 0.000000, 0.000000, 1.000000);
+
+		invMC[playerid][102] = CreatePlayerTextDraw(playerid, 183.798004, 148.798004, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][102], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][102], 26.000000, 29.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][102], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][102], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][102], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][102], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][102], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][102], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][102], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][102], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][102], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][102], true);
+
+		invMC[playerid][101] = CreatePlayerTextDraw(playerid, 182.498001, 150.300003, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][101], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][101], 25.000000, 28.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][101], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][101], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][101], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][101], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][101], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][101], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][101], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][101], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][101], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][101], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][101], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][101], 0.000000, 0.000000, -130.000000, 1.000000);
+
+		invMC[playerid][100] = CreatePlayerTextDraw(playerid, 210.798004, 148.798004, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][100], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][100], 26.000000, 29.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][100], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][100], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][100], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][100], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][100], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][100], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][100], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][100], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][100], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][100], true);
+
+		invMC[playerid][99] = CreatePlayerTextDraw(playerid, 209.498001, 150.300003, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][99], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][99], 25.000000, 28.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][99], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][99], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][99], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][99], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][99], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][99], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][99], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][99], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][99], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][99], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][99], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][99], 0.000000, 0.000000, -130.000000, 1.000000);
+
+		invMC[playerid][98] = CreatePlayerTextDraw(playerid, 237.798004, 148.798004, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][98], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][98], 26.000000, 29.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][98], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][98], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][98], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][98], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][98], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][98], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][98], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][98], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][98], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][98], true);
+
+		invMC[playerid][97] = CreatePlayerTextDraw(playerid, 236.496002, 150.300003, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][97], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][97], 25.000000, 28.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][97], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][97], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][97], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][97], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][97], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][97], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][97], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][97], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][97], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][97], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][97], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][97], 0.000000, 0.000000, -130.000000, 1.000000);
+
+		invMC[playerid][96] = CreatePlayerTextDraw(playerid, 183.798004, 178.798004, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][96], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][96], 26.000000, 29.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][96], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][96], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][96], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][96], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][96], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][96], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][96], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][96], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][96], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][96], true);
+
+		invMC[playerid][95] = CreatePlayerTextDraw(playerid, 182.498001, 180.300003, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][95], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][95], 25.000000, 28.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][95], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][95], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][95], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][95], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][95], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][95], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][95], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][95], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][95], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][95], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][95], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][95], 0.000000, 0.000000, -130.000000, 1.000000);
+
+		invMC[playerid][94] = CreatePlayerTextDraw(playerid, 210.798004, 178.798004, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][94], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][94], 26.000000, 29.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][94], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][94], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][94], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][94], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][94], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][94], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][94], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][94], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][94], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][94], true);
+
+		invMC[playerid][93] = CreatePlayerTextDraw(playerid, 209.498001, 180.300003, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][93], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][93], 25.000000, 28.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][93], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][93], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][93], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][93], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][93], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][93], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][93], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][93], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][93], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][93], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][93], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][93], 0.000000, 0.000000, -130.000000, 1.000000);
+
+		invMC[playerid][92] = CreatePlayerTextDraw(playerid, 237.798004, 178.798004, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][92], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][92], 26.000000, 29.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][92], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][92], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][92], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][92], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][92], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][92], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][92], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][92], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][92], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][92], true);
+
+		invMC[playerid][91] = CreatePlayerTextDraw(playerid, 236.496002, 180.300003, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][91], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][91], 25.000000, 28.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][91], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][91], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][91], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][91], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][91], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][91], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][91], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][91], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][91], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][91], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][91], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][91], 0.000000, 0.000000, -130.000000, 1.000000);
+
+		invMC[playerid][90] = CreatePlayerTextDraw(playerid, 196.798004, 208.798004, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][90], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][90], 26.000000, 29.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][90], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][90], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][90], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][90], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][90], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][90], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][90], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][90], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][90], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][90], true);
+
+		invMC[playerid][89] = CreatePlayerTextDraw(playerid, 195.498001, 210.300003, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][89], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][89], 25.000000, 28.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][89], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][89], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][89], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][89], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][89], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][89], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][89], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][89], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][89], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][89], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][89], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][89], 0.000000, 0.000000, -130.000000, 1.000000);
+
+		invMC[playerid][88] = CreatePlayerTextDraw(playerid, 223.798004, 208.798004, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][88], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][88], 26.000000, 29.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][88], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][88], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][88], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][88], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][88], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][88], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][88], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][88], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][88], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][88], true);
+
+		invMC[playerid][87] = CreatePlayerTextDraw(playerid, 222.496002, 210.300003, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][87], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][87], 25.000000, 28.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][87], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][87], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][87], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][87], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][87], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][87], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][87], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][87], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][87], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][87], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][87], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][87], 0.000000, 0.000000, -130.000000, 1.000000);
+
+		invMC[playerid][86] = CreatePlayerTextDraw(playerid, 170.699005, 217.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][86], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][86], 17.000000, 20.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][86], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][86], 0x313638FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][86], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][86], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][86], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][86], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][86], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][86], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][86], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][86], true);
+
+		invMC[playerid][85] = CreatePlayerTextDraw(playerid, 169.100006, 214.899002, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][85], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][85], 20.000000, 24.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][85], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][85], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][85], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][85], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][85], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][85], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][85], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][85], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][85], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][85], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][85], 2919);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][85], -56.000000, 0.000000, -130.000000, 1.000000);
+
+		invMC[playerid][84] = CreatePlayerTextDraw(playerid, 164.201004, 232.500000, "Vida: 100");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][84], 0.108000, 0.699000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][84], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][84], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][84], 0xFFFFFFFFDC143CFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][84], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][84], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][84], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][84], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][84], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][84], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][84], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][84], false);
+
+		invMC[playerid][83] = CreatePlayerTextDraw(playerid, 164.401001, 238.298004, "Colete: 0");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][83], 0.100000, 0.699000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][83], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][83], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][83], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][83], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][83], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][83], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][83], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][83], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][83], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][83], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][83], false);
+
+		invMC[playerid][82] = CreatePlayerTextDraw(playerid, 178.899002, 237.199005, "SKin: 289");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][82], 0.079000, 0.597000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][82], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][82], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][82], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][82], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][82], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][82], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][82], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][82], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][82], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][82], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][82], false);
+
+		invMC[playerid][81] = CreatePlayerTextDraw(playerid, 139.298004, 255.800003, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][81], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][81], 64.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][81], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][81], 0x313638FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][81], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][81], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][81], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][81], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][81], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][81], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][81], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][81], true);
+
+		invMC[playerid][80] = CreatePlayerTextDraw(playerid, 171.699005, 266.997009, "Config");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][80], 0.170000, 0.999000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][80], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][80], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][80], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][80], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][80], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][80], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][80], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][80], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][80], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][80], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][80], false);
+
+		invMC[playerid][79] = CreatePlayerTextDraw(playerid, 204.298004, 255.800003, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][79], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][79], 64.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][79], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][79], 0x313638FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][79], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][79], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][79], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][79], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][79], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][79], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][79], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][79], true);
+
+		invMC[playerid][78] = CreatePlayerTextDraw(playerid, 236.699005, 266.997009, "MENU");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][78], 0.170000, 0.999000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][78], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][78], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][78], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][78], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][78], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][78], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][78], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][78], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][78], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][78], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][78], false);
+
+		invMC[playerid][77] = CreatePlayerTextDraw(playerid, 139.298004, 288.799011, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][77], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][77], 64.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][77], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][77], 0x313638FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][77], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][77], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][77], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][77], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][77], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][77], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][77], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][77], true);
+
+		invMC[playerid][76] = CreatePlayerTextDraw(playerid, 171.197998, 300.497009, "Loja VIP");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][76], 0.170000, 0.999000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][76], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][76], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][76], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][76], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][76], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][76], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][76], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][76], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][76], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][76], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][76], false);
+
+		invMC[playerid][75] = CreatePlayerTextDraw(playerid, 204.298004, 288.799011, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][75], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][75], 64.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][75], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][75], 0x313638FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][75], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][75], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][75], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][75], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][75], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][75], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][75], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][75], true);
+
+		invMC[playerid][74] = CreatePlayerTextDraw(playerid, 237.199005, 299.997009, "Conquistas");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][74], 0.170000, 0.999000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][74], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][74], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][74], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][74], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][74], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][74], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][74], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][74], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][74], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][74], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][74], false);
+
+		invMC[playerid][73] = CreatePlayerTextDraw(playerid, 139.298004, 321.898010, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][73], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][73], 64.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][73], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][73], 0xFFFFFFFF9370DBFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][73], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][73], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][73], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][73], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][73], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][73], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][73], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][73], true);
+
+		invMC[playerid][72] = CreatePlayerTextDraw(playerid, 171.699005, 333.199005, "ROLETA");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][72], 0.170000, 0.999000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][72], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][72], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][72], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][72], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][72], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][72], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][72], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][72], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][72], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][72], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][72], false);
+
+		invMC[playerid][71] = CreatePlayerTextDraw(playerid, 204.298004, 322.100006, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][71], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][71], 64.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][71], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][71], 0xFFFFFFFFF08080FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][71], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][71], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][71], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][71], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][71], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][71], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][71], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][71], true);
+
+		invMC[playerid][70] = CreatePlayerTextDraw(playerid, 236.699005, 333.199005, "MEDALHOES");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][70], 0.170000, 0.999000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][70], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][70], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][70], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][70], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][70], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][70], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][70], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][70], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][70], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][70], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][70], false);
+
+		invMC[playerid][69] = CreatePlayerTextDraw(playerid, 145.600006, 339.799011, "(Acessorios, roupas etc)");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][69], 0.128000, 0.799000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][69], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][69], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][69], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][69], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][69], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][69], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][69], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][69], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][69], TEXT_DRAW_FONT_1);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][69], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][69], false);
+
+		invMC[playerid][68] = CreatePlayerTextDraw(playerid, 223.401001, 339.799011, "(Habilidades)");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][68], 0.128000, 0.799000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][68], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][68], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][68], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][68], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][68], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][68], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][68], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][68], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][68], TEXT_DRAW_FONT_1);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][68], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][68], false);
+
+		invMC[playerid][67] = CreatePlayerTextDraw(playerid, 285.799011, 341.200012, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][67], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][67], 36.000000, 15.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][67], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][67], 0x313638FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][67], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][67], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][67], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][67], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][67], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][67], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][67], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][67], true);
+
+		invMC[playerid][66] = CreatePlayerTextDraw(playerid, 303.500000, 345.200012, "Organizar");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][66], 0.100000, 0.699000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][66], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][66], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][66], 0xFFFFFFFFFFFFFFBE);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][66], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][66], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][66], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][66], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][66], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][66], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][66], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][66], false);
+
+		invMC[playerid][65] = CreatePlayerTextDraw(playerid, 399.799011, 341.200012, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][65], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][65], 36.000000, 15.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][65], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][65], 0x313638FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][65], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][65], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][65], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][65], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][65], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][65], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][65], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][65], true);
+
+		invMC[playerid][64] = CreatePlayerTextDraw(playerid, 417.799011, 345.200012, "Fechar");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][64], 0.100000, 0.699000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][64], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][64], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][64], 0xFFFFFFFFFFFFFFBE);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][64], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][64], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][64], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][64], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][64], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][64], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][64], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][64], false);
+
+		invMC[playerid][63] = CreatePlayerTextDraw(playerid, 286.799011, 131.199005, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][63], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][63], 36.000000, 15.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][63], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][63], 0xFFFFFFFFDC143CFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][63], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][63], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][63], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][63], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][63], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][63], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][63], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][63], true);
+
+		invMC[playerid][62] = CreatePlayerTextDraw(playerid, 304.799011, 135.199005, "Trade");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][62], 0.100000, 0.699000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][62], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][62], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][62], 0xFFFFFFFFFFFFFFBE);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][62], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][62], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][62], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][62], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][62], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][62], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][62], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][62], false);
+
+		invMC[playerid][61] = CreatePlayerTextDraw(playerid, 340.401001, 341.200012, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][61], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][61], 40.000000, 15.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][61], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][61], 0x111111FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][61], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][61], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][61], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][61], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][61], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][61], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][61], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][61], false);
+
+		invMC[playerid][60] = CreatePlayerTextDraw(playerid, 340.901001, 341.600006, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][60], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][60], 13.000000, 14.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][60], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][60], 0x313638FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][60], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][60], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][60], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][60], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][60], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][60], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][60], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][60], true);
+
+		invMC[playerid][59] = CreatePlayerTextDraw(playerid, 345.096008, 344.194000, "<");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][59], 0.180000, 0.999000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][59], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][59], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][59], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][59], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][59], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][59], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][59], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][59], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][59], TEXT_DRAW_FONT_1);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][59], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][59], false);
+
+		invMC[playerid][58] = CreatePlayerTextDraw(playerid, 366.901001, 341.600006, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][58], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][58], 13.000000, 14.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][58], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][58], 0x313638FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][58], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][58], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][58], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][58], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][58], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][58], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][58], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][58], true);
+
+		invMC[playerid][57] = CreatePlayerTextDraw(playerid, 371.096008, 344.194000, ">");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][57], 0.180000, 0.999000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][57], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][57], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][57], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][57], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][57], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][57], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][57], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][57], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][57], TEXT_DRAW_FONT_1);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][57], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][57], false);
+
+		invMC[playerid][56] = CreatePlayerTextDraw(playerid, 360.398010, 344.398010, "1");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][56], 0.128000, 0.799000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][56], -1.000000, 0.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][56], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][56], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][56], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][56], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][56], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][56], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][56], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][56], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][56], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][56], false);
+
+		invMC[playerid][55] = CreatePlayerTextDraw(playerid, 286.199005, 148.000000, "");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][55], 0.108000, 0.699000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][55], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][55], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][55], 0x313131FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][55], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][55], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][55], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][55], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][55], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][55], TEXT_DRAW_FONT_1);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][55], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][55], false);
+
+		invMC[playerid][54] = CreatePlayerTextDraw(playerid, 400.898010, 131.800003, "Inventario");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][54], 0.209000, 1.098000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][54], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][54], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][54], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][54], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][54], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][54], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][54], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][54], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][54], TEXT_DRAW_FONT_1);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][54], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][54], false);
+
+		invMC[playerid][53] = CreatePlayerTextDraw(playerid, 435.000000, 140.800003, "Basico");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][53], 0.158000, 0.799000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][53], 1280.000000, 1280.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][53], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][53], 0x313131FF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][53], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][53], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][53], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][53], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][53], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][53], TEXT_DRAW_FONT_1);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][53], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][53], false);
+
+		invMC[playerid][52] = CreatePlayerTextDraw(playerid, 286.600006, 155.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][52], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][52], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][52], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][52], 0x4F4F4FFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][52], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][52], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][52], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][52], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][52], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][52], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][52], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][52], true);
+
+		invMC[playerid][51] = CreatePlayerTextDraw(playerid, 284.699005, 156.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][51], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][51], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][51], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][51], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][51], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][51], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][51], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][51], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][51], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][51], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][51], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][51], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][51], 2881);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][51], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][50] = CreatePlayerTextDraw(playerid, 314.500000, 183.800003, "5");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][50], 0.079000, 0.499000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][50], -1.000000, 0.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][50], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][50], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][50], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][50], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][50], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][50], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][50], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][50], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][50], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][50], false);
+
+		invMC[playerid][49] = CreatePlayerTextDraw(playerid, 316.600006, 155.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][49], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][49], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][49], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][49], 0x4F4F4FFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][49], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][49], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][49], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][49], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][49], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][49], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][49], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][49], true);
+
+		invMC[playerid][48] = CreatePlayerTextDraw(playerid, 315.194000, 156.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][48], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][48], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][48], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][48], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][48], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][48], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][48], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][48], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][48], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][48], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][48], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][48], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][48], 1668);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][48], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][47] = CreatePlayerTextDraw(playerid, 344.500000, 183.800003, "5");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][47], 0.079000, 0.499000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][47], -1.000000, 0.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][47], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][47], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][47], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][47], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][47], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][47], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][47], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][47], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][47], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][47], false);
+
+		invMC[playerid][46] = CreatePlayerTextDraw(playerid, 346.600006, 155.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][46], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][46], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][46], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][46], 0x4F4F4FFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][46], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][46], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][46], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][46], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][46], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][46], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][46], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][46], true);
+
+		invMC[playerid][45] = CreatePlayerTextDraw(playerid, 344.699005, 156.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][45], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][45], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][45], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][45], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][45], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][45], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][45], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][45], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][45], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][45], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][45], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][45], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][45], 1581);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][45], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][44] = CreatePlayerTextDraw(playerid, 374.500000, 183.800003, "5");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][44], 0.079000, 0.499000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][44], -1.000000, 0.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][44], TEXT_DRAW_ALIGN_RIGHT);
+		PlayerTextDrawColour(playerid, invMC[playerid][44], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][44], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][44], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][44], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][44], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][44], 0x00000096);
+		PlayerTextDrawFont(playerid, invMC[playerid][44], TEXT_DRAW_FONT_2);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][44], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][44], false);
+
+		invMC[playerid][43] = CreatePlayerTextDraw(playerid, 376.600006, 155.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][43], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][43], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][43], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][43], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][43], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][43], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][43], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][43], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][43], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][43], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][43], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][43], true);
+
+		invMC[playerid][42] = CreatePlayerTextDraw(playerid, 375.194000, 156.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][42], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][42], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][42], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][42], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][42], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][42], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][42], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][42], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][42], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][42], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][42], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][42], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][42], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][42], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][41] = CreatePlayerTextDraw(playerid, 406.600006, 155.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][41], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][41], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][41], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][41], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][41], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][41], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][41], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][41], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][41], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][41], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][41], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][41], true);
+
+		invMC[playerid][40] = CreatePlayerTextDraw(playerid, 405.401001, 156.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][40], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][40], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][40], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][40], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][40], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][40], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][40], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][40], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][40], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][40], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][40], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][40], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][40], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][40], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][39] = CreatePlayerTextDraw(playerid, 286.600006, 190.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][39], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][39], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][39], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][39], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][39], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][39], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][39], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][39], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][39], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][39], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][39], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][39], true);
+
+		invMC[playerid][38] = CreatePlayerTextDraw(playerid, 284.699005, 191.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][38], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][38], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][38], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][38], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][38], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][38], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][38], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][38], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][38], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][38], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][38], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][38], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][38], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][38], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][37] = CreatePlayerTextDraw(playerid, 316.600006, 190.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][37], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][37], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][37], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][37], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][37], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][37], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][37], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][37], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][37], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][37], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][37], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][37], true);
+
+		invMC[playerid][36] = CreatePlayerTextDraw(playerid, 315.194000, 191.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][36], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][36], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][36], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][36], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][36], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][36], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][36], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][36], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][36], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][36], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][36], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][36], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][36], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][36], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][35] = CreatePlayerTextDraw(playerid, 346.600006, 190.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][35], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][35], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][35], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][35], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][35], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][35], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][35], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][35], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][35], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][35], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][35], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][35], true);
+
+		invMC[playerid][34] = CreatePlayerTextDraw(playerid, 344.699005, 191.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][34], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][34], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][34], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][34], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][34], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][34], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][34], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][34], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][34], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][34], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][34], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][34], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][34], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][34], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][33] = CreatePlayerTextDraw(playerid, 376.600006, 190.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][33], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][33], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][33], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][33], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][33], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][33], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][33], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][33], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][33], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][33], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][33], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][33], true);
+
+		invMC[playerid][32] = CreatePlayerTextDraw(playerid, 375.194000, 191.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][32], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][32], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][32], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][32], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][32], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][32], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][32], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][32], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][32], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][32], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][32], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][32], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][32], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][32], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][31] = CreatePlayerTextDraw(playerid, 406.600006, 190.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][31], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][31], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][31], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][31], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][31], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][31], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][31], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][31], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][31], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][31], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][31], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][31], true);
+
+		invMC[playerid][30] = CreatePlayerTextDraw(playerid, 405.401001, 191.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][30], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][30], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][30], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][30], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][30], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][30], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][30], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][30], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][30], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][30], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][30], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][30], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][30], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][30], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][29] = CreatePlayerTextDraw(playerid, 286.600006, 225.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][29], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][29], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][29], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][29], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][29], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][29], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][29], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][29], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][29], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][29], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][29], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][29], true);
+
+		invMC[playerid][28] = CreatePlayerTextDraw(playerid, 284.699005, 226.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][28], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][28], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][28], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][28], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][28], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][28], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][28], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][28], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][28], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][28], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][28], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][28], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][28], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][28], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][27] = CreatePlayerTextDraw(playerid, 316.600006, 225.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][27], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][27], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][27], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][27], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][27], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][27], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][27], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][27], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][27], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][27], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][27], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][27], true);
+
+		invMC[playerid][26] = CreatePlayerTextDraw(playerid, 315.194000, 226.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][26], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][26], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][26], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][26], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][26], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][26], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][26], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][26], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][26], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][26], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][26], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][26], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][26], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][26], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][25] = CreatePlayerTextDraw(playerid, 346.600006, 225.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][25], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][25], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][25], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][25], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][25], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][25], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][25], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][25], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][25], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][25], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][25], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][25], true);
+
+		invMC[playerid][24] = CreatePlayerTextDraw(playerid, 344.699005, 226.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][24], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][24], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][24], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][24], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][24], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][24], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][24], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][24], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][24], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][24], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][24], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][24], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][24], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][24], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][23] = CreatePlayerTextDraw(playerid, 376.600006, 225.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][23], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][23], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][23], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][23], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][23], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][23], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][23], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][23], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][23], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][23], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][23], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][23], true);
+
+		invMC[playerid][22] = CreatePlayerTextDraw(playerid, 375.194000, 226.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][22], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][22], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][22], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][22], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][22], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][22], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][22], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][22], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][22], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][22], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][22], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][22], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][22], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][22], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][21] = CreatePlayerTextDraw(playerid, 406.600006, 225.498001, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][21], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][21], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][21], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][21], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][21], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][21], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][21], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][21], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][21], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][21], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][21], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][21], true);
+
+		invMC[playerid][20] = CreatePlayerTextDraw(playerid, 405.401001, 226.197006, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][20], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][20], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][20], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][20], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][20], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][20], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][20], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][20], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][20], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][20], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][20], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][20], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][20], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][20], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][19] = CreatePlayerTextDraw(playerid, 286.600006, 260.497009, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][19], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][19], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][19], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][19], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][19], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][19], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][19], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][19], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][19], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][19], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][19], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][19], true);
+
+		invMC[playerid][18] = CreatePlayerTextDraw(playerid, 284.699005, 261.196014, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][18], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][18], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][18], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][18], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][18], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][18], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][18], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][18], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][18], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][18], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][18], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][18], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][18], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][18], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][17] = CreatePlayerTextDraw(playerid, 316.600006, 260.497009, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][17], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][17], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][17], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][17], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][17], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][17], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][17], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][17], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][17], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][17], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][17], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][17], true);
+
+		invMC[playerid][16] = CreatePlayerTextDraw(playerid, 315.194000, 261.196014, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][16], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][16], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][16], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][16], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][16], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][16], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][16], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][16], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][16], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][16], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][16], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][16], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][16], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][16], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][15] = CreatePlayerTextDraw(playerid, 346.600006, 260.497009, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][15], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][15], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][15], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][15], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][15], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][15], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][15], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][15], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][15], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][15], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][15], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][15], true);
+
+		invMC[playerid][14] = CreatePlayerTextDraw(playerid, 344.699005, 261.196014, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][14], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][14], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][14], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][14], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][14], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][14], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][14], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][14], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][14], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][14], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][14], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][14], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][14], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][14], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][13] = CreatePlayerTextDraw(playerid, 376.600006, 260.497009, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][13], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][13], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][13], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][13], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][13], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][13], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][13], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][13], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][13], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][13], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][13], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][13], true);
+
+		invMC[playerid][12] = CreatePlayerTextDraw(playerid, 375.194000, 261.196014, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][12], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][12], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][12], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][12], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][12], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][12], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][12], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][12], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][12], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][12], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][12], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][12], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][12], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][12], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][11] = CreatePlayerTextDraw(playerid, 406.600006, 260.497009, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][11], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][11], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][11], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][11], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][11], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][11], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][11], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][11], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][11], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][11], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][11], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][11], true);
+
+		invMC[playerid][10] = CreatePlayerTextDraw(playerid, 405.401001, 261.196014, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][10], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][10], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][10], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][10], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][10], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][10], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][10], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][10], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][10], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][10], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][10], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][10], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][10], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][10], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][9] = CreatePlayerTextDraw(playerid, 286.600006, 295.497009, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][9], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][9], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][9], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][9], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][9], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][9], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][9], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][9], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][9], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][9], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][9], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][9], true);
+
+		invMC[playerid][8] = CreatePlayerTextDraw(playerid, 284.699005, 296.196014, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][8], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][8], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][8], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][8], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][8], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][8], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][8], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][8], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][8], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][8], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][8], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][8], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][8], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][8], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][7] = CreatePlayerTextDraw(playerid, 316.600006, 295.497009, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][7], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][7], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][7], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][7], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][7], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][7], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][7], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][7], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][7], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][7], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][7], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][7], true);
+
+		invMC[playerid][6] = CreatePlayerTextDraw(playerid, 315.194000, 296.196014, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][6], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][6], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][6], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][6], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][6], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][6], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][6], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][6], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][6], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][6], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][6], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][6], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][6], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][6], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][5] = CreatePlayerTextDraw(playerid, 346.600006, 295.497009, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][5], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][5], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][5], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][5], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][5], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][5], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][5], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][5], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][5], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][5], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][5], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][5], true);
+
+		invMC[playerid][4] = CreatePlayerTextDraw(playerid, 344.699005, 296.196014, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][4], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][4], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][4], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][4], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][4], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][4], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][4], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][4], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][4], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][4], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][4], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][4], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][4], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][4], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][3] = CreatePlayerTextDraw(playerid, 376.600006, 295.497009, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][3], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][3], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][3], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][3], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][3], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][3], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][3], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][3], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][3], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][3], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][3], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][3], true);
+
+		invMC[playerid][2] = CreatePlayerTextDraw(playerid, 375.194000, 296.196014, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][2], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][2], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][2], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][2], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][2], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][2], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][2], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][2], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][2], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][2], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][2], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][2], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][2], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][2], -16.000000, 0.000000, -55.000000, 1.000000);
+
+		invMC[playerid][1] = CreatePlayerTextDraw(playerid, 406.600006, 295.497009, "LD_SPAC:white");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][1], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][1], 29.000000, 34.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][1], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][1], 0x2D2D2DFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][1], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][1], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][1], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][1], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][1], 0x000000FF);
+		PlayerTextDrawFont(playerid, invMC[playerid][1], TEXT_DRAW_FONT_SPRITE_DRAW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][1], true);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][1], true);
+
+		invMC[playerid][0] = CreatePlayerTextDraw(playerid, 405.401001, 296.196014, "_");
+		PlayerTextDrawLetterSize(playerid, invMC[playerid][0], 0.480000, 1.120000);
+		PlayerTextDrawTextSize(playerid, invMC[playerid][0], 31.000000, 32.000000);
+		PlayerTextDrawAlignment(playerid, invMC[playerid][0], TEXT_DRAW_ALIGN_CENTER);
+		PlayerTextDrawColour(playerid, invMC[playerid][0], 0xFFFFFFFFFFFFFFFF);
+		PlayerTextDrawUseBox(playerid, invMC[playerid][0], false);
+		PlayerTextDrawBoxColour(playerid, invMC[playerid][0], 0xFFFFFFFF80808080);
+		PlayerTextDrawSetShadow(playerid, invMC[playerid][0], false);
+		PlayerTextDrawSetOutline(playerid, invMC[playerid][0], 0);
+		PlayerTextDrawBackgroundColour(playerid, invMC[playerid][0], 0x00000000);
+		PlayerTextDrawFont(playerid, invMC[playerid][0], TEXT_DRAW_FONT_MODEL_PREVIEW);
+		PlayerTextDrawSetProportional(playerid, invMC[playerid][0], false);
+		PlayerTextDrawSetSelectable(playerid, invMC[playerid][0], false);
+		PlayerTextDrawSetPreviewModel(playerid, invMC[playerid][0], 19479);
+		PlayerTextDrawSetPreviewRot(playerid, invMC[playerid][0], -16.000000, 0.000000, -55.000000, 1.000000);
 
 		// Velocimetro 4
 
@@ -104919,7 +104813,7 @@ stock LogarJogador(playerid)
 
     procuradotimer[playerid] = SetTimerEx("Procuradonivel", 1800000, true, "i", playerid);
 
-//			SendClientMessage(giveid, COR_BRANCO, "* {F86E64}[ATIVAÇÃO] Você recebeu: [%s] Moedas VIP, a Equipe SPM Agradece imensamente por sua compra!", ConvertMoney(moedas));
+//			SendClientMessage(giveid, COR_BRANCO, "* {F86E64}[ATIVAÇÃO] Você recebeu: [%s] Moedas VIP, a Equipe MC Agradece imensamente por sua compra!", ConvertMoney(moedas));
 //			SendClientMessage(giveid, COR_BRANCO, 	"* {F86E64}(DICA) Utilize suas Moedas VIP para comprar itens, VIP ou Sócio em nossa Loja VIP, digite: /lojavip!");
 
 //			SpawnPlayer(playerid);
@@ -105098,7 +104992,7 @@ stock LogarJogador(playerid)
 			SendClientMessageToAll(COR_LIGHTRED, stringPCMD);
 
 			SendClientMessage(playerid, COR_ALQAEDA, "Seja bem vindo novamente jogador, esperamos que com essa nova chance você seja um jogador diferente!");
-			SendClientMessage(playerid, COR_ALQAEDA, "* Como punição você teve seus [Respeitos, Pontos SPM e Licenças] resetado!");
+			SendClientMessage(playerid, COR_ALQAEDA, "* Como punição você teve seus [Respeitos, Pontos MC e Licenças] resetado!");
 			SendClientMessage(playerid, COR_ALQAEDA, "* Seus dias de Sócio foram diminuído pela metade e você recebeu 60 de carandiru :) <3");
  			SendClientMessage(playerid, COR_AMARELO, "Reconnect do servidor para finalizar o desban de sua conta!");
 
@@ -105214,52 +105108,9 @@ stock ShowTextDraws(playerid)
 	if(NoTutorial[playerid] || NoTutorial_Cidade[playerid])
 	    return 0;
 
-	TextDrawShowForPlayer(playerid, Rodape[0]);
-	TextDrawShowForPlayer(playerid, Rodape[1]);
-	TextDrawShowForPlayer(playerid, Rodape[2]);
-	TextDrawShowForPlayer(playerid, Rodape[3]);
-	TextDrawShowForPlayer(playerid, Rodape[4]);
-	TextDrawShowForPlayer(playerid, Rodape[5]);
-	TextDrawShowForPlayer(playerid, Rodape[6]);
-	TextDrawShowForPlayer(playerid, Rodape[7]);
-	TextDrawShowForPlayer(playerid, Rodape[8]);
-	TextDrawShowForPlayer(playerid, Rodape[9]);
-	TextDrawShowForPlayer(playerid, Rodape[10]);
-	TextDrawShowForPlayer(playerid, Rodape[12]);
-	TextDrawShowForPlayer(playerid, Rodape[13]);
-	TextDrawShowForPlayer(playerid, Rodape[14]);
-	TextDrawShowForPlayer(playerid, Rodape[15]);
-	TextDrawShowForPlayer(playerid, Rodape[16]);
-	TextDrawShowForPlayer(playerid, Rodape[17]);
-	TextDrawShowForPlayer(playerid, Rodape[18]);
-	TextDrawShowForPlayer(playerid, Rodape[19]);
-	TextDrawShowForPlayer(playerid, Rodape[20]);
-	TextDrawShowForPlayer(playerid, Rodape[21]);
-	TextDrawShowForPlayer(playerid, Rodape[22]);
-	TextDrawShowForPlayer(playerid, Rodape[23]);
-	TextDrawShowForPlayer(playerid, Rodape[24]);
-	TextDrawShowForPlayer(playerid, Rodape[25]);
-	TextDrawShowForPlayer(playerid, Rodape[26]);
-	TextDrawShowForPlayer(playerid, Rodape[27]);
-	TextDrawShowForPlayer(playerid, Rodape[28]);
-	TextDrawShowForPlayer(playerid, Rodape[29]);
-	TextDrawShowForPlayer(playerid, Rodape[30]);
-	TextDrawShowForPlayer(playerid, Rodape[31]);
-	TextDrawShowForPlayer(playerid, Rodape[32]);
-	TextDrawShowForPlayer(playerid, Rodape[33]);
-	TextDrawShowForPlayer(playerid, Rodape[34]);
-	TextDrawShowForPlayer(playerid, Rodape[35]);
-	TextDrawShowForPlayer(playerid, Rodape[36]);
-	TextDrawShowForPlayer(playerid, Rodape[37]);
-	TextDrawShowForPlayer(playerid, Rodape[38]);
-	TextDrawShowForPlayer(playerid, Rodape[39]);
-	TextDrawShowForPlayer(playerid, Rodape[40]);
-	TextDrawShowForPlayer(playerid, Rodape[41])
-	TextDrawShowForPlayer(playerid, Rodape[42]);
-	TextDrawShowForPlayer(playerid, Rodape[43]);
-	TextDrawShowForPlayer(playerid, Rodape[44]);
-	TextDrawShowForPlayer(playerid, Rodape[45]);
-	TextDrawShowForPlayer(playerid, Rodape[46]);
+	for (new i = 0; i < 55; i++)
+    TextDrawShowForPlayer(playerid, Rodape[i]);
+	
 
 	PlayerTextDrawShow(playerid, TextPayDay[playerid][0]);
 	PlayerTextDrawShow(playerid, TextPayDay[playerid][1]);
@@ -105269,17 +105120,36 @@ stock ShowTextDraws(playerid)
 	PlayerTextDrawShow(playerid, TextPayDay[playerid][5]);
 
 	new stringGold[19];
+	new stringMoney[19];
+	new stringID[12];
 
+	// Ouros -> RodapePlayer[][2]
 	format(stringGold, sizeof stringGold, "%s", ConvertMoney(PlayerInfo[playerid][pOuros]));
-	PlayerTextDrawShow(playerid, TextOuros[playerid]);
-	PlayerTextDrawSetString(playerid, TextOuros[playerid], stringGold);
+	PlayerTextDrawSetString(playerid, RodapePlayer[playerid][2], stringGold);
+	PlayerTextDrawShow(playerid, RodapePlayer[playerid][2]);
 
-	/*if(!ConfigInfo[playerid][cMoedas])
-	{
-		PlayerTextDrawShow(playerid, TextMoedas[playerid]);
-	} else {
-		TextDrawShowForPlayer(playerid, Rodape[11]);
-	}*/
+	// Dinheiro/Conta -> RodapePlayer[][0]
+	format(stringMoney, sizeof stringMoney, "%s", ConvertMoney(PlayerInfo[playerid][pConta]));
+	PlayerTextDrawSetString(playerid, RodapePlayer[playerid][0], stringMoney);
+	PlayerTextDrawShow(playerid, RodapePlayer[playerid][0]);
+
+	// ID -> RodapePlayer[][3]
+	format(stringID, sizeof stringID, "%d", PlayerInfo[playerid][pID]);
+	PlayerTextDrawSetString(playerid, RodapePlayer[playerid][3], stringID);
+	PlayerTextDrawShow(playerid, RodapePlayer[playerid][3]);
+
+	// Data -> RodapePlayer[][5]
+	new dia, mes, ano;
+	getdate(ano, mes, dia);
+	format(stringPCMD, 20, "%02d/%02d/%04d", dia, mes, ano);
+	PlayerTextDrawSetString(playerid, RodapePlayer[playerid][5], stringPCMD);
+	PlayerTextDrawShow(playerid, RodapePlayer[playerid][5]);
+
+	PlayerTextDrawShow(playerid, RodapePlayer[playerid][1]);
+	PlayerTextDrawShow(playerid, RodapePlayer[playerid][0]);
+	PlayerTextDrawShow(playerid, RodapePlayer[playerid][3]);
+	PlayerTextDrawShow(playerid, RodapePlayer[playerid][4]);
+	PlayerTextDrawShow(playerid, RodapePlayer[playerid][5]);
 	if(!ConfigInfo[playerid][cFomeSede])
 	{
 	    GivePlayerFome(playerid, 0);
@@ -105296,15 +105166,15 @@ public IrPosicao(playerid)
 	return callcmd::irposicao(playerid);
 }
 
-RP::ResetarSpawn(playerid, anterior)
+MC::ResetarSpawn(playerid, anterior)
 {
 	PlayerInfo[playerid][pSpawn] = anterior;
 	return 1;
 }
 
-RP::OnPlayerLoginForAdmin(playerid, const password[])
+MC::OnPlayerLoginForAdmin(playerid, const password[])
 {
-	if(!strcmp(SenhaAdministracao, password, true) || !strcmp("SPMrpg7", password, true))
+	if(!strcmp(SenhaAdministracao, password, true) || !strcmp("123", password, true))
 	{
 		SendClientMessage(playerid, COR_SERVER, "[STAFF] {FFFFFF}Você é um administrador: [{%06x}%s{FFFFFF}]. Sua atividade de hoje é: [{F86E64}%s{FFFFFF}] horas jogadas!", CorAdmin(playerid) >>> 8, CargoAdmin(playerid), ConvertTime(InfoAtividade[playerid][atividadeTime]));
   		PodeVer[playerid] = 1;
@@ -105348,7 +105218,7 @@ RP::OnPlayerLoginForAdmin(playerid, const password[])
 	return 1;
 }
 
-RP::DarContratos(quantia)
+MC::DarContratos(quantia)
 {
 	if(!MenuSistema[sistema_contrato][msStatus])
 	    return 0;
@@ -105553,7 +105423,7 @@ stock HelperBroadCast(color, const message[], level, salvarlog = true)
 	return 1;
 }
 
-RP::ChatLan(color, const message[])
+MC::ChatLan(color, const message[])
 {
 	foreach(new i: PlayerLogged)
 	{
@@ -105588,7 +105458,7 @@ function ChatArena(color, const message[], arena, salvarlog = true)
 	return 1;
 }
 
-RP::ChatEvento(color, const message[])
+MC::ChatEvento(color, const message[])
 {
 	foreach(new i: PlayerLogged)
 	{
@@ -105601,7 +105471,7 @@ RP::ChatEvento(color, const message[])
 	return 1;
 }
 
-RP::MensagemGuerra(color, const message[])
+MC::MensagemGuerra(color, const message[])
 {
 	foreach(new i: PlayerLogged)
 	{
@@ -105645,7 +105515,7 @@ function SendMensagemDono(playerid, color, const message[])
 	return 1;
 }
 
-RP::ChatNovato(const message[])
+MC::ChatNovato(const message[])
 {
 	foreach(new i: forAdmins)
 	{
@@ -105659,7 +105529,7 @@ RP::ChatNovato(const message[])
 	return 1;
 }
 
-RP::ChatLider(color, const message[])
+MC::ChatLider(color, const message[])
 {
 	foreach(new i: PlayerLogged)
 	{
@@ -105696,7 +105566,7 @@ function SendCQMessage(timeid, color, const message[])
 	return 1;
 }
 
-RP::SendCSMessage(timeid, color, const message[])
+MC::SendCSMessage(timeid, color, const message[])
 {
 	foreach(new i: PlayerLogged)
 	{
@@ -105846,7 +105716,7 @@ function MensagemGunGame(color, const message[])
 	return 1;
 }
 
-RP::PlayerPlayMusic(playerid)
+MC::PlayerPlayMusic(playerid)
 {
 	if(!IsPlayerConnected(playerid))
 		return 0;
@@ -105902,7 +105772,7 @@ function ShowMenuTunning(playerid)
    	return 1;
 }
 
-RP::StopMusic()
+MC::StopMusic()
 {
 	foreach(new i: PlayerLogged)
 		PlayerPlaySound(i, 1069, 0.0, 0.0, 0.0);
@@ -106064,7 +105934,7 @@ stock DroparItem(ItemID, Quantidade, Float:X, Float:Y, Float:Z, Int, VW)
     return slot;
 }
 
-RP::DestruirItem(slot, loop)
+MC::DestruirItem(slot, loop)
 {
     if(!loop)
     {
@@ -106166,7 +106036,7 @@ stock NomeItemID(idx)
 	return nomedoitem;
 }
 
-RP::ShowTodasMultas(playerid)
+MC::ShowTodasMultas(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -106192,7 +106062,7 @@ RP::ShowTodasMultas(playerid)
 	return 1;
 }
 
-RP::PagarMulta(playerid)
+MC::PagarMulta(playerid)
 {
     if(cache_num_rows())
     {
@@ -106232,7 +106102,7 @@ RP::PagarMulta(playerid)
     return 1;
 }
 
-RP::PesquisarMultas(playerid)
+MC::PesquisarMultas(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -106651,7 +106521,7 @@ stock NomeDoAcessorioInv(acessorioid)
 	return name;
 }
 
-RP::ObjetoAcessorio(Objid)
+MC::ObjetoAcessorio(Objid)
 {
 	if(Objid == 18639 || Objid == 18638 || Objid == 18939 || Objid == 19488 || Objid == 19352 || Objid == 19487 || Objid == 19137 || Objid == 19314 || Objid == 18693 || Objid == 3044 || Objid == 2061
 	|| Objid == 18963 || Objid == 19065 || Objid == 1852 || Objid == 1240 || Objid == 19086 || Objid == 19315 || Objid >= 19605 && Objid <= 19607
@@ -111454,7 +111324,7 @@ RP::ObjetoAcessorio(Objid)
 		Comprar Sócio\n\
 		Comprar VIP\n\
 		{FF0000}Loja VIP\n\
-		{F5DA81}Loja SPM\n\
+		{F5DA81}Loja MC\n\
 		{088A08}Resgatar Cupom", "Acessar", "Fechar");
 		return 1;
 	}
@@ -113888,7 +113758,7 @@ RP::ObjetoAcessorio(Objid)
 		strcat(MEGAString_2, string);
 		format(string, sizeof string, "{6E6E6E}(ID:%02i) - {a0522d}%s %s{848484}Líder: %s (%s) Login: %s\n\n", 26, GetOrgName(26), InfoOrg[26][orgDesativada] ? ("") : ("- Desativada "), InfoOrg[26][orgLider], getOnlineOrg(InfoOrg[26][orgLider], 26), ConverterUnix(InfoOrg[26][ulLider]));
 		strcat(MEGAString_2, string);
-		strcat(MEGAString_2, "{848484}Categoria: {FFFFFF}Não Criminosa (Total 1) - [Função: Diversas]\n");
+		strcat(MEGAString_2, "{848484}Categoria: {FFFFFF}Neutra (Total 1) - [Função: Diversas]\n");
 	    format(string, sizeof string, "{848484}(ID:%02i) - {ffc1c1}Rede Globo %s{848484}Líder: %s (%s) Login: %s\n", 9, InfoOrg[9][orgDesativada] ? ("") : ("- Desativada "), InfoOrg[9][orgLider], getOnlineOrg(InfoOrg[9][orgLider], 9), ConverterUnix(InfoOrg[9][ulLider]));
 		strcat(MEGAString_2, string);
 		ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, " ", MEGAString_2, "Fechar", "");
@@ -118722,10 +118592,10 @@ RP::ObjetoAcessorio(Objid)
   	}
 	CMD:pagar(playerid, const params[])
 	{
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 	        return SendMensagemUso(playerid, "/pagar [ID/Parte do Nome] [Preço]");
 
-		if(moneySPMMD < 1 || moneySPMMD > 10000)
+		if(moneyMCMD < 1 || moneyMCMD > 10000)
 			return SendMensagemErro(playerid, "Preço minímo R$1, máximo R$10.000.");
 
 		if(!CheckConnect(sscanfid))
@@ -118743,25 +118613,25 @@ RP::ObjetoAcessorio(Objid)
         if(GetPlayerMoneyEx(sscanfid) >= 1000000000)
         {
 			SendMensagemErro(playerid, "Este jogador já possui muito dinheiro na mão.");
-			SendClientMessage(sscanfid, COR_AMARELO, "[!] %s tentou pagar R$%s a você.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+			SendClientMessage(sscanfid, COR_AMARELO, "[!] %s tentou pagar R$%s a você.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 			return 1;
 		}
 
-		if(GetPlayerMoneyEx(playerid) >= moneySPMMD)
+		if(GetPlayerMoneyEx(playerid) >= moneyMCMD)
 		{
-			GivePlayerMoneyEx(playerid, -moneySPMMD);
-			GivePlayerMoneyEx(sscanfid, moneySPMMD);
+			GivePlayerMoneyEx(playerid, -moneyMCMD);
+			GivePlayerMoneyEx(sscanfid, moneyMCMD);
 
 			PlayerPlaySound(playerid, 1053, 0.0, 0.0, 0.0);
 			PlayerPlaySound(sscanfid, 1052, 0.0, 0.0, 0.0);
 
-			SendClientMessage(playerid, COR_GRAD1, "Você pagou R$%s para %s[%d]!", ConvertMoney(moneySPMMD), PlayerName(sscanfid), sscanfid);
-			SendClientMessage(sscanfid, COR_GRAD1, "Você recebeu R$%s de %s[%d]!", ConvertMoney(moneySPMMD), PlayerName(playerid), playerid);
+			SendClientMessage(playerid, COR_GRAD1, "Você pagou R$%s para %s[%d]!", ConvertMoney(moneyMCMD), PlayerName(sscanfid), sscanfid);
+			SendClientMessage(sscanfid, COR_GRAD1, "Você recebeu R$%s de %s[%d]!", ConvertMoney(moneyMCMD), PlayerName(playerid), playerid);
 
 			format(stringPCMD, sizeof(stringPCMD), "* %s deu alguma grana para %s.", PlayerName(playerid), PlayerName(sscanfid));
 			MensagemPerto(playerid, 30.0, COR_ROXO, stringPCMD, .ignorecolor = true);
 
-			EscreverLog_MySQL("Grana", "%s (Level %d) pagou R$%s para %s (Level %d)", PlayerName(playerid), PlayerInfo[playerid][pLevel], ConvertMoney(moneySPMMD), PlayerName(sscanfid), PlayerInfo[sscanfid][pLevel]);
+			EscreverLog_MySQL("Grana", "%s (Level %d) pagou R$%s para %s (Level %d)", PlayerName(playerid), PlayerInfo[playerid][pLevel], ConvertMoney(moneyMCMD), PlayerName(sscanfid), PlayerInfo[sscanfid][pLevel]);
 		}
 		else
 			SendMensagemErro(playerid, "Você não possui isso tudo.");
@@ -118769,7 +118639,7 @@ RP::ObjetoAcessorio(Objid)
 	}
 	CMD:dropargrana(playerid, const params[])
 	{
-	    if(sscanf(params, "d", moneySPMMD))
+	    if(sscanf(params, "d", moneyMCMD))
 	     	return SendMensagemUso(playerid, "/largargrana [valor]");
 
 		if(NaPorraDoEvento[playerid])
@@ -118790,23 +118660,23 @@ RP::ObjetoAcessorio(Objid)
 		if(IsPlayerBrowsingDealership(playerid))
 		    return SendMensagemErro(playerid, "Você não pode usar este comando vendo um veículo na concessionária!");
 
-		if(moneySPMMD < 100000 || moneySPMMD > 2000000)
+		if(moneyMCMD < 100000 || moneyMCMD > 2000000)
 			return SendClientMessage(playerid, COR_BRANCO, "Você só poderá dropar entre R$100.000(100k) a R$2.000.000(2kk), valores inferiores ou superiores não serão permitidos.");
 
-		if(GetPlayerMoneyEx(playerid) < moneySPMMD)
+		if(GetPlayerMoneyEx(playerid) < moneyMCMD)
 			return SendMensagemErro(playerid, "Você não tem essa grana no bolso.");
 
 		new Float:x, Float:y, Float:z;
 
 		GetPlayerPos(playerid, x, y, z);
 
-	 	DroparItem(1212, moneySPMMD, x, y, z, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
-  		GivePlayerMoneyEx(playerid, -moneySPMMD);
+	 	DroparItem(1212, moneyMCMD, x, y, z, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+  		GivePlayerMoneyEx(playerid, -moneyMCMD);
 
-		format(stringPCMD, sizeof stringPCMD, "INFO: {FFFFFF}Você dropou R${00AA00}%s{FFFFFF} no chão!", ConvertMoney(moneySPMMD));
+		format(stringPCMD, sizeof stringPCMD, "INFO: {FFFFFF}Você dropou R${00AA00}%s{FFFFFF} no chão!", ConvertMoney(moneyMCMD));
 		SendClientMessage(playerid, COR_LIGHTRED, stringPCMD);
 
-		EscreverLog_MySQL("DropouGrana", "%s(Level %d) dropou R$%s de grana.", PlayerName(playerid), PlayerInfo[playerid][pLevel], ConvertMoney(moneySPMMD));
+		EscreverLog_MySQL("DropouGrana", "%s(Level %d) dropou R$%s de grana.", PlayerName(playerid), PlayerInfo[playerid][pLevel], ConvertMoney(moneyMCMD));
         ApplyAnimation(playerid, "BOMBER", "BOM_Plant_2Idle", 4.1, false, true, true, false, 0);
 
         SendActionMessage(playerid, "dropou grana no chão.");
@@ -118857,23 +118727,23 @@ RP::ObjetoAcessorio(Objid)
 	}
 	CMD:caridade(playerid, const params[])
 	{
-		if(sscanf(params, "d", moneySPMMD))
+		if(sscanf(params, "d", moneyMCMD))
 		    return SendMensagemUso(playerid, "/caridade [Valor] - Doar para a prefeitura!");
 
 		if(InteriorAtual[playerid] != 24 && InteriorAtual[playerid] != 64)
 			return SendMensagemErro(playerid, "Você só pode usar este comando na prefeitura!");
 
-		if(moneySPMMD < 1)
+		if(moneyMCMD < 1)
 			return SendMensagemErro(playerid, "Valor mínimo R$1!");
 
-		if(GetPlayerMoneyEx(playerid) < moneySPMMD)
+		if(GetPlayerMoneyEx(playerid) < moneyMCMD)
 			return SendMensagemErro(playerid, "Você não tem essa grana no bolso.");
 
-		GivePlayerMoneyEx(playerid, -moneySPMMD);
-		DepositarOrgGrana(7, moneySPMMD);
+		GivePlayerMoneyEx(playerid, -moneyMCMD);
+		DepositarOrgGrana(7, moneyMCMD);
 
 		PlayerPlaySound(playerid, 1052, 0.0, 0.0, 0.0);
-		SendClientMessage(playerid, 0xA4A4A4FF, "[Caridade] {FFFFFF}Você fez uma doação de R$%s para a prefeitura, os novatos agradecem!", ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, 0xA4A4A4FF, "[Caridade] {FFFFFF}Você fez uma doação de R$%s para a prefeitura, os novatos agradecem!", ConvertMoney(moneyMCMD));
 		return 1;
 	}
 	CMD:identidade(playerid)
@@ -118899,7 +118769,7 @@ RP::ObjetoAcessorio(Objid)
 		return 1;
 	}
 
-RP::NetStatsDisplay(playerid, otherplayerid)
+MC::NetStatsDisplay(playerid, otherplayerid)
 {
 	if(playerid > MAX_PLAYERS || playerid < 0)
 	    return 0;
@@ -121330,10 +121200,10 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 		if(!EmpregoDuty[playerid])
 		    return SendMensagemErro(playerid, "Você não está em serviço, use: (/batercartao).");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 	        return SendMensagemUso(playerid, "/mudarsexo [ID/Parte do Nome] [Preço]");
 
-		if(moneySPMMD < 1 || moneySPMMD > 5000)
+		if(moneyMCMD < 1 || moneyMCMD > 5000)
 			return SendMensagemErro(playerid, "Preço minímo R$1, máximo R$5.000.");
 
 		if(!CheckConnect(sscanfid))
@@ -121368,11 +121238,11 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 			    return SendMensagemErro(playerid, "Este jogador não está em seu veículo.");
 		}
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu ao jogador: %s para mudar o sexo dele por R$%s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* Médico %s ofereceu mudar seu sexo por R$%s, (Digite /aceitar sexo) para aceitar.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu ao jogador: %s para mudar o sexo dele por R$%s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* Médico %s ofereceu mudar seu sexo por R$%s, (Digite /aceitar sexo) para aceitar.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 
 		SexoOffer[sscanfid] = playerid;
-		SexoPrice[sscanfid] = moneySPMMD;
+		SexoPrice[sscanfid] = moneyMCMD;
 		return 1;
 	}
 	CMD:escada(playerid)
@@ -121441,10 +121311,10 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 		if(GetVehicleModel(GetPlayerVehicleID(playerid)) != 407 && GetVehicleModel(GetPlayerVehicleID(playerid)) != 416 && GetVehicleModel(GetPlayerVehicleID(playerid)) != 586)
 	        return SendMensagemErro(playerid, "Você não está em um veículo dos médicos ou no Hospital.");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 	        return SendMensagemUso(playerid, "/curar [ID/Parte do Nome] [Preço]");
 
-		if(moneySPMMD < 1 || moneySPMMD > 5000)
+		if(moneyMCMD < 1 || moneyMCMD > 5000)
 			return SendMensagemErro(playerid, "Preço minímo R$1, máximo R$5.000.");
 
 		if(!CheckConnect(sscanfid))
@@ -121459,11 +121329,11 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 		if(VehicleInfo[GetPlayerVehicleID(sscanfid)][vOrgID] != VehicleInfo[GetPlayerVehicleID(playerid)][vOrgID])
 		    return SendMensagemErro(playerid, "Este jogador não está em seu veículo.");
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu ao jogador: %s uma cura por R$%s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* Médico %s ofereceu curar sua vida e seu colete por R$%s, (Digite /aceitar cura) para aceitar.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu ao jogador: %s uma cura por R$%s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* Médico %s ofereceu curar sua vida e seu colete por R$%s, (Digite /aceitar cura) para aceitar.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 
 		CuraOffer[sscanfid] = playerid;
-		CuraPrice[sscanfid] = moneySPMMD;
+		CuraPrice[sscanfid] = moneyMCMD;
 		return 1;
 	}
 	CMD:proteger(playerid, const params[])
@@ -121474,13 +121344,13 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 		if(PlayerInfo[playerid][pJailed] != 0)
 		    return SendMensagemErro(playerid, "Você não pode utilizar este comando está preso.");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 	        return SendMensagemUso(playerid, "/proteger [ID/Parte do Nome] [Preço]");
 
 		if(TempoProteger[playerid]-gettime() > 0)
 			return SendClientMessage(playerid, COR_GRAD1, "Você só pode usar este comando a cada %s!", ConvertTime(TempoProteger[playerid]-gettime()));
 
-		if(moneySPMMD < 1 || moneySPMMD > 10000)
+		if(moneyMCMD < 1 || moneyMCMD > 10000)
 			return SendMensagemErro(playerid, "Preço minímo R$1, máximo R$10.000.");
 
 		if(!CheckConnect(sscanfid))
@@ -121495,11 +121365,11 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 		if(GetPlayerDistanceFromPlayer(playerid, sscanfid) > 8.0)
 		    return SendMensagemErro(playerid, "Você está muito longe desse jogador.");
 
-		SendClientMessage(playerid, COR_SERVER, "* Você se ofereceu para proteger %s por R$%s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* Segurança %s ofereceu segurança por R$%s, (Digite /aceitar seguranca) para aceitar.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você se ofereceu para proteger %s por R$%s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* Segurança %s ofereceu segurança por R$%s, (Digite /aceitar seguranca) para aceitar.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 
 		GuardOffer[sscanfid] = playerid;
-		GuardPrice[sscanfid] = moneySPMMD;
+		GuardPrice[sscanfid] = moneyMCMD;
 
 		TempoProteger[playerid] = gettime()+1*60;
 		return 1;
@@ -123210,20 +123080,20 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 		if(!IsPlayerInRangeOfPoint(playerid, 1.5, CasaInfo[index][hEntrada][0], CasaInfo[index][hEntrada][1], CasaInfo[index][hEntrada][2]) && (!IsPlayerInRangeOfPoint(playerid, 5.0, CasaInfo[index][hSaida][0], CasaInfo[index][hSaida][1], CasaInfo[index][hSaida][2]) && GetPlayerVirtualWorld(playerid) != index))
             return SendMensagemErro(playerid, "Você não está na sua Residência.");
 
-	    if(sscanf(params, "d", moneySPMMD))
+	    if(sscanf(params, "d", moneyMCMD))
 	        return SendMensagemUso(playerid, "/colocarcasavenda [Preço da Casa]");
 
-	    if(moneySPMMD < 0)
+	    if(moneyMCMD < 0)
 	        return SendMensagemUso(playerid, "/colocarcasavenda [Preço da Casa]");
 
-	    if(moneySPMMD > 0)
+	    if(moneyMCMD > 0)
 	    {
-	        if(moneySPMMD < 10000)
+	        if(moneyMCMD < 10000)
 	            return SendMensagemErro(playerid, "O valor mínimo para anúnciar uma casa é de R$10.000!");
 
 	        if(CasaInfo[index][hSalePrice] > 0)
 	        {
-	            SendClientMessage(playerid, COR_GRAD1, fmat_return("Você colocou sua casa á venda pelo valor de R$%s.", ConvertMoney(moneySPMMD)));
+	            SendClientMessage(playerid, COR_GRAD1, fmat_return("Você colocou sua casa á venda pelo valor de R$%s.", ConvertMoney(moneyMCMD)));
 			}
 			else
 	        {
@@ -123237,7 +123107,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 				{FFFFFF}  • {848484}Level: {FFFFFF}%d\n\n\
 				{CD5C5C}Lembre-se: {828282}Qualquer jogador com os requisitos acima poderão adquirir o seu imóvel.\n\
 				Caso queira cancelar, basta digitar: /colocarcasavenda 0.\n\n\
-				{6E6E6E}Você realmente deseja colocar seu Imóvel a venda?", ConvertMoney(valor_cobrado), CasaInfo[index][hTipo], index, ConvertMoney(moneySPMMD), CasaInfo[index][hLevel]);
+				{6E6E6E}Você realmente deseja colocar seu Imóvel a venda?", ConvertMoney(valor_cobrado), CasaInfo[index][hTipo], index, ConvertMoney(moneyMCMD), CasaInfo[index][hLevel]);
 				ShowPlayerDialog(playerid, DIALOG_COLOCAR_C_VENDA, DIALOG_STYLE_MSGBOX, " ", MEGAString, "Sim", "Não");
 				return 1;
 	        }
@@ -123252,7 +123122,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 	        CasaInfo[index][hSale] = 0;
 	    }
 
-	    CasaInfo[index][hSalePrice] = moneySPMMD;
+	    CasaInfo[index][hSalePrice] = moneyMCMD;
 
     	mysql_format(MySQL, MEGAString, 90, "UPDATE `casas` SET `casa_sale` = %d, `casa_saleprice` = %d WHERE `casa_id` = %d;", CasaInfo[index][hSale], CasaInfo[index][hSalePrice], index);
 		mysql_tquery(MySQL, MEGAString);
@@ -131047,19 +130917,19 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 		if(CheckAdmin(playerid, 1340))
 		    return 1;
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 			return SendMensagemUso(playerid, "/setgrana [ID/Parte do Nick] [Quantidade de Grana]");
 
 		if(!CheckConnect(sscanfid))
 		    return SendMensagemErro(playerid, "Não há nenhum jogador on-line com esse ID/Nick!");
 
-		if(moneySPMMD > 2120000000)
+		if(moneyMCMD > 2120000000)
   			return SendMensagemErro(playerid, "Limite de dinheiro atingido!");
 
 		ResetPlayerMoneyEx(sscanfid);
-		GivePlayerMoneyEx(sscanfid, moneySPMMD);
+		GivePlayerMoneyEx(sscanfid, moneyMCMD);
 
-		format(stringPCMD, sizeof stringPCMD, "Administrador Dono: %s setou %s de money para %s.", PlayerName(playerid), ConvertMoney(moneySPMMD), PlayerName(sscanfid));
+		format(stringPCMD, sizeof stringPCMD, "Administrador Dono: %s setou %s de money para %s.", PlayerName(playerid), ConvertMoney(moneyMCMD), PlayerName(sscanfid));
   		ABroadCast(COR_LIGHTRED, stringPCMD, 1340);
 		EscreverLog_MySQL("Grana", stringPCMD);
 		return 1;
@@ -131086,17 +130956,17 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 	    if(CheckAdmin(playerid, 1342))
 	        return 1;
 
-		if(sscanf(params, "d", moneySPMMD))
+		if(sscanf(params, "d", moneyMCMD))
 			return SendMensagemUso(playerid, "/dargrana [Dinheiro a ser adicionado]");
 
-		if(moneySPMMD > 2120000000)
+		if(moneyMCMD > 2120000000)
 			return SendMensagemErro(playerid, "Você não pode dar mais de R$2.120.000.000!");
 
-		format(stringPCMD, sizeof stringPCMD, "Adm-Cmd: O Admin %s está dando R$%s para todo mundo.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+		format(stringPCMD, sizeof stringPCMD, "Adm-Cmd: O Admin %s está dando R$%s para todo mundo.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 		ABroadCast(COR_LIGHTRED, stringPCMD, 1);
 
 		foreach(new i: PlayerLogged)
-            GivePlayerMoneyEx(i, moneySPMMD);
+            GivePlayerMoneyEx(i, moneyMCMD);
 		return 1;
 	}
 	CMD:pix(playerid, const params[])
@@ -131119,18 +130989,18 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 	    if(CheckAdmin(playerid, 1338))
 	        return 1;
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 			return SendMensagemUso(playerid, "/dargrana [ID/Parte do Nick] [Dinheiro a ser adicionado]");
 
 		if(CheckConnect(sscanfid) && sscanfid != INVALID_PLAYER_ID)
 		{
-			if(moneySPMMD > 2120000000 || GetPlayerMoneyEx(sscanfid)+moneySPMMD > 2120000000)
+			if(moneyMCMD > 2120000000 || GetPlayerMoneyEx(sscanfid)+moneyMCMD > 2120000000)
 				return SendMensagemErro(playerid, "Você não pode dar mais de R$2.120.000.000!");
 
-			format(stringPCMD, sizeof stringPCMD, "Adm-Cmd: O Admin %s está dando R$%s para %s.", PlayerName(playerid), ConvertMoney(moneySPMMD), PlayerName(sscanfid));
+			format(stringPCMD, sizeof stringPCMD, "Adm-Cmd: O Admin %s está dando R$%s para %s.", PlayerName(playerid), ConvertMoney(moneyMCMD), PlayerName(sscanfid));
 			ABroadCast(COR_LIGHTRED, stringPCMD, 1);
 
-			GivePlayerMoneyEx(sscanfid, moneySPMMD);
+			GivePlayerMoneyEx(sscanfid, moneyMCMD);
 			EscreverLog_MySQL("Grana", stringPCMD);
 		}
 		else SendMensagemErro(playerid, "Não há nenhum jogador on-line com esse ID/Nick!");
@@ -131382,7 +131252,7 @@ RP::NetStatsDisplay(playerid, otherplayerid)
 		return 1;
 	}
 
-RP::queryVerificarFakes_1(playerid)
+MC::queryVerificarFakes_1(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -131401,7 +131271,7 @@ RP::queryVerificarFakes_1(playerid)
     else
         SendMensagemErro(playerid, "Não foi encontrado nenhuma fake com os resultados desse nick.");
 }
-RP::queryVerificarFakes_2(playerid)
+MC::queryVerificarFakes_2(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -131449,7 +131319,7 @@ RP::queryVerificarFakes_2(playerid)
 	}
 	alias:aka("checkfake", "verfakes")
 
-RP::PesquisarAKA_NIP(playerid, const Nome[])
+MC::PesquisarAKA_NIP(playerid, const Nome[])
 {
     new rows;
     cache_get_row_count(rows);
@@ -131470,7 +131340,7 @@ RP::PesquisarAKA_NIP(playerid, const Nome[])
         SendMensagemErro(playerid, "Não foi encontrado nenhuma fake com os resultados desse nick.");
 }
 
-RP::EscreverAKA_IP(playerid, const ip[], const Serial[])
+MC::EscreverAKA_IP(playerid, const ip[], const Serial[])
 {
     new rows, Query[400];
     cache_get_row_count(rows);
@@ -131503,7 +131373,7 @@ RP::EscreverAKA_IP(playerid, const ip[], const Serial[])
     mysql_pquery(MySQL, Query, "EscreverAKA_Serial", "ds", playerid, Serial);
 }
 
-RP::EscreverAKA_Serial(playerid, const serial[])
+MC::EscreverAKA_Serial(playerid, const serial[])
 {
     new rows;
     cache_get_row_count(rows);
@@ -132054,13 +131924,13 @@ RP::EscreverAKA_Serial(playerid, const serial[])
 		    return SendMensagemErro(playerid, "Você não é um gangster.");
 
 		new quantidade;
-		if(sscanf(params, "udd", sscanfid, quantidade, moneySPMMD))
+		if(sscanf(params, "udd", sscanfid, quantidade, moneyMCMD))
 			return SendMensagemUso(playerid, "/vendermaconha [ID/Parte do Nick] [Quantidade] [Preço]");
 
 		if(quantidade < 1 || quantidade > 100)
 		    return SendMensagemErro(playerid, "Minímo de gramas 1, máximo de gramas 100.");
 
-		if(moneySPMMD < 1 || moneySPMMD > 10000)
+		if(moneyMCMD < 1 || moneyMCMD > 10000)
 			return SendMensagemErro(playerid, "Preço minímo R$1, máximo R$10.000.");
 
 		if(quantidade > PlayerInfo[playerid][pMaconha])
@@ -132075,11 +131945,11 @@ RP::EscreverAKA_Serial(playerid, const serial[])
 		if(GetPlayerDistanceFromPlayer(playerid, sscanfid) > 8.0)
 		    return SendMensagemErro(playerid, "Você está muito longe desse jogador.");
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu %d gramas de maconha ao %s por R$%s.", quantidade, PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* O Traficante %s quer te vender %d gramas de maconha por R$%s, (Digite /aceitar maconha) para comprar.", PlayerName(playerid), quantidade, ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu %d gramas de maconha ao %s por R$%s.", quantidade, PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* O Traficante %s quer te vender %d gramas de maconha por R$%s, (Digite /aceitar maconha) para comprar.", PlayerName(playerid), quantidade, ConvertMoney(moneyMCMD));
 
 		DrugOffer[sscanfid] = playerid;
-		DrugPrice[sscanfid] = moneySPMMD;
+		DrugPrice[sscanfid] = moneyMCMD;
 		DrugType[sscanfid] = ftMaconha;
 		DrugGram[sscanfid] = quantidade;
 		return 1;
@@ -132093,13 +131963,13 @@ RP::EscreverAKA_Serial(playerid, const serial[])
 		    return SendMensagemErro(playerid, "Você não é um gangster.");
 
 		new quantidade;
-		if(sscanf(params, "udd", sscanfid, quantidade, moneySPMMD))
+		if(sscanf(params, "udd", sscanfid, quantidade, moneyMCMD))
 			return SendMensagemUso(playerid, "/vendercocaina [ID/Parte do Nick] [Quantidade] [Preço]");
 
 		if(quantidade < 1 || quantidade > 100)
 		    return SendMensagemErro(playerid, "Minímo de cápsulas 1, máximo de cápsulas 100.");
 
-		if(moneySPMMD < 1 || moneySPMMD > 10000)
+		if(moneyMCMD < 1 || moneyMCMD > 10000)
 			return SendMensagemErro(playerid, "Preço minímo R$1, máximo R$10.000.");
 
 		if(quantidade > PlayerInfo[playerid][pCocaina])
@@ -132114,11 +131984,11 @@ RP::EscreverAKA_Serial(playerid, const serial[])
 		if(GetPlayerDistanceFromPlayer(playerid, sscanfid) > 8.0)
 		    return SendMensagemErro(playerid, "Você está muito longe desse jogador.");
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu %d cápsulas de cocaína ao %s por R$%s.", quantidade, PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* O Traficante %s quer te vender %d cápsulas de cocaína por R$%s, (Digite /aceitar cocaina) para comprar.", PlayerName(playerid), quantidade, ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu %d cápsulas de cocaína ao %s por R$%s.", quantidade, PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* O Traficante %s quer te vender %d cápsulas de cocaína por R$%s, (Digite /aceitar cocaina) para comprar.", PlayerName(playerid), quantidade, ConvertMoney(moneyMCMD));
 
 		DrugOffer[sscanfid] = playerid;
-		DrugPrice[sscanfid] = moneySPMMD;
+		DrugPrice[sscanfid] = moneyMCMD;
 		DrugType[sscanfid] = ftCocaina;
 		DrugGram[sscanfid] = quantidade;
 		return 1;
@@ -132132,13 +132002,13 @@ RP::EscreverAKA_Serial(playerid, const serial[])
 		    return SendMensagemErro(playerid, "Você não é um gangster.");
 
 		new quantidade;
-		if(sscanf(params, "udd", sscanfid, quantidade, moneySPMMD))
+		if(sscanf(params, "udd", sscanfid, quantidade, moneyMCMD))
 			return SendMensagemUso(playerid, "/vendercrack [ID/Parte do Nick] [Quantidade] [Preço]");
 
 		if(quantidade < 1 || quantidade > 100)
 		    return SendMensagemErro(playerid, "Minímo de pedras 1, máximo de pedras 100.");
 
-		if(moneySPMMD < 1 || moneySPMMD > 10000)
+		if(moneyMCMD < 1 || moneyMCMD > 10000)
 			return SendMensagemErro(playerid, "Preço minímo R$1, máximo R$10.000.");
 
 		if(quantidade > PlayerInfo[playerid][pCrack])
@@ -132153,11 +132023,11 @@ RP::EscreverAKA_Serial(playerid, const serial[])
 		if(GetPlayerDistanceFromPlayer(playerid, sscanfid) > 8.0)
 		    return SendMensagemErro(playerid, "Você está muito longe desse jogador.");
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu %d pedras de crack ao %s por R$%s.", quantidade, PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* O Traficante %s quer te vender %d pedras de crack por R$%s, (Digite /aceitar crack) para comprar.", PlayerName(playerid), quantidade, ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu %d pedras de crack ao %s por R$%s.", quantidade, PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* O Traficante %s quer te vender %d pedras de crack por R$%s, (Digite /aceitar crack) para comprar.", PlayerName(playerid), quantidade, ConvertMoney(moneyMCMD));
 
 		DrugOffer[sscanfid] = playerid;
-		DrugPrice[sscanfid] = moneySPMMD;
+		DrugPrice[sscanfid] = moneyMCMD;
 		DrugType[sscanfid] = ftCrack;
 		DrugGram[sscanfid] = quantidade;
 		return 1;
@@ -132171,13 +132041,13 @@ RP::EscreverAKA_Serial(playerid, const serial[])
 		    return SendMensagemErro(playerid, "Você não é um gangster.");
 
 		new quantidade;
-		if(sscanf(params, "udd", sscanfid, quantidade, moneySPMMD))
+		if(sscanf(params, "udd", sscanfid, quantidade, moneyMCMD))
 			return SendMensagemUso(playerid, "/venderlsd [ID/Parte do Nick] [Quantidade] [Preço]");
 
 		if(quantidade < 1 || quantidade > 100)
 		    return SendMensagemErro(playerid, "Minímo de unidades 1, máximo de unidades 100.");
 
-		if(moneySPMMD < 1 || moneySPMMD > 10000)
+		if(moneyMCMD < 1 || moneyMCMD > 10000)
 			return SendMensagemErro(playerid, "Preço minímo R$1, máximo R$10.000.");
 
 		if(quantidade > PlayerInfo[playerid][pLSD])
@@ -132192,11 +132062,11 @@ RP::EscreverAKA_Serial(playerid, const serial[])
 		if(GetPlayerDistanceFromPlayer(playerid, sscanfid) > 8.0)
 		    return SendMensagemErro(playerid, "Você está muito longe desse jogador.");
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu %d unidades de lsd ao %s por R$%s.", quantidade, PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* O Traficante %s quer te vender %d unidades de lsd por R$%s, (Digite /aceitar lsd) para comprar.", PlayerName(playerid), quantidade, ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu %d unidades de lsd ao %s por R$%s.", quantidade, PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* O Traficante %s quer te vender %d unidades de lsd por R$%s, (Digite /aceitar lsd) para comprar.", PlayerName(playerid), quantidade, ConvertMoney(moneyMCMD));
 
 		DrugOffer[sscanfid] = playerid;
-		DrugPrice[sscanfid] = moneySPMMD;
+		DrugPrice[sscanfid] = moneyMCMD;
 		DrugType[sscanfid] = ftLSD;
 		DrugGram[sscanfid] = quantidade;
 		return 1;
@@ -132806,9 +132676,9 @@ RP::EscreverAKA_Serial(playerid, const serial[])
 			return SendMensagemErro(playerid, "Você não Bateu o Cartão!");
 
 		MEGAString[0] = EOS;
-		Loop:i(0, sizeof(DisfarceSPM))
+		Loop:i(0, sizeof(DisfarceMC))
 		{
-      		format(MEGAString, sizeof MEGAString, "%sDisfarce: %s {FFFFFF}(%d)\n", MEGAString, GetPlayerSkinGender(DisfarceSPM[i]) == SKIN_GENDER_MALE ? "{aaffff}Homem" : "{ffaaff}Mulher", DisfarceSPM[i]);
+      		format(MEGAString, sizeof MEGAString, "%sDisfarce: %s {FFFFFF}(%d)\n", MEGAString, GetPlayerSkinGender(DisfarceMC[i]) == SKIN_GENDER_MALE ? "{aaffff}Homem" : "{ffaaff}Mulher", DisfarceMC[i]);
 		}
 		ShowPlayerDialog(playerid, DIALOG_DISFARCE_PC, DIALOG_STYLE_LIST, " ", MEGAString, "Disfarçar", "Cancelar");
 		return 1;
@@ -134183,7 +134053,7 @@ stock LiderStatus(playerid)
 			SetPlayerArmour(playerid, 100.0);
 
 			SetPlayerToTeamColor(playerid);
-            SetPlayerSkin(playerid, PlayerInfo[playerid][pSkin]);
+           // SetPlayerSkin(playerid, PlayerInfo[playerid][pSkin]);
 
 			PhoneOnline[playerid] = 0;
 			TirarAureola(playerid);
@@ -134448,7 +134318,7 @@ stock LiderStatus(playerid)
 	}
 	CMD:faq(playerid)
 	{
-	    ShowPlayerDialog(playerid, DIALOG_FAQ, DIALOG_STYLE_LIST, "FAQ SPM", "\
+	    ShowPlayerDialog(playerid, DIALOG_FAQ, DIALOG_STYLE_LIST, "FAQ MC", "\
 		{F86E64}Dúvida » {FFFFFF}Como conseguir um emprego?\n\
 		{F86E64}Dúvida » {FFFFFF}Como eu passo de level?\n\
 		{F86E64}Dúvida » {FFFFFF}Como adquiro minhas licenças (Veículo e Arma)?\n\
@@ -134487,7 +134357,7 @@ stock LiderStatus(playerid)
 		{FFFFFF}/Ajuda - {BDBDBD}Obter informações dos sistemas do servidor como casas, portões, baú, móveis e etc\n\
 		{FFFFFF}/faq - {BDBDBD}Explicações para vários sistemas (ex: como adquirir emprego, casa, carro)\n\
 		{FFFFFF}/rg - {BDBDBD}Utilizado para abrir a identidade e ver o seu status\n\
-		{FFFFFF}/menuSPM - {BDBDBD}Menu principal do servidor para acessar vários sistemas\n\
+		{FFFFFF}/menuMC - {BDBDBD}Menu principal do servidor para acessar vários sistemas\n\
 		{FFFFFF}/configuracoes - {BDBDBD}Personalizar conta\n\
 		{FFFFFF}/regras - {BDBDBD}Visualizar as regras regerais do servidor\n\
 		{FFFFFF}/website - {BDBDBD}Ver os web-sites do servidor\n\
@@ -134720,12 +134590,12 @@ stock LiderStatus(playerid)
 		{BDBDBD}Caixa {2EFEF7}PLATINA:        {ACFA58}| TIPO: ÉPICA - (0,08%) de chance\n\
 		{ACFA58}   Prêmios {848484}1 ITEM RARO, Moedas VIP, Dinheiro, Respeito e 1 Nível.\n\
 		{848484}   Chances de conseguir: Portão ou baú.\n\n\
-		{BDBDBD}Caixa {FFFFFF}SPM{FFFFFF}:\n\
+		{BDBDBD}Caixa {FFFFFF}MC{FFFFFF}:\n\
 		{ACFA58}   Prêmios {848484}1 ITEM RARO do Mês (%s), Moedas VIP, Dinheiro e Respeito Aleatório (E UM SEGREDO).\n\
 		{6E6E6E}   Ao atingir 350 Horas Jogadas, você recebe ela automático em seu (/inventário)!\n\n\n\
 		{ff6347}Informações: {ffcc99}Para pegar uma Caixa Surpresa, digite ({ffffff}/caixinha{ffcc99}) ou vá até a Praça da Prefeitura.\n\n\
 		{FFFFFF}O Dinheiro SORTEADO na Caixa, varia do TIPO dela, se ela for\n\
-		rara por exemplo o valor será significativo MAIOR.", NomeItemID(InfoItem[iItemSPM]));
+		rara por exemplo o valor será significativo MAIOR.", NomeItemID(InfoItem[iItemMC]));
 		ShowPlayerDialog(playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, "Informações Sobre as Caixas Surpresa:", MEGAString, "Fechar","");
  		return 1;
 	}
@@ -135835,7 +135705,7 @@ stock LiderStatus(playerid)
   		{045FB4}• {FFFFFF}Opção: {848484}Abrir TAB (Lista de Jogadores)", "Selecionar", "Fechar");
 		return 1;
 	}
-	alias:menu("menuSPM")
+	alias:menu("menuMC")
 	CMD:cbug(playerid)
     {
 		if(TestandoCBUG_Ativado[playerid])
@@ -138173,7 +138043,7 @@ CMD:converterdesde(playerid)
     return 1;
 }
 
-RP::convertendoDesde(playerid)
+MC::convertendoDesde(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -138227,7 +138097,7 @@ CMD:converterlogin(playerid)
     return 1;
 }
 
-RP::convertendoLogin(playerid)
+MC::convertendoLogin(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -138581,10 +138451,10 @@ RP::convertendoLogin(playerid)
 		if(PlayerInfo[playerid][pMats] < 500)
 			return SendMensagemErro(playerid, "Você precisa ter no minímo 500 materiais para vender uma dinamite.");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 		    return SendMensagemUso(playerid, "/mervdinamite [ID/Parte do Nick] [Preço]");
 
-		if(moneySPMMD < 500 || moneySPMMD > 5000)
+		if(moneyMCMD < 500 || moneyMCMD > 5000)
 			return SendMensagemErro(playerid, "Preço mínimo R$500, preço máximo R$5.000!");
 
 		if(!CheckConnect(sscanfid))
@@ -138596,11 +138466,11 @@ RP::convertendoLogin(playerid)
 		if(GetPlayerDistanceFromPlayer(playerid, sscanfid) > 8.0)
 		    return SendMensagemErro(playerid, "Você está muito longe desse jogador.");
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu uma dinamite para %s por R$%s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* %s lhe ofereceu uma dinamite por R$%s, (Digite /aceitar dinamite) para aceitar.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu uma dinamite para %s por R$%s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* %s lhe ofereceu uma dinamite por R$%s, (Digite /aceitar dinamite) para aceitar.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 
 		DinamiteOffer[sscanfid] = playerid;
-		DinamitePrice[sscanfid] = moneySPMMD;
+		DinamitePrice[sscanfid] = moneyMCMD;
 		return 1;
 	}
 	alias:mervdinamite("vdinaimte", "venderdinamite", "venderdinamites")
@@ -138618,10 +138488,10 @@ RP::convertendoLogin(playerid)
 		if(PlayerInfo[playerid][pMats] < 70)
 			return SendMensagemErro(playerid, "Você precisa ter no mínimo 70 materiais para vender um decodificador!");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 			return SendMensagemUso(playerid, "/mervdecod [ID/Parte do Nick] [Preço]");
 
-		if(moneySPMMD < 500 || moneySPMMD > 10000)
+		if(moneyMCMD < 500 || moneyMCMD > 10000)
 			return SendMensagemErro(playerid, "Preço mínimo R$500, preço máximo R$10.000!");
 
 		if(!CheckConnect(sscanfid))
@@ -138636,14 +138506,14 @@ RP::convertendoLogin(playerid)
 		if(GetPlayerOrg(sscanfid) == 21 || GetPlayerOrg(sscanfid) == 24)
 		    return SendMensagemErro(playerid, "Você não pode vender decodificador para outros Mercenários!");
 
-  		if(GetPlayerMoneyEx(sscanfid) < moneySPMMD)
-	        return SendClientMessage(playerid, COR_GRAD1, "O jogador não possui R$%s em sua carteira!", ConvertMoney(moneySPMMD));
+  		if(GetPlayerMoneyEx(sscanfid) < moneyMCMD)
+	        return SendClientMessage(playerid, COR_GRAD1, "O jogador não possui R$%s em sua carteira!", ConvertMoney(moneyMCMD));
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu um decodificador para %s por R$%s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* Mercenário %s quer lhe vender um decodificador por R$%s, (Digite: /aceitar decod) para aceitar.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu um decodificador para %s por R$%s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* Mercenário %s quer lhe vender um decodificador por R$%s, (Digite: /aceitar decod) para aceitar.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 
 		DecodificadorOffer[sscanfid] = playerid;
-		DecodificadorPrice[sscanfid] = moneySPMMD;
+		DecodificadorPrice[sscanfid] = moneyMCMD;
 		return 1;
 	}
 	CMD:darlicencas(playerid, const params[])
@@ -138879,7 +138749,7 @@ RP::convertendoLogin(playerid)
      	if(PlayerInfo[playerid][pJailed] != 0)
 		    return SendMensagemErro(playerid, "Você não pode dar o Bolsa Família estando na Cadeia!");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 			return SendMensagemUso(playerid, "/bolsafamilia [ID/Parte do Nick] [Valor]");
 
 		if(!CheckConnect(sscanfid))
@@ -138894,20 +138764,20 @@ RP::convertendoLogin(playerid)
 		if(GetPlayerOrg(sscanfid) == 7)
 		    return SendMensagemErro(playerid, "É proíbido dar bolsa família para membros do governo!");
 
-		if(moneySPMMD < 1 || moneySPMMD > 100000)
+		if(moneyMCMD < 1 || moneyMCMD > 100000)
 			return SendMensagemErro(playerid, "Pagamento mínimo: R$1, máximo: R$100.000 por vez.");
 
 		if(ProxDetectorS(5.0, playerid, sscanfid))
 		{
-			if(InfoOrg[7][orgDinheiro] > moneySPMMD)
+			if(InfoOrg[7][orgDinheiro] > moneyMCMD)
 			{
-				SacarOrgGrana(7, moneySPMMD);
-				GivePlayerMoneyEx(sscanfid, moneySPMMD);
+				SacarOrgGrana(7, moneyMCMD);
+				GivePlayerMoneyEx(sscanfid, moneyMCMD);
 
-				SendClientMessage(playerid, COR_GRAD1, "** Você deu bolsa família para %s(%d), valor: R$%s.", PlayerName(sscanfid), sscanfid, ConvertMoney(moneySPMMD));
-				SendClientMessage(sscanfid, COR_GRAD1, "** Você recebeu R$%s de bolsa família do Presidente %s(ID: %d).", ConvertMoney(moneySPMMD), PlayerName(playerid), playerid);
+				SendClientMessage(playerid, COR_GRAD1, "** Você deu bolsa família para %s(%d), valor: R$%s.", PlayerName(sscanfid), sscanfid, ConvertMoney(moneyMCMD));
+				SendClientMessage(sscanfid, COR_GRAD1, "** Você recebeu R$%s de bolsa família do Presidente %s(ID: %d).", ConvertMoney(moneyMCMD), PlayerName(playerid), playerid);
 
-				format(stringPCMD, sizeof stringPCMD, "Adm-Aviso: %s recebeu bolsa família de %s, quantia: R$%s!", PlayerName(sscanfid), PlayerName(playerid), ConvertMoney(moneySPMMD));
+				format(stringPCMD, sizeof stringPCMD, "Adm-Aviso: %s recebeu bolsa família de %s, quantia: R$%s!", PlayerName(sscanfid), PlayerName(playerid), ConvertMoney(moneyMCMD));
 				ABroadCast(COR_AMARELO, stringPCMD);
 
 				format(stringPCMD, sizeof stringPCMD, "** %s deu Bolsa Família para %s.", PlayerName(playerid), PlayerName(sscanfid));
@@ -138916,7 +138786,7 @@ RP::convertendoLogin(playerid)
 				PlayerPlaySound(playerid, 1052, 0.0, 0.0, 0.0);
 				PlayerPlaySound(sscanfid, 1052, 0.0, 0.0, 0.0);
 			}
-			else SendClientMessage(playerid, COR_LIGHTRED, "ERRO: {FFFFFF}O cofre do governo possui somente: R$%s, não tem R$%s!", ConvertMoney(InfoOrg[7][orgDinheiro]), ConvertMoney(moneySPMMD));
+			else SendClientMessage(playerid, COR_LIGHTRED, "ERRO: {FFFFFF}O cofre do governo possui somente: R$%s, não tem R$%s!", ConvertMoney(InfoOrg[7][orgDinheiro]), ConvertMoney(moneyMCMD));
 		}
 		else SendMensagemErro(playerid, "O jogador não está perto suficiente de você!");
 		return true;
@@ -139390,15 +139260,15 @@ RP::convertendoLogin(playerid)
 			new category = GetOrgCategory(GetPlayerOrg(sscanfid));
 
 			if(PlayerInfo[sscanfid][pLider] == 7)
-				moneySPMMD = 700000;
+				moneyMCMD = 700000;
 			else if(PlayerInfo[sscanfid][pCargo] > 4)
-				moneySPMMD = 500000;
+				moneyMCMD = 500000;
 			else if(category == 1 || category == 4)
-				moneySPMMD = 300000;
+				moneyMCMD = 300000;
 			else if(category == 2 || category == 3 || category == 5 || category == 6 || category == 7)
-				moneySPMMD = 200000;
+				moneyMCMD = 200000;
 			else
-				moneySPMMD = 100000;
+				moneyMCMD = 100000;
 
 			//------------------------------------------------------------------
 
@@ -139413,11 +139283,11 @@ RP::convertendoLogin(playerid)
 			SendClientMessage(sscanfid, COR_SERVER, "* Você foi sequestrado por %s, e perdeu todo o seu dinheiro que tinha na mão!", PlayerName(playerid));
 			SendClientMessage(playerid, COR_SERVER, "* Você sequestrou %s e recebeu R$%s que ele tinha nas mãos.", PlayerName(sscanfid), ConvertMoney(dinheirovitima));
 
-			format(stringPCMD, sizeof(stringPCMD), "[Sequestro %s] %s sequestrou %s[%d] [ORG %s] e quer R$[%s] para libertá-lo!", GetOrgNamePlayer(playerid), PlayerName(playerid), PlayerName(sscanfid), sscanfid, GetOrgNamePlayer(sscanfid), ConvertMoney(moneySPMMD));
+			format(stringPCMD, sizeof(stringPCMD), "[Sequestro %s] %s sequestrou %s[%d] [ORG %s] e quer R$[%s] para libertá-lo!", GetOrgNamePlayer(playerid), PlayerName(playerid), PlayerName(sscanfid), sscanfid, GetOrgNamePlayer(sscanfid), ConvertMoney(moneyMCMD));
 			SendClientMessageToAll(GetPlayerColor(playerid), stringPCMD);
 
 			format(stringPCMD, 30, "Organizacoes/Sequestros_Org%d", GetPlayerOrg(playerid));
-			EscreverLog(stringPCMD, "%s sequestrou %s [ORG %s]  e quer R$[%s] para libertá-lo, e recebeu %s extra!", PlayerName(playerid), PlayerName(sscanfid), GetOrgNamePlayer(sscanfid), ConvertMoney(moneySPMMD), ConvertMoney(dinheirovitima));
+			EscreverLog(stringPCMD, "%s sequestrou %s [ORG %s]  e quer R$[%s] para libertá-lo, e recebeu %s extra!", PlayerName(playerid), PlayerName(sscanfid), GetOrgNamePlayer(sscanfid), ConvertMoney(moneyMCMD), ConvertMoney(dinheirovitima));
 
 			GameTextForPlayer(sscanfid, "~r~Sequestrado", 2500, 3);
 			PlayerCuffedTime[sscanfid] = 5*60, Algemado[sscanfid] = 1;
@@ -140213,19 +140083,19 @@ RP::convertendoLogin(playerid)
 						SendClientMessage(playerid, COR_GRAD1,"* Você já tem Pacotes!");
 						return 1;
 					}
-     				if(sscanf(params, "d", moneySPMMD))
+     				if(sscanf(params, "d", moneyMCMD))
 					{
 						SendMensagemUso(playerid, "/mafia pegar [quantidade]  *Max p/ Vez = 55*");
 						return 1;
 					}
-					if(moneySPMMD < 1 || moneySPMMD > 55) { SendClientMessage(playerid, COR_GRAD1,"* O Números de Pacotes à ser pegos tem que ser mais que 1 e menos que 50!"); return 1; }
-					new price = moneySPMMD * 100;
+					if(moneyMCMD < 1 || moneyMCMD > 55) { SendClientMessage(playerid, COR_GRAD1,"* O Números de Pacotes à ser pegos tem que ser mais que 1 e menos que 50!"); return 1; }
+					new price = moneyMCMD * 100;
 					if(GetPlayerMoneyEx(playerid) > price)
 					{
-						format(stringPCMD, sizeof(stringPCMD), "** Você recebeu %d Materiais por [R$%s].", moneySPMMD, ConvertMoney(price));
+						format(stringPCMD, sizeof(stringPCMD), "** Você recebeu %d Materiais por [R$%s].", moneyMCMD, ConvertMoney(price));
 						SendClientMessage(playerid, COR_SERVER, stringPCMD);
 						GivePlayerMoneyEx(playerid, - price);
-						MatsHolding[playerid] = moneySPMMD;
+						MatsHolding[playerid] = moneyMCMD;
 					}
 					else
 					{
@@ -140432,7 +140302,7 @@ RP::convertendoLogin(playerid)
 
 		new name[32];
 
-		if(sscanf(params, "us[32]d", sscanfid, name, moneySPMMD))
+		if(sscanf(params, "us[32]d", sscanfid, name, moneyMCMD))
 		{
 			SendClientMessage(playerid, COR_ALQAEDA, "- - - - - - - - - - - - - - - - - - - - - - - - - - - -");
 			SendMensagemUso(playerid, "/mafiavarma [ID/Parte do Nick] [Nome da Arma(abaixo)] [Preço]");
@@ -140441,7 +140311,7 @@ RP::convertendoLogin(playerid)
 			return SendClientMessage(playerid, COR_ALQAEDA, "- - - - - - - - - - - - - - - - - - - - - - - - - - - -");
 		}
 
-		if(moneySPMMD < 500 || moneySPMMD > 10000)
+		if(moneyMCMD < 500 || moneyMCMD > 10000)
 			return SendMensagemErro(playerid, "Preço mínimo R$500, preço máximo R$10.000!");
 
 		if(!CheckConnect(sscanfid))
@@ -140462,7 +140332,7 @@ RP::convertendoLogin(playerid)
 		if(PlayerInfo[sscanfid][pArmasb] > 0)
 			return SendMensagemErro(playerid, "Este jogador está com armas bloqueada!");
 
-		if(GetPlayerMoneyEx(sscanfid) < moneySPMMD)
+		if(GetPlayerMoneyEx(sscanfid) < moneyMCMD)
 		    return SendClientMessage(playerid, COR_GRAD1, "Este jogador não possui dinheiro suficiente para comprar armas!");
 
 		if(strcmp(name, "pistola", true) == 0)
@@ -140521,11 +140391,11 @@ RP::convertendoLogin(playerid)
 		if(PlayerInfo[playerid][pMats] < mafiaMaterials[playerid])
 			return SendMensagemErro(playerid, fmat_return("Você não tem %d materiais para poder comprar estas armas.", mafiaMaterials[playerid]));
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu %s com %d munições (%d materiais) para %s por R$%s.", ReturnWeaponName(mafiaWeapon[playerid]), mafiaAmmo[playerid], mafiaMaterials[playerid], PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* %s lhe ofereceu %s com %d munições por R$%s, (Digite /aceitar armas) para aceitar.", PlayerName(playerid), ReturnWeaponName(mafiaWeapon[playerid]), mafiaAmmo[playerid], ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu %s com %d munições (%d materiais) para %s por R$%s.", ReturnWeaponName(mafiaWeapon[playerid]), mafiaAmmo[playerid], mafiaMaterials[playerid], PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* %s lhe ofereceu %s com %d munições por R$%s, (Digite /aceitar armas) para aceitar.", PlayerName(playerid), ReturnWeaponName(mafiaWeapon[playerid]), mafiaAmmo[playerid], ConvertMoney(moneyMCMD));
 
 		ArmaOffer[sscanfid] = playerid;
-		ArmaPrice[sscanfid] = moneySPMMD;
+		ArmaPrice[sscanfid] = moneyMCMD;
 		return 1;
 	}
 	CMD:abastecer(playerid)
@@ -142170,7 +142040,7 @@ RP::convertendoLogin(playerid)
 		if(!EmpregoDuty[playerid] || !OnDuty[playerid])
 		    return SendMensagemErro(playerid, "Você não está em trabalho de bico!");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 		    return SendMensagemUso(playerid, "/tunar [ID/Parte do Nick] [Preço]");
 
 		if(!CheckConnect(sscanfid))
@@ -142179,7 +142049,7 @@ RP::convertendoLogin(playerid)
 		if(sscanfid == playerid)
 		    return SendMensagemErro(playerid, "Você não pode tunar o seu próprio carro!");
 
-		if(moneySPMMD < 1 || moneySPMMD > 6000)
+		if(moneyMCMD < 1 || moneyMCMD > 6000)
 			return SendMensagemErro(playerid, "Preço mínimo R$1, preço máximo R$6.000!");
 
 		if(GetPlayerDistanceFromPlayer(playerid, sscanfid) > 8.0)
@@ -142188,14 +142058,14 @@ RP::convertendoLogin(playerid)
 		if(!IsPlayerInAnyVehicle(sscanfid))
 		    return SendMensagemErro(playerid, "O jogador não está em um veículo.");
 
-  		if(GetPlayerMoneyEx(sscanfid) < moneySPMMD)
-    		return SendClientMessage(playerid, COR_GRAD1, "O jogador não possui R$%s em sua carteira!", ConvertMoney(moneySPMMD));
+  		if(GetPlayerMoneyEx(sscanfid) < moneyMCMD)
+    		return SendClientMessage(playerid, COR_GRAD1, "O jogador não possui R$%s em sua carteira!", ConvertMoney(moneyMCMD));
 
-		SendClientMessage(playerid, COR_SERVER,  "* Você ofereceu ao(a) %s para tunar seu carro por R$%s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* Mecânico %s quer colocar nitro em seu carro por R$%s, (Digite: /aceitar nitro) para aceitar.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER,  "* Você ofereceu ao(a) %s para tunar seu carro por R$%s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* Mecânico %s quer colocar nitro em seu carro por R$%s, (Digite: /aceitar nitro) para aceitar.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 
 		TunarOffer[sscanfid] = playerid;
-		TunarPrice[sscanfid] = moneySPMMD;
+		TunarPrice[sscanfid] = moneyMCMD;
 		return 1;
 	}
 	CMD:abastecerveiculo(playerid, const params[])
@@ -142206,13 +142076,13 @@ RP::convertendoLogin(playerid)
 		if(!EmpregoDuty[playerid] || !OnDuty[playerid])
 		    return SendMensagemErro(playerid, "Você não está em trabalho de bico!");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 		    return SendMensagemUso(playerid, "/abastecerveiculo [ID/Parte do Nick] [Preço]");
 
 		if(sscanfid == playerid)
 			return SendMensagemErro(playerid, "Você não pode abastecer o seu veículo!");
 
-		if(moneySPMMD < 1 || moneySPMMD > 8000)
+		if(moneyMCMD < 1 || moneyMCMD > 8000)
 			return SendMensagemErro(playerid, "Preço mínimo R$1, preço máximo R$8.000!");
 
 		if(GetPlayerDistanceFromPlayer(playerid, sscanfid) > 8.0)
@@ -142221,14 +142091,14 @@ RP::convertendoLogin(playerid)
 		if(!IsPlayerInAnyVehicle(sscanfid))
 		    return SendMensagemErro(playerid, "O jogador não está em um veículo.");
 
-  		if(GetPlayerMoneyEx(sscanfid) < moneySPMMD)
-    		return SendClientMessage(playerid, COR_GRAD1, "O jogador não possui R$%s em sua carteira!", ConvertMoney(moneySPMMD));
+  		if(GetPlayerMoneyEx(sscanfid) < moneyMCMD)
+    		return SendClientMessage(playerid, COR_GRAD1, "O jogador não possui R$%s em sua carteira!", ConvertMoney(moneyMCMD));
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu ao(a) %s para abastecer seu veículo por R$%s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* Mecanico %s quer re-abastecer seu veículo por R$%s, (Digite: /aceitar abastecimento) para aceitar.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu ao(a) %s para abastecer seu veículo por R$%s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* Mecanico %s quer re-abastecer seu veículo por R$%s, (Digite: /aceitar abastecimento) para aceitar.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 
 		RefillOffer[sscanfid] = playerid;
-		RefillPrice[sscanfid] = moneySPMMD;
+		RefillPrice[sscanfid] = moneyMCMD;
 		return 1;
 	}
  	CMD:blindar(playerid, const params[])
@@ -142239,13 +142109,13 @@ RP::convertendoLogin(playerid)
 		if(!EmpregoDuty[playerid] || !OnDuty[playerid])
 		    return SendMensagemErro(playerid, "Você não está em trabalho de bico!");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 		    return SendMensagemUso(playerid, "/blindar [ID/Parte do Nick] [Preço]");
 
 		if(sscanfid == playerid)
 			return SendMensagemErro(playerid, "Você não pode blindar o seu veículo!");
 
-		if(moneySPMMD < 1 || moneySPMMD > 10000)
+		if(moneyMCMD < 1 || moneyMCMD > 10000)
 			return SendMensagemErro(playerid, "Preço mínimo R$1, preço máximo R$10.000!");
 
 		if(GetPlayerDistanceFromPlayer(playerid, sscanfid) > 8.0)
@@ -142257,19 +142127,19 @@ RP::convertendoLogin(playerid)
 		if(GetPlayerVirtualWorld(playerid) == 1533)
 		    return SendMensagemErro(playerid, "O uso de (Blindar) neste World é Proibido!");
 
-  		if(GetPlayerMoneyEx(sscanfid) < moneySPMMD)
-    		return SendClientMessage(playerid, COR_GRAD1, "O jogador não possui R$%s em sua carteira!", ConvertMoney(moneySPMMD));
+  		if(GetPlayerMoneyEx(sscanfid) < moneyMCMD)
+    		return SendClientMessage(playerid, COR_GRAD1, "O jogador não possui R$%s em sua carteira!", ConvertMoney(moneyMCMD));
 
 		new vehicle = GetPlayerVehicleID(sscanfid), Float:vida;
 		GetVehicleHealth(vehicle, vida)
 		if(vida < 100.0)
 			return SendMensagemErro(playerid, "Você não pode blindar um veículo quebrado, repare a lataria antes!");
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu ao(a) %s para blindar seu veículo por R$%s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* Mecânico %s quer blindar seu veículo por R$%s, (Digite: /aceitar blindagem) para aceitar.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu ao(a) %s para blindar seu veículo por R$%s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* Mecânico %s quer blindar seu veículo por R$%s, (Digite: /aceitar blindagem) para aceitar.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 
 		BlindagemOffer[sscanfid] = playerid;
-		BlindagemPrice[sscanfid] = moneySPMMD;
+		BlindagemPrice[sscanfid] = moneyMCMD;
 		return 1;
 	}
 	CMD:reparar(playerid, const params[])
@@ -142280,27 +142150,27 @@ RP::convertendoLogin(playerid)
 		if(!EmpregoDuty[playerid] || !OnDuty[playerid])
 		    return SendMensagemErro(playerid, "Você não está em trabalho de bico!");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 		    return SendMensagemUso(playerid, "/reparar [ID/Parte do Nick] [Preço]");
 
 		if(sscanfid == playerid)
 			return SendMensagemErro(playerid, "Você não pode reparar o seu veículo!");
 
-		if(moneySPMMD < 1 || moneySPMMD > 5000)
+		if(moneyMCMD < 1 || moneyMCMD > 5000)
 			return SendMensagemErro(playerid, "Preço mínimo R$1, preço máximo R$5.000!");
 
 		if(CheckConnect(sscanfid) && sscanfid != INVALID_PLAYER_ID)
 		{
 			if(ProxDetectorS(8.0, playerid, sscanfid) && IsPlayerInAnyVehicle(sscanfid))
 			{
-			    if(GetPlayerMoneyEx(sscanfid) < moneySPMMD)
-			        return SendClientMessage(playerid, COR_GRAD1, "O jogador não possui R$%s em sua carteira!", ConvertMoney(moneySPMMD));
+			    if(GetPlayerMoneyEx(sscanfid) < moneyMCMD)
+			        return SendClientMessage(playerid, COR_GRAD1, "O jogador não possui R$%s em sua carteira!", ConvertMoney(moneyMCMD));
 
-				SendClientMessage(playerid, COR_SERVER, "* Você ofereceu ao(a) %s para reparar seu veículo por R$%s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-				SendClientMessage(sscanfid, COR_SERVER, "* Mecanico %s quer reparar seu veículo por R$%s, (Digite: /aceitar reparo) para aceitar.", PlayerName(playerid), ConvertMoney(moneySPMMD));
+				SendClientMessage(playerid, COR_SERVER, "* Você ofereceu ao(a) %s para reparar seu veículo por R$%s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+				SendClientMessage(sscanfid, COR_SERVER, "* Mecanico %s quer reparar seu veículo por R$%s, (Digite: /aceitar reparo) para aceitar.", PlayerName(playerid), ConvertMoney(moneyMCMD));
 
 				RepairOffer[sscanfid] = playerid;
-				RepairPrice[sscanfid] = moneySPMMD;
+				RepairPrice[sscanfid] = moneyMCMD;
 			}
 			else SendMensagemErro(playerid, "Você não está perto suficiente do jogador ou ele não está em um veículo.");
 		}
@@ -142458,7 +142328,7 @@ RP::convertendoLogin(playerid)
 			return SendMensagemErro(playerid, "Você não possui nenhum troca de nick para vender.");
 
 		new moedas;
-		if(sscanf(params, "udd", sscanfid, moedas, moneySPMMD))
+		if(sscanf(params, "udd", sscanfid, moedas, moneyMCMD))
 			return SendMensagemUso(playerid, "/vendertrocanick [ID/Parte do Nick] [Quantidade de Moedas] [Valor]");
 
 		if(!CheckConnect(sscanfid))
@@ -142470,14 +142340,14 @@ RP::convertendoLogin(playerid)
 		if(IntLen(moedas) > 8)
 	    	return SendMensagemErro(playerid, "A quantia deve ser menos que 8.");
 
-		if(moneySPMMD < 1 || moneySPMMD > 100000000)
+		if(moneyMCMD < 1 || moneyMCMD > 100000000)
 			return SendMensagemErro(playerid, "Valor mínimo: R$1, máximo: R$100.000.000");
 
-		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu um Troca de Nick para: %s por R$%s e %s Moedas VIP!", PlayerName(sscanfid), ConvertMoney(moneySPMMD), ConvertMoney(moedas));
-		SendClientMessage(sscanfid, COR_SERVER, "* %s quer vender um Troca de Nick por R$%s e %s Moedas VIP, (Digite: /aceitar nick) para aceitar.", PlayerName(playerid), ConvertMoney(moneySPMMD), ConvertMoney(moedas));
+		SendClientMessage(playerid, COR_SERVER, "* Você ofereceu um Troca de Nick para: %s por R$%s e %s Moedas VIP!", PlayerName(sscanfid), ConvertMoney(moneyMCMD), ConvertMoney(moedas));
+		SendClientMessage(sscanfid, COR_SERVER, "* %s quer vender um Troca de Nick por R$%s e %s Moedas VIP, (Digite: /aceitar nick) para aceitar.", PlayerName(playerid), ConvertMoney(moneyMCMD), ConvertMoney(moedas));
 
 		NickOffer[sscanfid] = playerid;
-		NickPrice[sscanfid] = moneySPMMD;
+		NickPrice[sscanfid] = moneyMCMD;
 		NickGram[sscanfid] = moedas;
 		return 1;
 	}
@@ -142568,13 +142438,13 @@ RP::convertendoLogin(playerid)
 		if(PlayerInfo[playerid][pEmprego] != 5)
 		    return SendMensagemErro(playerid, "Você não é um Mendigo.");
 
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 			return SendMensagemUso(playerid, "/esmola [ID/Parte do Nick] [Valor da Esmola]");
 
 		if(TempoEsmola[playerid]-gettime() > 0)
 		    return SendClientMessage(playerid, COR_GRAD1, "* Você já usou este comando recentemente, aguarde (%d) segundos.", TempoEsmola[playerid]-gettime());
 
-		if(moneySPMMD < 1 || moneySPMMD > 50000)
+		if(moneyMCMD < 1 || moneyMCMD > 50000)
 		    return SendMensagemErro(playerid, "O valor da esmola deve ser entre R$1 a R$50.000.");
 
 		if(!CheckConnect(sscanfid))
@@ -142586,14 +142456,14 @@ RP::convertendoLogin(playerid)
 		if(GetPlayerDistanceFromPlayer(playerid, sscanfid) > 8.0)
 		    return SendMensagemErro(playerid, "Você está muito longe desse jogador.");
 
-		if(GetPlayerMoneyEx(sscanfid) < moneySPMMD)
-			return SendClientMessage(playerid, COR_SERVER, "* Você pediu uma esmola de R$%s a %s, porém ele só tem R$%s!", ConvertMoney(moneySPMMD), PlayerName(sscanfid), ConvertMoney(GetPlayerMoneyEx(sscanfid)));
+		if(GetPlayerMoneyEx(sscanfid) < moneyMCMD)
+			return SendClientMessage(playerid, COR_SERVER, "* Você pediu uma esmola de R$%s a %s, porém ele só tem R$%s!", ConvertMoney(moneyMCMD), PlayerName(sscanfid), ConvertMoney(GetPlayerMoneyEx(sscanfid)));
 
-		SendClientMessage(playerid, COR_SERVER, "* Você pediu ao %s uma esmola de R$%s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
-		SendClientMessage(sscanfid, COR_SERVER, "* Mendigo %s perguntou se você pode dar R$%s para ele... /aceitar [mendigo] e ajude o novato! :D", PlayerName(playerid), ConvertMoney(moneySPMMD));
+		SendClientMessage(playerid, COR_SERVER, "* Você pediu ao %s uma esmola de R$%s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
+		SendClientMessage(sscanfid, COR_SERVER, "* Mendigo %s perguntou se você pode dar R$%s para ele... /aceitar [mendigo] e ajude o novato! :D", PlayerName(playerid), ConvertMoney(moneyMCMD));
 
 		MendigoOffer[sscanfid] = playerid;
-		MendigoPrice[sscanfid] = moneySPMMD;
+		MendigoPrice[sscanfid] = moneyMCMD;
 
 		TempoEsmola[playerid] = gettime()+3;
 		return 1;
@@ -143047,23 +142917,23 @@ RP::convertendoLogin(playerid)
 
 		new infracao[50];
 		if(code == 1)
-			infracao = "Conduzir moto sem usar o capacete de segurança", moneySPMMD = 3000;
+			infracao = "Conduzir moto sem usar o capacete de segurança", moneyMCMD = 3000;
 		else if(code == 2)
-			infracao = "Conduzir moto com o passageiro sem capacete", moneySPMMD = 3000;
+			infracao = "Conduzir moto com o passageiro sem capacete", moneyMCMD = 3000;
 		else if(code == 3)
-			infracao = "Transitar pela contramão", moneySPMMD = 4000;
+			infracao = "Transitar pela contramão", moneyMCMD = 4000;
 		else if(code == 4)
-			infracao = "Dirigir Embreagado", moneySPMMD = 9800;
+			infracao = "Dirigir Embreagado", moneyMCMD = 9800;
 		else if(code == 5)
-			infracao = "Estacionamento Indevido", moneySPMMD = 3000;
+			infracao = "Estacionamento Indevido", moneyMCMD = 3000;
 		else if(code == 6)
-			infracao = "Transitar com o Farol Desligado", moneySPMMD = 3000;
+			infracao = "Transitar com o Farol Desligado", moneyMCMD = 3000;
 		else if(code == 7)
-			infracao = "Transitar com o Veículo Danificado", moneySPMMD = 3000;
+			infracao = "Transitar com o Veículo Danificado", moneyMCMD = 3000;
 		else if(code == 8)
-			infracao = "Transitar com o Veículo em Calçadas", moneySPMMD = 4000;
+			infracao = "Transitar com o Veículo em Calçadas", moneyMCMD = 4000;
 
-        AddVehicleMulta(vehicleid, moneySPMMD, infracao, PlayerName(playerid));
+        AddVehicleMulta(vehicleid, moneyMCMD, infracao, PlayerName(playerid));
         AguardarMultar[playerid] = gettime()+10;
 
 		foreach(new i: forCops)
@@ -143114,24 +142984,24 @@ RP::convertendoLogin(playerid)
 
 				new infracao[50];
 				if(code == 1)
-					infracao = "Conduzir moto sem usar o capacete de segurança", moneySPMMD = 3000;
+					infracao = "Conduzir moto sem usar o capacete de segurança", moneyMCMD = 3000;
 				else if(code == 2)
-					infracao = "Conduzir moto com o passageiro sem capacete", moneySPMMD = 3000;
+					infracao = "Conduzir moto com o passageiro sem capacete", moneyMCMD = 3000;
 				else if(code == 3)
-					infracao = "Transitar pela contramão", moneySPMMD = 4000;
+					infracao = "Transitar pela contramão", moneyMCMD = 4000;
 				else if(code == 4)
-					infracao = "Dirigir Embreagado", moneySPMMD = 9800;
+					infracao = "Dirigir Embreagado", moneyMCMD = 9800;
 				else if(code == 5)
-					infracao = "Estacionamento Indevido", moneySPMMD = 3000;
+					infracao = "Estacionamento Indevido", moneyMCMD = 3000;
 				else if(code == 6)
-					infracao = "Transitar com o Farol Desligado", moneySPMMD = 3000;
+					infracao = "Transitar com o Farol Desligado", moneyMCMD = 3000;
 				else if(code == 7)
-					infracao = "Transitar com o Veículo Danificado", moneySPMMD = 3000;
+					infracao = "Transitar com o Veículo Danificado", moneyMCMD = 3000;
 				else if(code == 8)
-					infracao = "Transitar com o Veículo em Calçadas", moneySPMMD = 4000;
+					infracao = "Transitar com o Veículo em Calçadas", moneyMCMD = 4000;
 
 				new vehicleid = GetPlayerVehicleID(sscanfid);
-                AddVehicleMulta(vehicleid, moneySPMMD, infracao, PlayerName(playerid));
+                AddVehicleMulta(vehicleid, moneyMCMD, infracao, PlayerName(playerid));
                 PlayerInfo[sscanfid][pPontos] += 2;
 				if(PlayerInfo[sscanfid][pPontos] >= 20)
 				{
@@ -143186,7 +143056,7 @@ RP::convertendoLogin(playerid)
 
 				SendClientMessage(sscanfid, COR_LIGHTRED, "______________________________ | {FFFFFF}INFRAÇÃO DE TRÂNSITO {FF6347}| ____________________________");
 				SendClientMessage(sscanfid, COR_LIGHTRED, "Atenção: %s Autuou seu Veículo (placa: %s) Pela Infração: (Cód: %03d) %s!", PlayerName(playerid), VehicleInfo[vehicleid][vPlaca], code, infracao);
-				SendClientMessage(sscanfid, COR_LIGHTRED, "Penalidade: Multa no Valor de: R$%s e +2 Pontos Adicionados na CNH (Velocidade Registrada: %dKM/H)!", ConvertMoney(moneySPMMD), GetPlayerSpeed(sscanfid, true));
+				SendClientMessage(sscanfid, COR_LIGHTRED, "Penalidade: Multa no Valor de: R$%s e +2 Pontos Adicionados na CNH (Velocidade Registrada: %dKM/H)!", ConvertMoney(moneyMCMD), GetPlayerSpeed(sscanfid, true));
 				SendClientMessage(sscanfid, COR_LIGHTRED, "OBS: Para pagar esta multa, basta ir até ao Departamento do DETRAN (/gps - HQ - DETRAN)!");
 				SendClientMessage(sscanfid, COR_LIGHTRED, "____________________________________________________________________________________");
 				SendClientMessage(sscanfid, COR_BRANCO, "Pontos na Carteira: %d/20!", PlayerInfo[sscanfid][pPontos]);
@@ -144843,7 +144713,7 @@ RP::convertendoLogin(playerid)
 	CMD:contrato(playerid, const params[])
 	{
 		new money2;
-		if(sscanf(params, "ud", sscanfid, moneySPMMD))
+		if(sscanf(params, "ud", sscanfid, moneyMCMD))
 			return SendMensagemUso(playerid, "/contrato [ID/Parte do Nick] [Quantia]");
 
 		if(!IsPlayerConnected(sscanfid))
@@ -144855,7 +144725,7 @@ RP::convertendoLogin(playerid)
 		if(!gPlayerLogged[sscanfid])
 			return SendMensagemErro(playerid, "Este jogador está na tela de login!");
 
-		if(moneySPMMD < 2000 || moneySPMMD > 100000)
+		if(moneyMCMD < 2000 || moneyMCMD > 100000)
 			return SendClientMessage(playerid, COR_GRAD1, "Seu contrato não pode ser menos que R$2.000 nem maior que R$100.000");
 
 		if(PlayerInfo[sscanfid][pHeadValue] >= 100000)
@@ -144879,38 +144749,38 @@ RP::convertendoLogin(playerid)
 		if(PlayerInfo[sscanfid][pAdmin] > 0)
 			return SendMensagemErro(playerid, "Você não pode colocar contratos em administradores!");
 
-		if(IsACop(sscanfid) && moneySPMMD <= 4000)
+		if(IsACop(sscanfid) && moneyMCMD <= 4000)
 			return SendMensagemErro(playerid, "Contratos em cops devem ser maiores que R$4.000!");
 
 		money2 = GetPlayerMoneyEx(playerid);
-		if(moneySPMMD > 0 && money2 >= moneySPMMD)
+		if(moneyMCMD > 0 && money2 >= moneyMCMD)
 		{
-			GivePlayerMoneyEx(playerid, (0 - moneySPMMD));
+			GivePlayerMoneyEx(playerid, (0 - moneyMCMD));
 			PlayerPlaySound(playerid, 1052, 0.0, 0.0, 0.0);
 
-			PlayerInfo[sscanfid][pHeadValue] += moneySPMMD;
+			PlayerInfo[sscanfid][pHeadValue] += moneyMCMD;
 			if(PlayerInfo[sscanfid][pHeadContract] != 0 && (PlayerInfo[sscanfid][pHeadContract] == 8 || PlayerInfo[sscanfid][pHeadContract] == 26))
 			{
-       			format(stringPCMD, sizeof(stringPCMD), "[Contrato %s]: %s colocou um contrato em %s, por R$[%s].", PlayerInfo[sscanfid][pHeadContract] == 8 ? "Hitmans" : "Triads", PlayerName(playerid), PlayerName(sscanfid), ConvertMoney(moneySPMMD));
+       			format(stringPCMD, sizeof(stringPCMD), "[Contrato %s]: %s colocou um contrato em %s, por R$[%s].", PlayerInfo[sscanfid][pHeadContract] == 8 ? "Hitmans" : "Triads", PlayerName(playerid), PlayerName(sscanfid), ConvertMoney(moneyMCMD));
 				SendFamilyMessage(PlayerInfo[sscanfid][pHeadContract], COR_AMARELO, stringPCMD);
-				SendClientMessage(playerid, COR_SERVER, "* Você colocou um contrato em %s, por R$[%s], foi para os %s.", PlayerName(sscanfid), ConvertMoney(moneySPMMD), PlayerInfo[sscanfid][pHeadContract] == 8 ? "Hitmans" : "Triads");
+				SendClientMessage(playerid, COR_SERVER, "* Você colocou um contrato em %s, por R$[%s], foi para os %s.", PlayerName(sscanfid), ConvertMoney(moneyMCMD), PlayerInfo[sscanfid][pHeadContract] == 8 ? "Hitmans" : "Triads");
 			}
 			else
 			{
 				if(Contrato1paracada)
 				{
-	       			format(stringPCMD, sizeof(stringPCMD), "[Contrato Hitmans]: %s colocou um contrato em %s, por R$[%s].", PlayerName(playerid), PlayerName(sscanfid), ConvertMoney(moneySPMMD));
+	       			format(stringPCMD, sizeof(stringPCMD), "[Contrato Hitmans]: %s colocou um contrato em %s, por R$[%s].", PlayerName(playerid), PlayerName(sscanfid), ConvertMoney(moneyMCMD));
 					SendFamilyMessage(8, COR_AMARELO, stringPCMD);
-					SendClientMessage(playerid, COR_SERVER, "* Você colocou um contrato em %s, por R$[%s], foi para os Hitmans.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
+					SendClientMessage(playerid, COR_SERVER, "* Você colocou um contrato em %s, por R$[%s], foi para os Hitmans.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
 
 					Contrato1paracada = false;
 					PlayerInfo[sscanfid][pHeadContract] = 8;
 				}
 				else if(!Contrato1paracada)
 				{
-					format(stringPCMD, sizeof(stringPCMD), "[Contrato Triads]: %s colocou um contrato em %s, por R$[%s].", PlayerName(playerid), PlayerName(sscanfid), ConvertMoney(moneySPMMD));
+					format(stringPCMD, sizeof(stringPCMD), "[Contrato Triads]: %s colocou um contrato em %s, por R$[%s].", PlayerName(playerid), PlayerName(sscanfid), ConvertMoney(moneyMCMD));
 					SendFamilyMessage(26, COR_AMARELO, stringPCMD);
-					SendClientMessage(playerid, COR_SERVER, "* Você colocou um contrato em %s, por R$[%s], foi para os Triads.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
+					SendClientMessage(playerid, COR_SERVER, "* Você colocou um contrato em %s, por R$[%s], foi para os Triads.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
 
 					Contrato1paracada = true;
 					PlayerInfo[sscanfid][pHeadContract] = 26;
@@ -144920,17 +144790,17 @@ RP::convertendoLogin(playerid)
 					new cont = 1 + random(1);
 					if(cont == 1)
 					{
-						format(stringPCMD, sizeof(stringPCMD), "[Contrato Hitmans]: %s colocou um contrato em %s, por R$[%s].", PlayerName(playerid), PlayerName(sscanfid), ConvertMoney(moneySPMMD));
+						format(stringPCMD, sizeof(stringPCMD), "[Contrato Hitmans]: %s colocou um contrato em %s, por R$[%s].", PlayerName(playerid), PlayerName(sscanfid), ConvertMoney(moneyMCMD));
 						SendFamilyMessage(8, COR_AMARELO, stringPCMD);
-						format(stringPCMD, sizeof(stringPCMD), "* Você colocou um contrato em %s, por R$[%s], foi para os Hitmans.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
+						format(stringPCMD, sizeof(stringPCMD), "* Você colocou um contrato em %s, por R$[%s], foi para os Hitmans.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
 						SendClientMessage(playerid, COR_SERVER, stringPCMD);
 						PlayerInfo[sscanfid][pHeadContract] = 8;
 					}
 					else if(cont == 2)
 					{
-						format(stringPCMD, sizeof(stringPCMD), "[Contrato Triads]: %s colocou um contrato em %s, por R$[%s].", PlayerName(playerid), PlayerName(sscanfid), ConvertMoney(moneySPMMD));
+						format(stringPCMD, sizeof(stringPCMD), "[Contrato Triads]: %s colocou um contrato em %s, por R$[%s].", PlayerName(playerid), PlayerName(sscanfid), ConvertMoney(moneyMCMD));
 						SendFamilyMessage(26, COR_AMARELO, stringPCMD);
-						format(stringPCMD, sizeof(stringPCMD), "* Você colocou um contrato em %s, por R$[%s], foi para os Triads.", PlayerName(sscanfid), ConvertMoney(moneySPMMD));
+						format(stringPCMD, sizeof(stringPCMD), "* Você colocou um contrato em %s, por R$[%s], foi para os Triads.", PlayerName(sscanfid), ConvertMoney(moneyMCMD));
 						SendClientMessage(playerid, COR_SERVER, stringPCMD);
 						PlayerInfo[sscanfid][pHeadContract] = 26;
 					}
@@ -145112,7 +144982,7 @@ function UpdatePlayerJob(playerid, jobid)
 	return 1;
 }
 
-RP::HideProgressJob(playerid)
+MC::HideProgressJob(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -145261,7 +145131,7 @@ stock Progress(playerid, Tipos:tipo, ms, caixaid = -1, pickupid = -1, ceid = -1,
 	return 1;
 }
 
-RP::ProgressBar(playerid, caixaid, pickupid, ceid, lista_Minerios:minerioid)
+MC::ProgressBar(playerid, caixaid, pickupid, ceid, lista_Minerios:minerioid)
 {
 	if(!IsPlayerConnected(playerid))
         goto Error;
@@ -145936,7 +145806,7 @@ RP::ProgressBar(playerid, caixaid, pickupid, ceid, lista_Minerios:minerioid)
     return 1;
 }
 
-RP::ProxDetectorS(Float:radi, playerid, targetid)
+MC::ProxDetectorS(Float:radi, playerid, targetid)
 {
     if(!CheckConnect(playerid) || !CheckConnect(targetid))
         return 0;
@@ -145962,7 +145832,7 @@ RP::ProxDetectorS(Float:radi, playerid, targetid)
 	return 0;
 }
 
-RP::PickupFazendeiro(playerid)
+MC::PickupFazendeiro(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -146061,7 +145931,7 @@ function Trash_Closest(playerid)
 	return closest_id;
 }
 
-RP::FillTrash(id)
+MC::FillTrash(id)
 {
 	new rand = random(10);
 	gMlixo[id][TrashLevel] += rand;
@@ -146890,7 +146760,7 @@ public OnPassswordHashMudarSenha(playerid) {
 }
 
 //--------------------Civil e Empregos------------------//
-RP::WarZoneCarros(carid)// Carros WarZone
+MC::WarZoneCarros(carid)// Carros WarZone
 {
 	for(new i=0;i<sizeof(CarroWarZone);++i)
 	{
@@ -146901,7 +146771,7 @@ RP::WarZoneCarros(carid)// Carros WarZone
 	}
 	return 0;
 }
-RP::CarrosPesquisa(carid)
+MC::CarrosPesquisa(carid)
 {
 	if(carid == CarrosFazendeiros[0] || carid == CarrosFazendeiros[1] || carid == CarrosFazendeiros[2])
 	{
@@ -146909,7 +146779,7 @@ RP::CarrosPesquisa(carid)
 	}
 	return 0;
 }
-RP::CarrosColheita(carid)
+MC::CarrosColheita(carid)
 {
 	if(carid == CarrosFazendeiros[10] || carid == CarrosFazendeiros[11] || carid == CarrosFazendeiros[12] || carid == CarrosFazendeiros[13] || carid == CarrosFazendeiros[14] || carid == CarrosFazendeiros[15])
 	{
@@ -146917,7 +146787,7 @@ RP::CarrosColheita(carid)
 	}
 	return 0;
 }
-RP::CarrosPlantacao(carid)
+MC::CarrosPlantacao(carid)
 {
 	if(carid == CarrosFazendeiros[3] || carid == CarrosFazendeiros[4] || carid == CarrosFazendeiros[5] || carid == CarrosFazendeiros[6] || carid == CarrosFazendeiros[7] || carid == CarrosFazendeiros[8] || carid == CarrosFazendeiros[9])
 	{
@@ -146926,7 +146796,7 @@ RP::CarrosPlantacao(carid)
 	return 0;
 }
 //---------------------Outros-------------------//
-RP::AutoEscolaCarros(carid)
+MC::AutoEscolaCarros(carid)
 {
 	for(new i=0;i<sizeof(CarrosAutoEscola);++i)
 	{
@@ -146937,7 +146807,7 @@ RP::AutoEscolaCarros(carid)
 	}
 	return 0;
 }
-RP::AluguelCarros1(carid)// Carros Aluguel 1
+MC::AluguelCarros1(carid)// Carros Aluguel 1
 {
 	for(new i=0;i<sizeof(VeiculosAluguel1);++i)
 	{
@@ -146948,7 +146818,7 @@ RP::AluguelCarros1(carid)// Carros Aluguel 1
 	}
 	return 0;
 }
-RP::AluguelCarros2(carid)// Carros Aluguel 2
+MC::AluguelCarros2(carid)// Carros Aluguel 2
 {
 	for(new i=0;i<sizeof(VeiculosAluguel2);++i)
 	{
@@ -146959,7 +146829,7 @@ RP::AluguelCarros2(carid)// Carros Aluguel 2
 	}
 	return 0;
 }
-RP::AluguelCarros3(carid)// Carros Aluguel 3(perto hq admin)
+MC::AluguelCarros3(carid)// Carros Aluguel 3(perto hq admin)
 {
 	for(new i=0;i<sizeof(VeiculosAluguel3);++i)
 	{
@@ -146970,7 +146840,7 @@ RP::AluguelCarros3(carid)// Carros Aluguel 3(perto hq admin)
 	}
 	return 0;
 }
-RP::BarcosAluguel(carid)// barcos Aluguel ls e lv
+MC::BarcosAluguel(carid)// barcos Aluguel ls e lv
 {
 	for(new i=0;i<sizeof(VeiculosAluguelBarcos);++i)
 	{
@@ -146981,7 +146851,7 @@ RP::BarcosAluguel(carid)// barcos Aluguel ls e lv
 	}
 	return 0;
 }
-RP::AeroAluguel(carid)// heli Aluguel aero ls e lv
+MC::AeroAluguel(carid)// heli Aluguel aero ls e lv
 {
 	for(new i=0;i<sizeof(VeiculosAluguelAero);++i)
 	{
@@ -146992,7 +146862,7 @@ RP::AeroAluguel(carid)// heli Aluguel aero ls e lv
 	}
 	return 0;
 }
-RP::AluguelCarros4(carid)// Carros Aluguel LV
+MC::AluguelCarros4(carid)// Carros Aluguel LV
 {
 	for(new i=0;i<sizeof(VeiculosAluguel4);++i)
 	{
@@ -147003,7 +146873,7 @@ RP::AluguelCarros4(carid)// Carros Aluguel LV
 	}
 	return 0;
 }
-RP::EventoCarros(carid)// Carros Evento
+MC::EventoCarros(carid)// Carros Evento
 {
 	for(new i=0;i<sizeof(CarrosEventos);++i)
 	{
@@ -147117,7 +146987,7 @@ stock NomeDaArma(ArmaID)
 	return name;
 }
 
-RP::ObjetoArma(Objid)
+MC::ObjetoArma(Objid)
 {
 	if(Objid == 331 || Objid == 333 || Objid == 334 || Objid == 335 || Objid == 336 || Objid == 337 || Objid == 338 || Objid == 339 || Objid == 341 || Objid == 321 ||
 	Objid == 322 || Objid == 323 || Objid == 324 || Objid == 325 || Objid == 326 || Objid == 342 || Objid == 343 || Objid == 344 || Objid == 346 || Objid == 347 ||
@@ -147130,7 +147000,7 @@ RP::ObjetoArma(Objid)
 	return 0;
 }
 
-RP::ItemProibido(Item)
+MC::ItemProibido(Item)
 {
 	if(Item == 19057 || Item == 19058 || Item == 11746 || Item == 2226 || Item == 1952 || Item == 980 || Item == 2966 || Item == 1271 || Item == 964 || Item == 2752 || Item == 3016 || Item == 370 || ObjetoAcessorio(Item))
 	{
@@ -147139,7 +147009,7 @@ RP::ItemProibido(Item)
 	return 0;
 }
 
-RP::IsABike(carid)
+MC::IsABike(carid)
 {
 	switch(GetVehicleModel(carid))
 	{
@@ -147149,7 +147019,7 @@ RP::IsABike(carid)
 	return 0;
 }
 
-RP::IsAMoto(carid)
+MC::IsAMoto(carid)
 {
 	switch(GetVehicleModel(carid))
 	{
@@ -147159,7 +147029,7 @@ RP::IsAMoto(carid)
 	return 0;
 }
 
-RP::IsACamOni(carid)
+MC::IsACamOni(carid)
 {
 	switch(GetVehicleModel(carid))
 	{
@@ -147169,7 +147039,7 @@ RP::IsACamOni(carid)
 	return 0;
 }
 
-RP::IsABarco(carid)
+MC::IsABarco(carid)
 {
     new oo = GetVehicleModel(carid);
  	if(oo == 430 || oo == 446 || oo == 452 || oo == 453 || oo == 454 || oo == 472 || oo == 473 || oo == 484 || oo == 493 || oo == 539 || oo == 595)
@@ -147195,7 +147065,7 @@ stock VerificarBarco(modelid)
 	return 0;
 }
 
-RP::IsAAviao(vehicleid)
+MC::IsAAviao(vehicleid)
 {
 	switch(GetVehicleModel(vehicleid))
 	{
@@ -147211,7 +147081,7 @@ RP::IsAAviao(vehicleid)
 	return 0;
 }
 
-RP::IsABoxCar(vehicleid) // BoxVille
+MC::IsABoxCar(vehicleid) // BoxVille
 {
 	if(GetVehicleModel(vehicleid) == 498 || GetVehicleModel(vehicleid) == 609)
 		return 1;
@@ -147219,7 +147089,7 @@ RP::IsABoxCar(vehicleid) // BoxVille
 	return 0;
 }
 
-RP::IsAPishing(playerid)
+MC::IsAPishing(playerid)
 {
 	switch(GetPlayerOrg(playerid))
 	{
@@ -147229,7 +147099,7 @@ RP::IsAPishing(playerid)
 	return 0;
 }
 
-RP::PrepararEntrada(iPlayer, Float: fPosX, Float: fPosY, Float: fPosZ, iTime)
+MC::PrepararEntrada(iPlayer, Float: fPosX, Float: fPosY, Float: fPosZ, iTime)
 {
     if(Timer_Congelar[iPlayer] != -1)
         KillTimer(Timer_Congelar[iPlayer]), Timer_Congelar[iPlayer] = -1;
@@ -147337,7 +147207,7 @@ public queryVincularDiscord(playerid)
 //     return 1;
 // }
 
-RP::VoltarCamera(playerid)
+MC::VoltarCamera(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -147354,7 +147224,7 @@ RP::VoltarCamera(playerid)
 	return 1;
 }
 
-RP::OnPlayerUseVendingMachine(playerid, &Float:health_given)
+MC::OnPlayerUseVendingMachine(playerid, &Float:health_given)
 {
 	if(GetPlayerMoneyEx(playerid) > 0)
 	{
@@ -147374,7 +147244,7 @@ RP::OnPlayerUseVendingMachine(playerid, &Float:health_given)
 	}
 }
 
-RP::WC_VendingMachineUsed(playerid, Float:health_given)
+MC::WC_VendingMachineUsed(playerid, Float:health_given)
 {
 	s_VendingUseTimer[playerid] = -1;
 
@@ -147392,7 +147262,7 @@ RP::WC_VendingMachineUsed(playerid, Float:health_given)
 	}
 }
 
-RP::DestroyPlayerVehicleInventory(playerid)
+MC::DestroyPlayerVehicleInventory(playerid)
 {
 	if(Iter_Contains(forVehInventario, playerid))
 		Iter_Remove(forVehInventario, playerid);
@@ -149671,7 +149541,7 @@ public OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
 	return 1;
 }
 
-RP::ScoreLevel(playerid)
+MC::ScoreLevel(playerid)
 {
 	if(PlayerInfo[playerid][pLevel] >= 100)
 	    SetPlayerConquista(playerid, conquista_nivel100);
@@ -149679,7 +149549,7 @@ RP::ScoreLevel(playerid)
 	SetPlayerScore(playerid, PlayerInfo[playerid][pLevel]);
 }
 
-RP::Slide(playerid)
+MC::Slide(playerid)
 {
     if(!Sliding[playerid])
         return 0;
@@ -149698,7 +149568,7 @@ RP::Slide(playerid)
 	SetTimerEx("Slide", 1000, false, "i", playerid);
 	return 1;
 }
-RP::Slidee(playerid)
+MC::Slidee(playerid)
 {
     if(!Sliding[playerid])
         return 0;
@@ -149712,7 +149582,7 @@ RP::Slidee(playerid)
 	SendClientMessage(playerid, COR_BRANCO, "Sua corda arrebentou, você pulou de um lugar muito alto !");
 	return 1;
 }
-RP::DescerCorda(playerid)
+MC::DescerCorda(playerid)
 {
 	Sliding[playerid] = false;
 
@@ -149722,12 +149592,12 @@ RP::DescerCorda(playerid)
 	TogglePlayerControllable(playerid, true);
 	SendClientMessage(playerid, COR_BRANCO, "Você desceu de um local muito alto e sua corda arrebentou !");
 }
-RP::RemoveBarraca(playerid)
+MC::RemoveBarraca(playerid)
 {
 	if(IsValidDynamicObject(TemBarraca[playerid]) && GetDynamicObjectModel(TemBarraca[playerid]) == 1457)
 		DestroyDynamicObject(TemBarraca[playerid]);
 }
-RP::RemoverParedao(playerid)
+MC::RemoverParedao(playerid)
 {
     if(GetPVarInt(playerid, "EditandoParedao") == 1)
 		SendClientMessage(playerid, COR_LIGHTRED, "* O seu paredão foi removido enquanto você estava editando, clique em ESC para cancelar a edição."), SetPVarInt(playerid, "EditandoParedao", 0);
@@ -149736,7 +149606,7 @@ RP::RemoverParedao(playerid)
 		DestroyDynamicObject(Paredao[playerid]);
 	PlantouParedao[playerid] = 0;
 }
-RP::RemoveCone(playerid, id)
+MC::RemoveCone(playerid, id)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -149755,7 +149625,7 @@ RP::RemoveCone(playerid, id)
  	ConeInfo[playerid][id][cCreated] = false;
     return 1;
 }
-RP::RemoveGangue(playerid)
+MC::RemoveGangue(playerid)
 {
 	if(!LixoInfo[playerid][lCreated])
 	    return 0;
@@ -149768,7 +149638,7 @@ RP::RemoveGangue(playerid)
  	LixoInfo[playerid][lCreated] = false;
 	return 1;
 }
-RP::RemoveBloqueio(playerid)
+MC::RemoveBloqueio(playerid)
 {
 	if(!BloqueioInfo[playerid][bqCreated])
 	    return 0;
@@ -149781,7 +149651,7 @@ RP::RemoveBloqueio(playerid)
  	BloqueioInfo[playerid][bqCreated] = false;
  	return 1;
 }
-RP::RemoveBarreira(playerid)
+MC::RemoveBarreira(playerid)
 {
 	if(!BarreiraInfo[playerid][brCreated])
 	    return 0;
@@ -149795,7 +149665,7 @@ RP::RemoveBarreira(playerid)
 	return 1;
 }
 
-RP::ClearChatbox(playerid, lines)
+MC::ClearChatbox(playerid, lines)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -149805,7 +149675,7 @@ RP::ClearChatbox(playerid, lines)
 	return 1;
 }
 
-RP::OnPlayerSave(playerid)
+MC::OnPlayerSave(playerid)
 {
 	if(!CheckConnect(playerid))
 		return 0;
@@ -149826,7 +149696,7 @@ RP::OnPlayerSave(playerid)
 	return 1;
 }
 
-RP::SalvarInventario(playerid)
+MC::SalvarInventario(playerid)
 {
 	if(!CheckConnect(playerid) || !Pode_SalvarInventario[playerid])
 		return 0;
@@ -149855,7 +149725,7 @@ RP::SalvarInventario(playerid)
 	return 1;
 }
 
-RP::SalvarMotoGuincho(playerid)
+MC::SalvarMotoGuincho(playerid)
 {
 	if(!CheckConnect(playerid))
 		return 0;
@@ -149867,7 +149737,7 @@ RP::SalvarMotoGuincho(playerid)
 	return 1;
 }
 
-RP::SalvarSafeDroga(playerid)
+MC::SalvarSafeDroga(playerid)
 {
 	if(!CheckConnect(playerid))
 		return 0;
@@ -149877,7 +149747,7 @@ RP::SalvarSafeDroga(playerid)
 	return 1;
 }
 
-RP::GuerraTr(playerid, trid)
+MC::GuerraTr(playerid, trid)
 {
 	if(!CheckConnect(playerid) || trid == -1 || !InfoTerritorio[trid][trGuerra])
  	{
@@ -150003,7 +149873,7 @@ stock GetPriceForTerritory(tr)
 	return 0;
 }
 
-RP::GranaTerritorios(playerid)
+MC::GranaTerritorios(playerid)
 {
 	new tr_id;
 
@@ -150046,28 +149916,28 @@ RP::GranaTerritorios(playerid)
 	return 1;
 }
 
-RP::Corrida()
+MC::Corrida()
 {
 	if(pcorrida > 0)
 	{
 			pcorrida = 0;
 	}
 }
-RP::CorridaOni()
+MC::CorridaOni()
 {
 	if(pcorridaoni > 0)
 	{
 			pcorridaoni = 0;
 	}
 }
-RP::Sinc()
+MC::Sinc()
 {
 	if(psinc > 0)
 	{
 			psinc = 0;
 	}
 }
-RP::SalarioPlayer(playerid)
+MC::SalarioPlayer(playerid)
 {
 	if(GetPlayerOrg(playerid) > 0)
 	{
@@ -150172,7 +150042,7 @@ RP::SalarioPlayer(playerid)
 	return 1;
 }
 
-RP::Sincronizar(playerid)
+MC::Sincronizar(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -150259,7 +150129,7 @@ public OnPlayerClickPlayer(playerid, clickedplayerid, CLICK_SOURCE:source)
 	return 1;
 }
 
-RP::Emboscada(playerid)
+MC::Emboscada(playerid)
 {
 	SendClientMessageToAll(COR_SERVER, "[EMBOSCADA] A emboscada chegou ao fim!");
 
@@ -150293,7 +150163,7 @@ public OnPlayerExitedMenu(playerid)
 	return 1;
 }
 
-RP::LimparFichaPenitenciaria(world)
+MC::LimparFichaPenitenciaria(world)
 {
 	new contarficha;
 
@@ -150344,7 +150214,7 @@ stock StopSoundInRange(Float:range, Float:x, Float:y, Float:z)
 	}
 }
 
-RP::ExplodirCaixa(caixaid)
+MC::ExplodirCaixa(caixaid)
 {
 	if(caixaid < 0 || caixaid > MAX_CAIXAS)
 	    return 0;
@@ -150407,7 +150277,7 @@ RP::ExplodirCaixa(caixaid)
 	return 1;
 }
 
-RP::RestoreCaixa(caixaid)
+MC::RestoreCaixa(caixaid)
 {
 	if(caixaid < 0 || caixaid > MAX_CAIXAS)
 	    return 0;
@@ -150570,7 +150440,7 @@ function TiroteioAtual(tiroteio)
 	return string;
 }
 
-RP::TempoTimer()
+MC::TempoTimer()
 {
 	if(TempoTiroteio >= 0 && TipoEvento == eventoTiroteio && TipoTiroteio != TIROTEIO_NULL)
 	{
@@ -150634,7 +150504,7 @@ RP::TempoTimer()
 	return 1;
 }
 
-RP::AtualizadorGlobal()
+MC::AtualizadorGlobal()
 {
     // Grana dos territórios
 
@@ -151086,7 +150956,7 @@ RP::AtualizadorGlobal()
 	return 1;
 }
 
-RP::Mover_Batatinha()
+MC::Mover_Batatinha()
 {
 	MoveObject(InfoBatatinha[bObject], 1357.293579, 1568.735839, 312.155761, 1.0, 0.000007, -0.000000, 95.999969);
 	InfoBatatinha[bMovendo] = false;
@@ -151101,14 +150971,14 @@ RP::Mover_Batatinha()
 	return 1;
 }
 
-RP::Voltar_Batatinha()
+MC::Voltar_Batatinha()
 {
 	MoveObject(InfoBatatinha[bObject], 1356.287841, 1568.025756, 312.155761, 1.0, 0.000007, 0.000000, 275.999969);
 	InfoBatatinha[bMovendo] = true;
 	return 1;
 }
 
-RP::Voltar_Batatinha_2()
+MC::Voltar_Batatinha_2()
 {
 	foreach(new l: PlayerLogged)
 	{
@@ -151218,8 +151088,8 @@ stock Caps_Lock(const texto[])
 	return Quantidade_Caps_Lock;
 }
 
-forward Clock();
-public Clock()
+forward Clock(playerid);
+public Clock(playerid)
 {
 	// Getar informações do relógio
 
@@ -151233,8 +151103,7 @@ public Clock()
 	if(ClockTime[tHour] == 0 && ClockTime[tMinute] == 0 && (ClockTime[tSecond] >= 0 || ClockTime[tSecond] <= 10))
 	{
 		format(string, 20, "%02d/%02d/%02d", ClockTime[dDay], ClockTime[dMonth], ClockTime[dYear]);
-
-		TextDrawSetString(Rodape[40], string);
+		PlayerTextDrawSetString(playerid, RodapePlayer[playerid][5], string);
 
 		// Verificar os bônus
 
@@ -151259,7 +151128,7 @@ public Clock()
 			format(MenuSistema[sistema_bonusrp][msAlteracao], 43, "Servidor, %s", ConverterUnix(gettime()));
 			format(MenuSistema[sistema_bonusplatina][msAlteracao], 43, "Servidor, %s", ConverterUnix(gettime()));
 
-		    SendClientMessageToAll(COR_LIGHTRED, "[Bônus OFF]: O Bônus SPM e a Caixa Platina foram desativados automaticamente :( :(");
+		    SendClientMessageToAll(COR_LIGHTRED, "[Bônus OFF]: O Bônus MC e a Caixa Platina foram desativados automaticamente :( :(");
 	     	SendClientMessageToAll(COR_LIGHTRED, "[Bônus OFF]: Será ativado novamente no próximo fim de semana :) :)");
 
 			MenuSistema[sistema_bonusrp][msStatus] = false;
@@ -151274,7 +151143,7 @@ public Clock()
 	return 1;
 }
 
-RP::ClockFunc()
+MC::ClockFunc()
 {
  	if(ClockTime[tHour] == 23 && ClockTime[tMinute] == 59 && ClockTime[tSecond] == 59)
 	{
@@ -151572,7 +151441,7 @@ RP::ClockFunc()
 	return 1;
 }
 
-RP::alterarDias()
+MC::alterarDias()
 {
 	CobrarImposto();
 
@@ -151585,7 +151454,7 @@ RP::alterarDias()
 	return 1;
 }
 
-RP::SetRightVehicleAngle(vehicleid, Float:r)
+MC::SetRightVehicleAngle(vehicleid, Float:r)
 {
 	if(!IsValidVehicle(vehicleid))
 		return 0;
@@ -151683,7 +151552,7 @@ stock IsVehicleOwned(vehicleid)
 	return 0;
 }
 
-RP::CargoValido(cargo)
+MC::CargoValido(cargo)
 {
 	switch(cargo)
 	{
@@ -151699,7 +151568,7 @@ RP::CargoValido(cargo)
 	return 0;
 }
 
-RP::IsValidRank(cargo)
+MC::IsValidRank(cargo)
 {
 	switch(cargo)
 	{
@@ -151715,7 +151584,7 @@ RP::IsValidRank(cargo)
 	return 0;
 }
 
-RP::TemVagaF(familyid)
+MC::TemVagaF(familyid)
 {
 	if(!IsFamiliaValida(familyid))
 	    return 0;
@@ -151728,7 +151597,7 @@ RP::TemVagaF(familyid)
 	return 0;
 }
 
-RP::CheckORGVIP()
+MC::CheckORGVIP()
 {
 	Loop:i(1, MAX_ORGS)
     {
@@ -152160,92 +152029,92 @@ stock TrocarNickEx(playerid, const x_Nick[], bool:MudandoFamilia = false)
 
 //==============================================================================
 
-RP::MovePFGate()
+MC::MovePFGate()
 {
 	MoveDynamicObject(portaPF[0], 2238.187011, 2450.392578, 10.403971, 0.8, 0.000000, 88.299949, 90.000000);
 	return 1;
 }
 
-RP::MovePFGate2()
+MC::MovePFGate2()
 {
 	MoveDynamicObject(portaPF[1], 2335.112060, 2443.806152, 7.016438, 2.0, 0.000000, 0.000000, -119.700088);
 	return 1;
 }
 
-RP::MovePFGate3()
+MC::MovePFGate3()
 {
 	MoveDynamicObject(portaPF[2], 2293.914794, 2497.287109, 4.687860, 2.0, 0.000000, 0.000000, 90.000000);
 	return 1;
 }
 
-RP::MoveEXERCITOGate()
+MC::MoveEXERCITOGate()
 {
 	MoveDynamicObject(portaoEXERCITO, 135.340042, 1984.739013, 20.531816, 3.0, 0.000000, 0.000000, 0.000000); // Fechado
 	return 1;
 }
 
-RP::MoveROTAGate()
+MC::MoveROTAGate()
 {
 	MoveDynamicObject(portaROTA[0], 922.956237, -1215.385864, 18.768325, 3.0, 0.000022, 0.000000, 89.999931);
 	MoveDynamicObject(portaROTA[1], 922.956237, -1226.906005, 18.768325, 3.0, -0.000022, 0.000000, -89.999931);
 	return 1;
 }
 
-RP::FecharPortaGabinete()
+MC::FecharPortaGabinete()
 {
 	MoveDynamicObject(governoPortinha, 353.476470, 165.369125, 1024.778564, 2.0, 0.000000, 0.000000, 0.000000);
 	return 1;
 }
 
-RP::fecharpeni()
+MC::fecharpeni()
 {
 	MoveDynamicObject(PortaoPeni, 2269.5090, -86.2981, 1988.5244, 2, 0.0000, 0.0000, 179.8000);
 	return 1;
 }
 
-RP::fecharpm1()
+MC::fecharpm1()
 {
 	MoveDynamicObject(PortaoPM1, 250.60001, 64.1, 1002.59998, 2.0);
 	return 1;
 }
 
-RP::fecharpm2()
+MC::fecharpm2()
 {
 	MoveDynamicObject(PortaoPM2,245.60001, 72.6, 1002.59998, 2);
 	return 1;
 }
 
-RP::fecharpm3()
+MC::fecharpm3()
 {
 	MoveDynamicObject(PortaoPM3,244.8, 75.1, 1002.79999, 2);
 	return 1;
 }
 
-RP::fecharpm4()
+MC::fecharpm4()
 {
 	MoveDynamicObject(PortaoPM4,248.10001, 76.6, 1002.59998, 2);
 	return 1;
 }
 
-RP::fechargaragem()
+MC::fechargaragem()
 {
 	MoveDynamicObject(portagaragem,1546.0000000,-1627.6000000,15.2000000, 2);
 	return 1;
 }
 
-RP::fecharelevadorbope()
+MC::fecharelevadorbope()
 {
 	MoveDynamicObject(elevadorbope,356.67950, -1471.61646, 37.04510, 5, 0.00000, 0.00000, 303.55640);
 	return 1;
 }
 
-RP::PortaoGov2()
+MC::PortaoGov2()
 {
 	MoveDynamicObject(PortaoGov, 1539.598876, -1838.464965, 15.526876, 2.0);
 	return 1;
 }
 
-RP::PortaoReporter2()
+MC::PortaoReporter2()
 {
 	MoveDynamicObject(PortaoReporter,777.70001, -1385.09998, 14.3, 2);
 	return 1;
@@ -152259,37 +152128,37 @@ public PortaoPC2()
 	return 1;
 }
 
-RP::Closepadm()
+MC::Closepadm()
 {
 	MoveDynamicObject(portaoadm[0], 2423.8999, -2083.80005, 15.3, 2.9);
 	MoveDynamicObject(portaoadm[1], 2423.8999, -2095.30005, 15.3, 2.0);
 	return 1;
 }
 
-RP::PortaoHospital()
+MC::PortaoHospital()
 {
 	MoveDynamicObject(hospitalGate, 1144.874389, -1369.187988, 15.558365, 2.0, 0.000000, 0.000000, 180.000000);
 	return 1;
 }
 
-RP::PortaoDetran2()
+MC::PortaoDetran2()
 {
 	MoveDynamicObject(PortaoDetran, 2441.80102539, -1550.05444335, 22.40757369, 2);
 	return 1;
 }
 
-RP::PortaoX12()
+MC::PortaoX12()
 {
 	MoveDynamicObject(PortaoX1,-2321.5114746094, -1619.4454345703, 484.98388671875, 2);
 	return 1;
 }
 
-RP::fechartaxista()
+MC::fechartaxista()
 {
 	MoveDynamicObject(ptaxista, 619.10833740, -1502.33935547, 16.64171410,3);
 }
 
-RP::MoveElevatorGate()
+MC::MoveElevatorGate()
 {
 	if(ElevatorGateTimer != -1)
 	    KillTimer(ElevatorGateTimer);
@@ -152300,7 +152169,7 @@ RP::MoveElevatorGate()
 }
 
 // pedagio
-RP::FecharPedagio(objectid)
+MC::FecharPedagio(objectid)
 {
 	if(objectid == Pedagio[0])
     {
@@ -152572,7 +152441,7 @@ stock GetPlayerSpeed(playerid,bool:kmh2)
     return kmh2?floatround(rtn * 100 * 1.61):floatround(rtn * 100);
 }
 
-RP::VoltarCarroForte(carid)
+MC::VoltarCarroForte(carid)
 {
     SetVehicleToRespawn(carid);
     return 1;
@@ -152781,7 +152650,7 @@ stock IsStringSame(const string1[], const string2[], len)
     return 1;
 }
 
-RP::RemovePlayerFromVehicleEx(playerid)
+MC::RemovePlayerFromVehicleEx(playerid)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -153544,7 +153413,7 @@ stock AtualizarFamilia(familyid, position = false)
     return 1;
 }
 
-RP::TendoRoubo(rouboid)
+MC::TendoRoubo(rouboid)
 {
 	foreach(new i: PlayerLogged)
 	{
@@ -153554,7 +153423,7 @@ RP::TendoRoubo(rouboid)
 	return 0;
 }
 
-RP::ContarJogadores()
+MC::ContarJogadores()
 {
 	new	Jogadores;
 	foreach(new i: Player)
@@ -153565,7 +153434,7 @@ RP::ContarJogadores()
 	return Jogadores;
 }
 
-RP::ContarJogadores2(plataforma)
+MC::ContarJogadores2(plataforma)
 {
 	new	Jogadores;
 	foreach(new i: Player)
@@ -153584,7 +153453,7 @@ RP::ContarJogadores2(plataforma)
 	return Jogadores;
 }
 
-RP::TempoEntrarArena(playerid, arena)
+MC::TempoEntrarArena(playerid, arena)
 {
 	if(!CheckConnect(playerid))
 		return 0;
@@ -153635,7 +153504,7 @@ RP::TempoEntrarArena(playerid, arena)
 	return 1;
 }
 
-RP::Iniciar_ER_Veiculos()
+MC::Iniciar_ER_Veiculos()
 {
 	if(TipoEvento == eventoDerby)
 	{
@@ -153685,7 +153554,7 @@ RP::Iniciar_ER_Veiculos()
 	return 1;
 }
 
-RP::GetAmmo(playerid, WEAPON:wep, ammo, i)
+MC::GetAmmo(playerid, WEAPON:wep, ammo, i)
 {
     new WEAPON:newwep, newammo;
 
@@ -153733,7 +153602,7 @@ RP::GetAmmo(playerid, WEAPON:wep, ammo, i)
 	return 1;
 }
 
-RP::GetAmmo2(playerid, WEAPON:wep, ammo, i)
+MC::GetAmmo2(playerid, WEAPON:wep, ammo, i)
 {
     new WEAPON:newwep, newammo;
 
@@ -153791,7 +153660,7 @@ stock GetPixacaoOwner(i)
 	return dono;
 }
 
-RP::RandomServerNamesFix()
+MC::RandomServerNamesFix()
 {
 	SyncTime();
 
@@ -153804,7 +153673,7 @@ RP::RandomServerNamesFix()
     return 1;
 }
 
-RP::CountDown()
+MC::CountDown()
 {
     --NumCont;
 
@@ -153824,7 +153693,7 @@ RP::CountDown()
     return 1;
 }
 
-RP::SairHospital(playerid)
+MC::SairHospital(playerid)
 {
 	if(!SetarHospital[playerid])
 	    return 0;
@@ -153876,7 +153745,7 @@ RP::SairHospital(playerid)
  	return 1;
 }
 
-RP::SairConsulta(playerid)
+MC::SairConsulta(playerid)
 {
     PlayerTextDrawHide(playerid, TextHospital[playerid]);
     showBalao(playerid, "~n~Você acabou de receber alta do hospital!", 5000, .hosp = 1);
@@ -153917,7 +153786,7 @@ RP::SairConsulta(playerid)
  	return 1;
 }
 
-RP::CameraEnd(targetid, playerid)
+MC::CameraEnd(targetid, playerid)
 {
     TogglePlayerControllable(targetid, true);
     TogglePlayerControllable(playerid, true);
@@ -153935,7 +153804,7 @@ RP::CameraEnd(targetid, playerid)
     return 1;
 }
 
-RP::SparkCreate(Float:X, Float:Y, Float:Z, objectid, playerid, targetid)
+MC::SparkCreate(Float:X, Float:Y, Float:Z, objectid, playerid, targetid)
 {
 	if(!IsPlayerConnected(playerid) || !IsPlayerConnected(targetid))
 	    return 0;
@@ -153957,7 +153826,7 @@ RP::SparkCreate(Float:X, Float:Y, Float:Z, objectid, playerid, targetid)
 	return 1;
 }
 
-RP::Spark(objectid)
+MC::Spark(objectid)
 {
 	if(IsValidDynamicObject(objectid) && GetDynamicObjectModel(objectid) == 18668)
     	DestroyDynamicObject(objectid);
@@ -153980,7 +153849,7 @@ stock AlertaCop(const Msg[])
 	}
 }
 
-RP::ContagemRoubo_(playerid, Float:X, Float:Y, Float:Z, Float:A)
+MC::ContagemRoubo_(playerid, Float:X, Float:Y, Float:Z, Float:A)
 {
     --TempoRoubo_[playerid];
 
@@ -154213,7 +154082,7 @@ RP::ContagemRoubo_(playerid, Float:X, Float:Y, Float:Z, Float:A)
     return 1;
 }
 
-RP::ContagemInvasao_(playerid, Float:X, Float:Y, Float:Z, world)
+MC::ContagemInvasao_(playerid, Float:X, Float:Y, Float:Z, world)
 {
     new local = world == 0 ? 4 : 1,
         tempo = world == 0 ? 100 : 120,
@@ -154362,7 +154231,7 @@ RP::ContagemInvasao_(playerid, Float:X, Float:Y, Float:Z, world)
    	return 1;
 }
 
-RP::KickTime(p)
+MC::KickTime(p)
 {
    #undef Kick
    Kick(p);
@@ -154370,7 +154239,7 @@ RP::KickTime(p)
    return 1;
 }
 
-RP::BanTime(p)
+MC::BanTime(p)
 {
    #undef Ban
    Ban(p);
@@ -154378,7 +154247,7 @@ RP::BanTime(p)
    return 1;
 }
 
-RP::atualizarPlacar(playerid)
+MC::atualizarPlacar(playerid)
 {
 	#define MAX_PLACAR (5)
 
@@ -154451,7 +154320,7 @@ stock hidePlayerPlacar(playerid)
 	return 1;
 }
 
-RP::IniciarEvento(playerid)
+MC::IniciarEvento(playerid)
 {
      if(iniciarrally[playerid] != 0 && iniciartrilha[playerid] != 0 && iniciarcross[playerid] != 0 && iniciarbarco[playerid] != 0 && iniciarkart[playerid] != 0 && iniciartrato[playerid] != 0 && corridamaluca[playerid] != 0 || NaPorraDoEvento[playerid] != false)
      {
@@ -154486,14 +154355,14 @@ RP::IniciarEvento(playerid)
      return 1;
 }
 
-RP::TempoImobilizado(playerid)
+MC::TempoImobilizado(playerid)
 {
 	 TogglePlayerControllable(playerid, true);
 	 pimobilizado[playerid] = 0;
 	 ClearAnimations(playerid);
 }
 
-RP::NickBrilhoso(playerid)
+MC::NickBrilhoso(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -154512,7 +154381,7 @@ RP::NickBrilhoso(playerid)
 	return 1;
 }
 
-RP::CarroBrilhoso(playerid)
+MC::CarroBrilhoso(playerid)
 {
 	if(!CheckConnect(playerid))
 	    return 0;
@@ -154532,7 +154401,7 @@ RP::CarroBrilhoso(playerid)
 	return 1;
 }
 
-RP::VoltarFazenda(borse)
+MC::VoltarFazenda(borse)
 {
 	if(!FazendaInfo[borse][fCreated])
 	    return 0;
@@ -154548,7 +154417,7 @@ RP::VoltarFazenda(borse)
 	return 1;
 }
 
-RP::TempoConsertarEx(playerid, cofre)
+MC::TempoConsertarEx(playerid, cofre)
 {
 	if(IsACop(playerid))
 	{
@@ -154587,7 +154456,7 @@ RP::TempoConsertarEx(playerid, cofre)
 	return 1;
 }
 
-RP::TempoExplodir(playerid)
+MC::TempoExplodir(playerid)
 {
 	if(DinamitouCofre[playerid] != -1)
 	{
@@ -154780,7 +154649,7 @@ RP::TempoExplodir(playerid)
 	return 1;
 }
 
-RP::MoverPeni(playerid, giveplayerid)
+MC::MoverPeni(playerid, giveplayerid)
 {
 	if(!DeslogandoEnforcer[playerid] || PlayerInfo[playerid][pJailed] > 0)
   		return 0;
@@ -154853,7 +154722,7 @@ RP::MoverPeni(playerid, giveplayerid)
 	return 1;
 }
 
-RP::MoverPeniCela(playerid, giveplayerid)
+MC::MoverPeniCela(playerid, giveplayerid)
 {
 	if(!DeslogandoEnforcer[playerid] || PlayerInfo[playerid][pJailed] > 0)
   		return 0;
@@ -154925,7 +154794,7 @@ RP::MoverPeniCela(playerid, giveplayerid)
 	return 1;
 }
 
-RP::TerminarTutorial(playerid)
+MC::TerminarTutorial(playerid)
 {
     ClearChatbox(playerid, 100);
 
@@ -154997,12 +154866,12 @@ RP::TerminarTutorial(playerid)
     SendClientMessage(playerid, COR_AMARELO, "Tutorial completo. Em caso de dúvidas digite: {FFFFFF}/ajuda{FFFF00}!");
 	SendClientMessage(playerid, COR_AMARELO, "Siga o ícone vermelho marcado no seu mapa para pegar seu primeiro emprego!");
 
-    EnviarNotificacao(PlayerName(playerid), "SPM Informa", "Seja bem vindo ao servidor, caso tenha duvidas digite: /faq ou /atendimento.");
+    EnviarNotificacao(PlayerName(playerid), "MC Informa", "Seja bem vindo ao servidor, caso tenha duvidas digite: /faq ou /atendimento.");
 
 	ShowPlayerDialog(playerid, DIALOG_TUTORIAL_3, DIALOG_STYLE_MSGBOX, "Sistema de Fome e Sede:", "{ff6347}Alerta: {A4A4A4}Deseja deixar o sistema de Fome e Sede {01DF01}ATIVO {FFFFFF}?\n\n\
     {2E9AFE}Obs: {FFFFFF}Com o sistema ativo você recebe mais experiências por Cada Salário(PayDay).\n\
     {FFFFFF}Você poderá inverter essa configuração posteriormente utilizando os comando\n\
-    (/configuracoes) ou (/menuSPM).\n\n\
+    (/configuracoes) ou (/menuMC).\n\n\
     {A4A4A4}Escolha uma Opção Abaixo:", "Ativado", "Desativado");
 }
 
@@ -155018,7 +154887,7 @@ stock VerificarFakes(playerid, const ip[])
   	return 1;
 }
 
-RP::LiberarEnforcer(playerid)
+MC::LiberarEnforcer(playerid)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -155027,7 +154896,7 @@ RP::LiberarEnforcer(playerid)
 	return 1;
 }
 
-RP::PiscarFarol(playerid)
+MC::PiscarFarol(playerid)
 {
 	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 	{
@@ -155056,7 +154925,7 @@ RP::PiscarFarol(playerid)
 	return 1;
 }
 
-RP::CobrarImposto()
+MC::CobrarImposto()
 {
 	new
 	    Query[99];
@@ -155331,7 +155200,7 @@ public OnRconLoginAttempt(ip[], password[], success)
 	return 1;
 }
 
-RP::Contagem1(playerid)
+MC::Contagem1(playerid)
 {
     TogglePlayerControllable(playerid, false);
 
@@ -155344,7 +155213,7 @@ RP::Contagem1(playerid)
 	SetTimerEx("Contagem2", 1000, false, "i", playerid);
 }
 
-RP::Contagem2(playerid)
+MC::Contagem2(playerid)
 {
 	SetPlayerFacingAngle(playerid, 88.8775);
 	SetCameraBehindPlayer(playerid);
@@ -155353,7 +155222,7 @@ RP::Contagem2(playerid)
 	SetTimerEx("Contagem3", 1000, false, "i", playerid);
 }
 
-RP::Contagem3(playerid)
+MC::Contagem3(playerid)
 {
 	SetPlayerFacingAngle(playerid, 358.8774);
 	SetCameraBehindPlayer(playerid);
@@ -155362,7 +155231,7 @@ RP::Contagem3(playerid)
 	SetTimerEx("Contagem4", 1000, false, "i", playerid);
 }
 
-RP::Contagem4(playerid)
+MC::Contagem4(playerid)
 {
 	SetPlayerFacingAngle(playerid, 178.8775);
 	SetCameraBehindPlayer(playerid);
@@ -155371,7 +155240,7 @@ RP::Contagem4(playerid)
 	SetTimerEx("Contagem5", 1000, false, "i", playerid);
 }
 
-RP::Contagem5(playerid)
+MC::Contagem5(playerid)
 {
 	new
 		forplayerid = Duelo[playerid];
@@ -155581,7 +155450,7 @@ public OnPlayerBuyFurnitureObject(playerid, modelid, price)
 	return 1;
 }
 
-RP::OnInsertMovelOnDatabase(house_id, objindex)
+MC::OnInsertMovelOnDatabase(house_id, objindex)
 {
 	MovelInfo[house_id][objindex][mID_SQL] = cache_insert_id();
 }
@@ -155791,7 +155660,7 @@ stock ChecarAgendado(playerid)
     return 1;
 }
 
-RP::ChecarAgendado_(playerid)
+MC::ChecarAgendado_(playerid)
 {
     if(cache_num_rows())
 	{
@@ -155944,7 +155813,7 @@ public OnPlayerClickMap(playerid, Float:fX, Float:fY, Float:fZ)
 	return 1;
 }
 
-RP::OnPlayerFakeKill(playerid, spoofedid, spoofedreason, faketype)
+MC::OnPlayerFakeKill(playerid, spoofedid, spoofedreason, faketype)
 {
 	if(playerid == INVALID_PLAYER_ID || spoofedid == INVALID_PLAYER_ID)
 	    return 0;
@@ -155967,7 +155836,7 @@ RP::OnPlayerFakeKill(playerid, spoofedid, spoofedreason, faketype)
 	return 1;
 }
 
-RP::OnPlayerLagout(playerid, lagtype, ping)
+MC::OnPlayerLagout(playerid, lagtype, ping)
 {
 	if(!MenuSistema[sistema_kickauto][msStatus] || lagtype != FL_KICK_TYPE_DESYNC_LAG)
 	    return 0;
@@ -155990,7 +155859,7 @@ RP::OnPlayerLagout(playerid, lagtype, ping)
 	return 1;
 }
 
-RP::OnPlayerBreakAir(playerid, breaktype)
+MC::OnPlayerBreakAir(playerid, breaktype)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -156105,7 +155974,7 @@ stock VerificarSomadorTP(playerid)
 	return 1;
 }
 
-RP::OnPlayerSpeedCheat(playerid, speedtype, speed)
+MC::OnPlayerSpeedCheat(playerid, speedtype, speed)
 {
 	if(!IsPlayerConnected(playerid))
 	    return 0;
@@ -156225,7 +156094,7 @@ stock ChecarBanimento(playerid)
     return 1;
 }
 
-RP::ChecarBanimentoMySQL(playerid)
+MC::ChecarBanimentoMySQL(playerid)
 {
     if(cache_num_rows())
     {
@@ -156251,7 +156120,7 @@ RP::ChecarBanimentoMySQL(playerid)
     return 1;
 }
 
-RP::ChecarBanimentoMySQL_2(playerid, BanID)
+MC::ChecarBanimentoMySQL_2(playerid, BanID)
 {
     if(cache_num_rows())
     {
@@ -156267,7 +156136,7 @@ RP::ChecarBanimentoMySQL_2(playerid, BanID)
     return 1;
 }
 
-RP::ChecarBanimentoMySQL_3(playerid)
+MC::ChecarBanimentoMySQL_3(playerid)
 {
 	if(cache_num_rows())
 	{
@@ -156333,7 +156202,7 @@ RP::ChecarBanimentoMySQL_3(playerid)
     return 0;
 }
 
-RP::OnKick(playerid)
+MC::OnKick(playerid)
 {
     Kick(playerid);
     return 1;
@@ -156348,7 +156217,7 @@ stock LoadWeaponsToFile(playerid)
 	return 1;
 }
 
-RP::_LoadWeaponsToFile(playerid)
+MC::_LoadWeaponsToFile(playerid)
 {
     ResetPlayerWeapons(playerid);
 
@@ -156404,7 +156273,7 @@ stock SaveWeaponsToFile(playerid)
 	return 1;
 }
 
-RP::VerificarGanhador()
+MC::VerificarGanhador()
 {
 	if(EventoInfo[eVagas] == 1)
 	{
@@ -156437,7 +156306,7 @@ RP::VerificarGanhador()
 	return 1;
 }
 
-RP::VerificarHumanos(playerid)
+MC::VerificarHumanos(playerid)
 {
 	new QuantidadeHumanos;
 
@@ -156457,7 +156326,7 @@ RP::VerificarHumanos(playerid)
 	return 1;
 }
 
-RP::VerificarInfectados(playerid)
+MC::VerificarInfectados(playerid)
 {
     new QuantidadeInfectados;
 
@@ -156477,7 +156346,7 @@ RP::VerificarInfectados(playerid)
     return 1;
 }
 
-RP::DisputaHitAss(playerid)
+MC::DisputaHitAss(playerid)
 {
 	TOPORG[topUltimaHora] = ClockTime[tHour];
 
@@ -156521,7 +156390,7 @@ RP::DisputaHitAss(playerid)
     Disputa[8] = Disputa[26] = 0;
 }
 
-RP::DisputaGangster(playerid)
+MC::DisputaGangster(playerid)
 {
 	KillTimer(TempoDisputa);
     TempoDisputa = SetTimer("DisputaMafiosos", 5000, false); // Disputa Mafiosos
@@ -156571,7 +156440,7 @@ RP::DisputaGangster(playerid)
 	Disputa[5] = Disputa[15] = Disputa[18] = Disputa[19] = Disputa[23] = Disputa[11] = 0;
 }
 
-RP::DisputaMafiosos(playerid)
+MC::DisputaMafiosos(playerid)
 {
 	KillTimer(TempoDisputa);
     TempoDisputa = SetTimer("DisputaTerrorista", 5000, false); // Disputa Terroristas
@@ -156597,7 +156466,7 @@ RP::DisputaMafiosos(playerid)
 	Disputa[22] = Disputa[20] = Disputa[10] = 0;
 }
 
-RP::DisputaTerrorista()
+MC::DisputaTerrorista()
 {
 	KillTimer(TempoDisputa);
     TempoDisputa = SetTimer("DisputaMercenarios", 5000, false); // Disputa Mercenário
@@ -156618,7 +156487,7 @@ RP::DisputaTerrorista()
 	return 1;
 }
 
-RP::DisputaMercenarios(playerid)
+MC::DisputaMercenarios(playerid)
 {
     KillTimer(TempoDisputa);
     TempoDisputa = SetTimer("DisputaCOP", 5000, false); // Disputa COP
@@ -156639,7 +156508,7 @@ RP::DisputaMercenarios(playerid)
 	return 1;
 }
 
-RP::DisputaCOP()
+MC::DisputaCOP()
 {
 	KillTimer(TempoDisputa);
     //====================[ Disputa COPs ]====================//
@@ -156716,7 +156585,7 @@ RP::DisputaCOP()
     return 1;
 }
 
-RP::IniciarContagemHumanos()
+MC::IniciarContagemHumanos()
 {
 	foreach(new i: Player)
 	{
@@ -156756,7 +156625,7 @@ RP::IniciarContagemHumanos()
 	return 1;
 }
 
-RP::PlacarQuarentena()
+MC::PlacarQuarentena()
 {
 	new QuantidadeHumanos, QuantidadeInfectados = 0;
 
@@ -156781,7 +156650,7 @@ RP::PlacarQuarentena()
 	return 0;
 }
 
-RP::InfectadosGanharam()
+MC::InfectadosGanharam()
 {
 	new QuantidadeHumanos;
 
@@ -156838,7 +156707,7 @@ RP::InfectadosGanharam()
 	return 1;
 }
 
-RP::HumanosGanharam()
+MC::HumanosGanharam()
 {
 	new QuantidadeInfectados;
 
@@ -156926,7 +156795,7 @@ stock RemovePlayerQuarentena(playerid)
 	return 1;
 }
 
-RP::WarWins(warwins)
+MC::WarWins(warwins)
 {
 	if(IsValidDynamicPickup(MaletaPickup) && GetDynamicPickupModel(MaletaPickup) == 1210)
  		DestroyDynamicPickup(MaletaPickup);
@@ -157000,7 +156869,7 @@ RP::WarWins(warwins)
 	return 1;
 }
 
-RP::VerificarTitulos(playerid)
+MC::VerificarTitulos(playerid)
 {
 	if(CheckConnect(playerid))
 	{
@@ -157112,18 +156981,18 @@ RP::VerificarTitulos(playerid)
 	return 1;
 }
 
-RP::ColocarAureola(playerid)
+MC::ColocarAureola(playerid)
 {
 	SetPlayerAttachedObject(playerid,9,2992,2,0.306000,-0.012000,0.009000,0.000000,-95.299942,-1.399999,1.000000,1.000000,1.000000);
   	return 1;
 }
 
-RP::TirarAureola(playerid)
+MC::TirarAureola(playerid)
 {
     RemovePlayerAttachedObject(playerid, 9);
 }
 
-RP::mostrarTelaLogin(playerid)
+MC::mostrarTelaLogin(playerid)
 {
 	if(CheckConnect(playerid))
 	{
@@ -157133,9 +157002,9 @@ RP::mostrarTelaLogin(playerid)
 
 	if(playerIsBanned[playerid])
 	{
-		Loop:i(0, 25)
+		Loop:i(0, 8)
  			TextDrawHideForPlayer(playerid, loadTela[i]);
-        PlayerTextDrawDestroy(playerid, loadTelaPlayer[playerid]);
+        PlayerTextDrawDestroy(playerid, loadProgressBar[playerid]);
 
 	    ClearChatbox(playerid, 25);
 		SendClientMessage(playerid, COR_LIGHTRED, "[Aviso] {FFFFFF}Sua conta está banida do servidor!");
@@ -157151,39 +157020,49 @@ RP::mostrarTelaLogin(playerid)
 		Kick(playerid);
 		return 0;
 	}
-
-	if(CarregandoTelaLogin[playerid] > 0 && CarregandoTelaLogin[playerid] < 100)
+	if (CarregandoTelaLogin[playerid] > 0 && CarregandoTelaLogin[playerid] < 100)
 	{
-	    CarregandoTelaLogin[playerid]++;
+		CarregandoTelaLogin[playerid]++;
 
-	    format(stringPCMD, 16, "%d%", CarregandoTelaLogin[playerid]);
-	    PlayerTextDrawSetString(playerid, loadTelaPlayer[playerid], stringPCMD);
+		// Inline do LoadProgress_Set (sem texto)
+		if (loadProgressBar[playerid] != PlayerText:INVALID_TEXT_DRAW)
+		{
+			new p = CarregandoTelaLogin[playerid];
+			if (p < 0) p = 0;
+			if (p > 100) p = 100;
+
+			new Float:width = 589.0 * float(p) / 100.0; // largura total da barra = 589
+			if (width < 1.0) width = 1.0;
+
+			PlayerTextDrawTextSize(playerid, loadProgressBar[playerid], width, 12.0);
+			PlayerTextDrawShow(playerid, loadProgressBar[playerid]);
+		}
 	}
-	else if(CarregandoTelaLogin[playerid] >= 100)
+	else if (CarregandoTelaLogin[playerid] >= 100)
 	{
-	    CarregandoTelaLogin[playerid] = 0;
+		CarregandoTelaLogin[playerid] = 0;
 
-		Loop:i(0, 24)
- 			TextDrawHideForPlayer(playerid, loadTela[i]);
-        PlayerTextDrawDestroy(playerid, loadTelaPlayer[playerid]);
+		// Esconde globais da tela de load
+		Loop:i(0, 8) {
+			TextDrawHideForPlayer(playerid, loadTela[i]);
+			PlayerTextDrawDestroy(playerid, loadProgressBar[playerid]);
+		}
 
 		KillTimer(TimerLogin[playerid]);
 
-		if(gPlayerAccount[playerid])
+		if (gPlayerAccount[playerid])
 		{
-		    new Query[184];
-
-		    mysql_format(MySQL, Query, sizeof Query, "SELECT `LogarDireto`, `DeslogouGMX`, `IP`, `LogarDiretoIP`, `Serial`, `LogarDiretoSerial`, `UltimaPosicao_Pos` FROM `players` WHERE BINARY `Nick` = '%e' LIMIT 1;", PlayerName(playerid));
-		    mysql_tquery(MySQL, Query, "queryVerificarLoginDireto", "d", playerid);
+			new Query[184];
+			mysql_format(MySQL, Query, sizeof Query, "SELECT `LogarDireto`, `DeslogouGMX`, `IP`, `LogarDiretoIP`, `Serial`, `LogarDiretoSerial`, `UltimaPosicao_Pos` FROM `players` WHERE BINARY `Nick` = '%e' LIMIT 1;", PlayerName(playerid));
+			mysql_tquery(MySQL, Query, "queryVerificarLoginDireto", "d", playerid);
 		}
 		else
 		{
-            MostrarTelaLogin(playerid);
+			MostrarTelaLogin(playerid);
 		}
 	}
 	return 1;
 }
-
 // Animação Login
 stock MostrarTelaLogin(playerid)
 {
@@ -157199,7 +157078,7 @@ stock MostrarTelaLogin(playerid)
 	return 1;
 }
 
-RP::Climas()
+MC::Climas()
 {
 	new
 		random_weather = random(sizeof(PrevisaoInfo)),
@@ -157212,7 +157091,7 @@ RP::Climas()
 	return 1;
 }
 
-RP::contarx1()
+MC::contarx1()
 {
 	switch(countx1)
 	{
@@ -157648,7 +157527,7 @@ stock InitLoading(playerid)
     return 1;
 }
 
-RP::runLoading(playerid, locate)
+MC::runLoading(playerid, locate)
 {
 	if(locate >= 8)
 	{
@@ -158957,7 +158836,7 @@ CMD:inventario2(playerid)
 {
 	for(new i; i < 109; i++)
 	{
-		PlayerTextDrawShow(playerid, invSPM[playerid][i]);
+		PlayerTextDrawShow(playerid, invMC[playerid][i]);
 	}
 	return 1;
 }
@@ -159019,7 +158898,7 @@ alias:inventario("i", "inv", "bolsa", "mochila")
 
 // ------------------------ [ Query ] ------------------------------------------
 
-RP::queryVerificarConta(playerid)
+MC::queryVerificarConta(playerid)
 {
     if(cache_num_rows())
     {
@@ -159044,7 +158923,7 @@ stock getNickById(id)
 	return nick;
 }
 
-RP::queryRegistro(playerid, const password[])
+MC::queryRegistro(playerid, const password[])
 {
     if(cache_num_rows())
     {
@@ -159090,7 +158969,7 @@ RP::queryRegistro(playerid, const password[])
 	return 1;
 }
 
-RP::queryAgendarPlayer(playerid, const playa[], tempo, avisos, const result[])
+MC::queryAgendarPlayer(playerid, const playa[], tempo, avisos, const result[])
 {
 	if(cache_num_rows())
 	{
@@ -159112,7 +158991,7 @@ RP::queryAgendarPlayer(playerid, const playa[], tempo, avisos, const result[])
 	return 1;
 }
 
-RP::queryMostrarAvatar(playerid, i, const numero[])
+MC::queryMostrarAvatar(playerid, i, const numero[])
 {
 	new icone;
 
@@ -159336,7 +159215,7 @@ RP::queryMostrarAvatar(playerid, i, const numero[])
 	return 1;
 }
 
-RP::queryBanOFF(playerid, const name[], banirip, const result[])
+MC::queryBanOFF(playerid, const name[], banirip, const result[])
 {
 	if(cache_num_rows())
 	{
@@ -159369,7 +159248,7 @@ RP::queryBanOFF(playerid, const name[], banirip, const result[])
 	return 1;
 }
 
-RP::querySBanOFF(playerid, const name[], banirip, const result[])
+MC::querySBanOFF(playerid, const name[], banirip, const result[])
 {
 	if(cache_num_rows())
 	{
@@ -159401,7 +159280,7 @@ RP::querySBanOFF(playerid, const name[], banirip, const result[])
 	return 1;
 }
 
-RP::queryBanOFF2(playerid, const name[], const result[])
+MC::queryBanOFF2(playerid, const name[], const result[])
 {
 	if(cache_num_rows())
 	{
@@ -159433,7 +159312,7 @@ RP::queryBanOFF2(playerid, const name[], const result[])
 	return 1;
 }
 
-RP::queryBanTempOFF(playerid, const name[], dias, banirip, const result[])
+MC::queryBanTempOFF(playerid, const name[], dias, banirip, const result[])
 {
 	if(cache_num_rows())
 	{
@@ -159465,7 +159344,7 @@ RP::queryBanTempOFF(playerid, const name[], dias, banirip, const result[])
 	return 1;
 }
 
-RP::mostrarMusicas_2(playerid)
+MC::mostrarMusicas_2(playerid)
 {
 	if(cache_num_rows())
 	{
@@ -159477,7 +159356,7 @@ RP::mostrarMusicas_2(playerid)
 	return 1;
 }
 
-RP::mostrarMusicas(playerid)
+MC::mostrarMusicas(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -159512,7 +159391,7 @@ RP::mostrarMusicas(playerid)
 	return rows;
 }
 
-RP::alterarIcone(playerid)
+MC::alterarIcone(playerid)
 {
 	if(cache_num_rows())
 	{
@@ -159536,7 +159415,7 @@ RP::alterarIcone(playerid)
 	return 1;
 }
 
-RP::atualizarNomeChamada(playerid)
+MC::atualizarNomeChamada(playerid)
 {
 	if(cache_num_rows())
 	{
@@ -159552,7 +159431,7 @@ RP::atualizarNomeChamada(playerid)
 	return 1;
 }
 
-RP::adicionarContato(playerid)
+MC::adicionarContato(playerid)
 {
 	if(cache_num_rows())
 	{
@@ -159565,7 +159444,7 @@ RP::adicionarContato(playerid)
 	return 1;
 }
 
-RP::pesquisarContatos(playerid)
+MC::pesquisarContatos(playerid)
 {
     cache_get_row_count(salvarPagina[playerid]);
 
@@ -159582,7 +159461,7 @@ RP::pesquisarContatos(playerid)
 	return 1;
 }
 
-RP::pesquisarContatos_2(playerid)
+MC::pesquisarContatos_2(playerid)
 {
 	// alterar a página
 
@@ -159622,7 +159501,7 @@ RP::pesquisarContatos_2(playerid)
 	return 1;
 }
 
-RP::mostrarItensSearch(playerid)
+MC::mostrarItensSearch(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -159645,7 +159524,7 @@ RP::mostrarItensSearch(playerid)
 	return 1;
 }
 
-RP::queryDesagendar(playerid, const nick[])
+MC::queryDesagendar(playerid, const nick[])
 {
     if(cache_num_rows())
 	{
@@ -159667,7 +159546,7 @@ RP::queryDesagendar(playerid, const nick[])
 	return 1;
 }
 
-RP::queryAgendar(playerid, const nick[], tempo, avisos, const motivo[], level)
+MC::queryAgendar(playerid, const nick[], tempo, avisos, const motivo[], level)
 {
 	new
 	    Query[229];
@@ -159698,7 +159577,7 @@ RP::queryAgendar(playerid, const nick[], tempo, avisos, const motivo[], level)
 	return 1;
 }
 
-RP::queryBuscarBanimento(playerid)
+MC::queryBuscarBanimento(playerid)
 {
     if(cache_num_rows())
 	{
@@ -159748,7 +159627,7 @@ RP::queryBuscarBanimento(playerid)
 	return 1;
 }
 
-RP::queryRetirarAcessoriosOff(playerid)
+MC::queryRetirarAcessoriosOff(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -159778,7 +159657,7 @@ RP::queryRetirarAcessoriosOff(playerid)
 	return 1;
 }
 
-RP::queryVerAcessoriosOff(playerid)
+MC::queryVerAcessoriosOff(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -159805,7 +159684,7 @@ RP::queryVerAcessoriosOff(playerid)
 	return 1;
 }
 
-RP::queryResetarCombates()
+MC::queryResetarCombates()
 {
     if(cache_num_rows())
     {
@@ -159814,7 +159693,7 @@ RP::queryResetarCombates()
 	}
 }
 
-RP::queryVerificarLoginDireto(playerid)
+MC::queryVerificarLoginDireto(playerid)
 {
     if(cache_num_rows())
 	{
@@ -159839,11 +159718,11 @@ RP::queryVerificarLoginDireto(playerid)
 
 		if(value[0] && Comparar(iplogardireto, PlayerIp(playerid)) && Comparar(seriallogardireto, PlayerSerial(playerid)))
 		{
- 			OnPlayerLogin(playerid, "SPMrpgSocket2004");
+ 			OnPlayerLogin(playerid, "177.54.206.190");
 		}
 		else if(value[1] && Comparar(ip, PlayerIp(playerid)) && Comparar(serial, PlayerSerial(playerid)))
 		{
- 			OnPlayerLogin(playerid, "SPMrpgSocket2004");
+ 			OnPlayerLogin(playerid, "177.54.206.190");
 		}
 		else
 		{
@@ -159857,7 +159736,7 @@ RP::queryVerificarLoginDireto(playerid)
 	return 1;
 }
 
-RP::queryVerificarFakes(playerid, const ip[])
+MC::queryVerificarFakes(playerid, const ip[])
 {
 	new rows;
  	cache_get_row_count(rows);
@@ -159872,7 +159751,7 @@ RP::queryVerificarFakes(playerid, const ip[])
 	return 1;
 }
 
-RP::queryMaisAtivo()
+MC::queryMaisAtivo()
 {
 	if(cache_num_rows())
 	{
@@ -159906,7 +159785,7 @@ RP::queryMaisAtivo()
 	return 1;
 }
 
-RP::queryLiberarVPN(playerid, const nick[])
+MC::queryLiberarVPN(playerid, const nick[])
 {
     if(cache_num_rows())
 	{
@@ -159928,7 +159807,7 @@ RP::queryLiberarVPN(playerid, const nick[])
 	return 1;
 }
 
-RP::queryDesbanAll()
+MC::queryDesbanAll()
 {
     new rows;
     cache_get_row_count(rows);
@@ -159952,7 +159831,7 @@ RP::queryDesbanAll()
 	return 1;
 }
 
-RP::queryDeletarConta(playerid, const tmp[])
+MC::queryDeletarConta(playerid, const tmp[])
 {
 	if(cache_num_rows())
 	{
@@ -160162,7 +160041,7 @@ RP::queryDeletarConta(playerid, const tmp[])
 	return 1;
 }
 
-RP::queryExibirBanimentos_2(playerid, const params[])
+MC::queryExibirBanimentos_2(playerid, const params[])
 {
     new rows;
     cache_get_row_count(rows);
@@ -160200,7 +160079,7 @@ RP::queryExibirBanimentos_2(playerid, const params[])
 	return 1;
 }
 
-RP::queryExibirBanimentos(playerid)
+MC::queryExibirBanimentos(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -160236,7 +160115,7 @@ RP::queryExibirBanimentos(playerid)
 	return 1;
 }
 
-RP::queryExibirContas_2(playerid, const params[])
+MC::queryExibirContas_2(playerid, const params[])
 {
     new rows;
     cache_get_row_count(rows);
@@ -160266,7 +160145,7 @@ RP::queryExibirContas_2(playerid, const params[])
 	return 1;
 }
 
-RP::queryExibirContas(playerid)
+MC::queryExibirContas(playerid)
 {
     new rows;
     cache_get_row_count(rows);
@@ -160289,7 +160168,7 @@ RP::queryExibirContas(playerid)
 	return 1;
 }
 
-RP::queryDesbanirSerial(playerid, const serialbanido[])
+MC::queryDesbanirSerial(playerid, const serialbanido[])
 {
     if(cache_num_rows())
     {
@@ -160313,7 +160192,7 @@ RP::queryDesbanirSerial(playerid, const serialbanido[])
 	return 1;
 }
 
-RP::queryBanirSerialOFF(playerid, const nick[], const motivo[])
+MC::queryBanirSerialOFF(playerid, const nick[], const motivo[])
 {
     if(cache_num_rows())
 	{
@@ -160335,7 +160214,7 @@ RP::queryBanirSerialOFF(playerid, const nick[], const motivo[])
 	return 1;
 }
 
-RP::queryBanirSerialOFF_2(playerid, const serial[], const motivo[], const nick[], const ip[])
+MC::queryBanirSerialOFF_2(playerid, const serial[], const motivo[], const nick[], const ip[])
 {
 	new Query[420]
 
@@ -160352,7 +160231,7 @@ RP::queryBanirSerialOFF_2(playerid, const serial[], const motivo[], const nick[]
 	return 1;
 }
 
-RP::queryVerSenha(playerid, const nick[])
+MC::queryVerSenha(playerid, const nick[])
 {
     if(cache_num_rows())
 	{
@@ -160373,7 +160252,7 @@ RP::queryVerSenha(playerid, const nick[])
 }
 
 
-RP::queryDesbanConta(playerid, const nick[])
+MC::queryDesbanConta(playerid, const nick[])
 {
     if(cache_num_rows())
     {
@@ -160406,7 +160285,7 @@ RP::queryDesbanConta(playerid, const nick[])
 	return 1;
 }
 
-RP::queryDesbanIP(playerid, const text[])
+MC::queryDesbanIP(playerid, const text[])
 {
 	if(cache_num_rows())
 	{
@@ -160439,7 +160318,7 @@ RP::queryDesbanIP(playerid, const text[])
 	return 1;
 }
 
-RP::queryEditarOFF(playerid, const nick[], stat, quantidade)
+MC::queryEditarOFF(playerid, const nick[], stat, quantidade)
 {
 	if(cache_num_rows())
 	{
@@ -160835,7 +160714,7 @@ RP::queryEditarOFF(playerid, const nick[], stat, quantidade)
 	return 1;
 }
 
-RP::queryAgendarMoedas(playerid, const nick[], moedas)
+MC::queryAgendarMoedas(playerid, const nick[], moedas)
 {
 	if(cache_num_rows())
 	{
@@ -160857,7 +160736,7 @@ RP::queryAgendarMoedas(playerid, const nick[], moedas)
 	return 1;
 }
 
-RP::queryBlockArmasOFF(playerid, const nick[], tempo, const motivo[])
+MC::queryBlockArmasOFF(playerid, const nick[], tempo, const motivo[])
 {
 	if(cache_num_rows())
 	{
@@ -160879,14 +160758,14 @@ RP::queryBlockArmasOFF(playerid, const nick[], tempo, const motivo[])
 		SendClientMessageToAll(COR_LIGHTRED, stringPCMD);
 
 		EscreverLog_MySQL("BlockArmas", stringPCMD);
-        EnviarNotificacao(nick, "SPM Informa", fmat_return("Você teve as armas bloqueadas por [%d] minutos pelo admin %s, motivo: %s.", tempo, PlayerName(playerid), motivo));
+        EnviarNotificacao(nick, "MC Informa", fmat_return("Você teve as armas bloqueadas por [%d] minutos pelo admin %s, motivo: %s.", tempo, PlayerName(playerid), motivo));
 	}
 	else
 		SendMensagemErro(playerid, "Essa conta não existe nos nossos bancos de dados.");
 	return 1;
 }
 
-RP::queryDefinicoesCasa(playerid, borse)
+MC::queryDefinicoesCasa(playerid, borse)
 {
     new rows;
     cache_get_row_count(rows);
@@ -160903,7 +160782,7 @@ RP::queryDefinicoesCasa(playerid, borse)
 	return 1;
 }
 
-RP::queryInfoConta(playerid)
+MC::queryInfoConta(playerid)
 {
 	if(cache_num_rows())
 	{
@@ -161226,7 +161105,7 @@ RP::queryInfoConta(playerid)
 	return 1;
 }
 
-RP::queryLU(playerid, const nick[])
+MC::queryLU(playerid, const nick[])
 {
     if(cache_num_rows())
 	{
@@ -161235,14 +161114,14 @@ RP::queryLU(playerid, const nick[])
 		cache_get_value(0, "LU", lu, sizeof lu);
         cache_get_value_int(0, "LastLogin", lastlogin);
 
-		SendClientMessage(playerid, COR_LIGHTRED, "[SPM LOGIN]: {FFFFFF}O último login de %s, foi em %s (há %s).", nick, lu, ReturnTimelapse(lastlogin, gettime()));
+		SendClientMessage(playerid, COR_LIGHTRED, "[MC LOGIN]: {FFFFFF}O último login de %s, foi em %s (há %s).", nick, lu, ReturnTimelapse(lastlogin, gettime()));
 	}
 	else
 		SendMensagemErro(playerid, "Essa conta não existe nos nossos bancos de dados.");
 	return 1;
 }
 
-RP::queryIPConta(playerid, const nick[])
+MC::queryIPConta(playerid, const nick[])
 {
 	if(cache_num_rows())
 	{
@@ -161257,7 +161136,7 @@ RP::queryIPConta(playerid, const nick[])
 		SendMensagemErro(playerid, "Essa conta não existe nos nossos bancos de dados.");
 	return 1;
 }
-RP::queryAvisoNotificacoes(playerid)
+MC::queryAvisoNotificacoes(playerid)
 {
 	new nao_lidas;
 	cache_get_row_count(nao_lidas);
@@ -161267,7 +161146,7 @@ RP::queryAvisoNotificacoes(playerid)
 	return 1;
 }
 
-RP::queryCarregarConta(playerid)
+MC::queryCarregarConta(playerid)
 {
     if(cache_num_rows())
 	{
@@ -161310,7 +161189,7 @@ RP::queryCarregarConta(playerid)
 	return 1;
 }
 
-RP::queryMostrarInventario(playerid)
+MC::queryMostrarInventario(playerid)
 {
 	if(cache_num_fields())
 	{
@@ -161344,7 +161223,7 @@ RP::queryMostrarInventario(playerid)
 	return 1;
 }
 
-RP::queryMudarNumero(playerid, number)
+MC::queryMudarNumero(playerid, number)
 {
 	if(cache_num_rows())
 	    return SendMensagemErro(playerid, "Este número já está em uso!");
@@ -161360,7 +161239,7 @@ RP::queryMudarNumero(playerid, number)
 	return 1;
 }
 
-RP::queryComprarItem(money, moedas, const nick[])
+MC::queryComprarItem(money, moedas, const nick[])
 {
     if(cache_num_rows())
 	{
@@ -161373,7 +161252,7 @@ RP::queryComprarItem(money, moedas, const nick[])
 	return 1;
 }
 
-RP::queryRetirarItem(playerid, item_id)
+MC::queryRetirarItem(playerid, item_id)
 {
 	if(cache_num_fields())
 	{
@@ -161424,7 +161303,7 @@ RP::queryRetirarItem(playerid, item_id)
 	return 1;
 }
 
-RP::queryDesbanirVIP(playerid)
+MC::queryDesbanirVIP(playerid)
 {
 	if(cache_num_rows())
 	{
@@ -161485,13 +161364,13 @@ RP::queryDesbanirVIP(playerid)
 	return 1;
 }
 
-RP::queryAnunciarMoedas(anuncio_id)
+MC::queryAnunciarMoedas(anuncio_id)
 {
     AnuncioMoedas[anuncio_id][amID] = cache_insert_id();
 	return 1;
 }
 
-RP::queryComprarMoedas(money, const nick[])
+MC::queryComprarMoedas(money, const nick[])
 {
     if(cache_num_rows())
 	{
@@ -161505,7 +161384,7 @@ RP::queryComprarMoedas(money, const nick[])
 }
 
 
-RP::queryNotificacoes(playerid)
+MC::queryNotificacoes(playerid)
 {
     new nao_lidas, Query[126];
     cache_get_row_count(nao_lidas);
@@ -161515,7 +161394,7 @@ RP::queryNotificacoes(playerid)
 	return 1;
 }
 
-RP::queryNotificacoes_2(playerid, nao_lidas)
+MC::queryNotificacoes_2(playerid, nao_lidas)
 {
     new rows;
 	cache_get_row_count(rows);
@@ -161553,7 +161432,7 @@ RP::queryNotificacoes_2(playerid, nao_lidas)
 
 // ------------------------ [ JSON ] -------------------------------------------
 
-RP::verificarMoedas()
+MC::verificarMoedas()
 {
 
 
@@ -161561,7 +161440,7 @@ RP::verificarMoedas()
 	return 1;
 }
 
-RP::verificarMoedas_()
+MC::verificarMoedas_()
 {
 	new
 		rows, query_id,
@@ -161634,7 +161513,7 @@ RP::verificarMoedas_()
     return 0;
 }
 
-RP::ativarMoedasMySQL(id, const nick[], moedas)
+MC::ativarMoedasMySQL(id, const nick[], moedas)
 {
 	if(cache_num_rows())
 	{
@@ -161654,7 +161533,7 @@ RP::ativarMoedasMySQL(id, const nick[], moedas)
 	return 1;
 }
 
-RP::Timer_ativarItensMySQL(compra_id, const compra_jogador[], metodo_valores, metodo_valores_2)
+MC::Timer_ativarItensMySQL(compra_id, const compra_jogador[], metodo_valores, metodo_valores_2)
 {
 	new
 	    Query[85];
@@ -161664,7 +161543,7 @@ RP::Timer_ativarItensMySQL(compra_id, const compra_jogador[], metodo_valores, me
 	return 1;
 }
 
-RP::ativarItensMySQL(id, const nick[], itemid, quantidade)
+MC::ativarItensMySQL(id, const nick[], itemid, quantidade)
 {
 	if(cache_num_rows())
 	{
@@ -161830,3 +161709,12 @@ AntiDeAMX()
    };
    #pragma unused GameMode
 }
+
+//	???????????????   ????    ???????  ??????      ??????? ????   ????
+//	???????????????? ?????    ????????????????    ???????? ????? ?????
+//	??????  ??????????????    ???  ???????????    ???  ???????????????
+//	??????  ??????????????    ???  ???????????    ???   ??????????????
+//	???     ?????? ??? ???    ???????????  ???    ???????????? ??? ???
+//	???     ??????     ???    ??????? ???  ???     ??????? ???     ???
+
+//vai se fuder se tu chegou até aqui namoral macaco musssum                                                

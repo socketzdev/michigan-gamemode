@@ -38,7 +38,7 @@ new bool:EmLive[MAX_PLAYERS];
 
 //------------------------------------------------------------------------------
 
-RP::CarregarYoutubers()
+MC::CarregarYoutubers()
 {
     new rows;
     cache_get_row_count(rows);
@@ -80,7 +80,7 @@ stock SalvarYoutuber(id)
     mysql_tquery(MySQL, Query, "SalvarYoutuber_", "d", id);
 }
 
-RP::SalvarYoutuber_(id)
+MC::SalvarYoutuber_(id)
 {
     if(cache_num_rows())
     {
@@ -129,7 +129,7 @@ stock GetYoutuberID(playerid)
     return index;
 }
 
-RP::ChecarYoutuber(playerid)
+MC::ChecarYoutuber(playerid)
 {
 	foreach(new i: Youtubers)
 	{
@@ -139,7 +139,7 @@ RP::ChecarYoutuber(playerid)
 	return -1;
 }
 
-RP::VagaYoutubers()
+MC::VagaYoutubers()
 {
     new
 		id = Iter_Free(Youtubers);
@@ -166,7 +166,7 @@ stock CriarYoutuber(playerid, level, youtuber, const funcao[])
     return 1;
 }
 
-RP::CriarYoutuber_(playerid, level, youtuber)
+MC::CriarYoutuber_(playerid, level, youtuber)
 {
     new
 		id = Iter_Free(Youtubers),
@@ -190,7 +190,7 @@ RP::CriarYoutuber_(playerid, level, youtuber)
     return 1;
 }
 
-RP::CriarYoutuber_1(playerid, level, youtuber, index, id)
+MC::CriarYoutuber_1(playerid, level, youtuber, index, id)
 {
     if(cache_num_rows())
     {

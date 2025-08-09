@@ -58,7 +58,7 @@ stock showLogs(playerid, const table[], const name[], const filter[] = "", reset
 
 // Query
 
-RP::LogSearch(playerid)
+MC::LogSearch(playerid)
 {
     if(cache_num_rows())
     {
@@ -86,7 +86,7 @@ RP::LogSearch(playerid)
 	return 1;
 }
 
-RP::LogSearch_2(playerid)
+MC::LogSearch_2(playerid)
 {
     cache_get_row_count(queryPage[playerid]);
 
@@ -109,7 +109,7 @@ RP::LogSearch_2(playerid)
 	return 1;
 }
 
-RP::LogSearch_3(playerid)
+MC::LogSearch_3(playerid)
 {
     new rows;
     cache_get_row_count(rows);

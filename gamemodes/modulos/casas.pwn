@@ -221,7 +221,7 @@ stock SalvarCasa(house_id)
 	return 1;
 }
 
-RP::SalvarCasa_(house_id)
+MC::SalvarCasa_(house_id)
 {
     if(cache_num_rows())
     {
@@ -401,7 +401,7 @@ stock LoadMoveis(house_id)
 	mysql_tquery(MySQL, Query, "OnMoveisLoad", "i", house_id);
 }
 
-RP::OnMoveisLoad(house_id)
+MC::OnMoveisLoad(house_id)
 {
 	new rows;
 	cache_get_row_count(rows);

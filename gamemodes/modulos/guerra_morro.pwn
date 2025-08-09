@@ -69,7 +69,7 @@ new GetOrgCor[MAX_ORGS] =
 	COR_TRIAD
 };
 
-RP::CarregarMorro()
+MC::CarregarMorro()
 {
     new data[2];
     data[0] = STREAMER_ARRAY_MORRO;
@@ -445,7 +445,7 @@ stock gCheckPontos(playerid, killerid)
 	return 0;
 }
 
-RP::UpdateMorro()
+MC::UpdateMorro()
 {
 	if(MorroInfo[mComecou])
 	{

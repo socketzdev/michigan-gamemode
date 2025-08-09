@@ -349,7 +349,7 @@ stock GetDesmancheIndex(id)
     return -1;
 }
 
-RP::TemVagaDesmanche(desmanche_id)
+MC::TemVagaDesmanche(desmanche_id)
 {
 	for(new i = 0; i < 10; i++)
 	{
@@ -359,7 +359,7 @@ RP::TemVagaDesmanche(desmanche_id)
 	return 0;
 }
 
-RP::InviteDesmanche(const invited[], desmanche_id)
+MC::InviteDesmanche(const invited[], desmanche_id)
 {
 	Loop:i(0, 10)
 	{
@@ -376,7 +376,7 @@ RP::InviteDesmanche(const invited[], desmanche_id)
 	return 1;
 }
 
-RP::ClearMemberDesmanche(const expulsed[], desmanche_id)
+MC::ClearMemberDesmanche(const expulsed[], desmanche_id)
 {
 	Loop:i(0, 10)
 	{
